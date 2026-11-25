@@ -298,6 +298,13 @@ final class ManagementManager: NSObject {
         deviceEventsHandler.update(device, isNfc: true, scannedNfc: true, extras: extras)
     }
 
+    /// Shows fresh metadata for the key an application operation ran on,
+    /// e.g. after a change to its FIPS status.
+    func publishDeviceUpdate(_ device: NamedDevice, expectedDevice: Any?) {
+        guard let target = try? ManagementTarget(expectedDevice) else { return }
+        deviceEventsHandler.update(device, isNfc: target.transport == .nfc)
+    }
+
     /// Flutter error code for cancellation and device-binding failures, if any.
     nonisolated static func sharedErrorCode(for error: Error) -> String? {
         if ManagementOperationError.isCancellation(error) { return "cancelled" }
@@ -359,7 +366,7 @@ final class ManagementManager: NSObject {
         return try await session.getDeviceInfo()
     }
 
-    nonisolated fileprivate static func readNamedDevice(from connection: any SmartCardConnection) async throws -> NamedDevice {
+    nonisolated static func readNamedDevice(from connection: any SmartCardConnection) async throws -> NamedDevice {
         let key = try await YubiKey(connection: connection)
         return NamedDevice(info: key.deviceInfo, name: key.deviceName)
     }

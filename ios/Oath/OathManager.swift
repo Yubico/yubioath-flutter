@@ -57,18 +57,30 @@ final class OathManager {
                     capability: .oath,
                     acceptOtherNfcDevice: method == "get"
                 ) { connection, scpKeyParams in
-                    try await controller.execute(
+                    let json = try await controller.execute(
                         method,
                         args: args,
                         connection: connection,
                         scpKeyParams: scpKeyParams
                     )
+                    guard method == "setPassword" else { return OathResponse(json: json, device: nil) }
+                    // A first password makes OATH FIPS approved on FIPS keys,
+                    // which the app reads from the device info.
+                    do {
+                        return OathResponse(
+                            json: json,
+                            device: try await ManagementManager.readNamedDevice(from: connection)
+                        )
+                    } catch {
+                        oathLog.warning("Reading device info after setting the password failed: \(String(describing: error), privacy: .private)")
+                        return OathResponse(json: json, device: nil)
+                    }
                 }
                 if let device = outcome.otherDevice {
                     // Show the tapped key with the accounts read in the same tap.
                     managementManager.publishNfcDevice(
                         device,
-                        extras: outcome.value.map { ["oath": $0] } ?? [:]
+                        extras: outcome.value.map { ["oath": $0.json] } ?? [:]
                     )
                     return result(FlutterError(
                         code: "device_switched",
@@ -76,7 +88,10 @@ final class OathManager {
                         details: nil
                     ))
                 }
-                result(outcome.value)
+                if let device = outcome.value?.device {
+                    managementManager.publishDeviceUpdate(device, expectedDevice: args["expectedDevice"])
+                }
+                result(outcome.value?.json)
             } catch {
                 let flutterError = Self.flutterError(error)
                 if flutterError.code != "cancelled" {
@@ -97,6 +112,12 @@ final class OathManager {
         }
         return FlutterError(code: "oath_error", message: error.localizedDescription, details: nil)
     }
+}
+
+private struct OathResponse: Sendable {
+    let json: String
+    /// Fresh device info, when the operation may have changed it.
+    let device: NamedDevice?
 }
 
 private actor OathController {
