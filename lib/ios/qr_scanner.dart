@@ -27,9 +27,11 @@ class IosQrScanner implements QrScanner {
     if (imageData != null) {
       return channel.invokeMethod<String>('scanImage', base64Decode(imageData));
     }
-    return _withContext((context) async {
+    // withContext only completes on success, so errors from the scan itself
+    // must be raised outside it to reach the caller.
+    final labels = await _withContext((context) async {
       final l10n = AppLocalizations.of(context);
-      final result = await channel.invokeMethod<String>('scan', {
+      return {
         'title': l10n.s_qr_scan,
         'cancel': l10n.s_cancel,
         'image': l10n.s_read_from_file,
@@ -37,9 +39,10 @@ class IosQrScanner implements QrScanner {
         'permission': l10n.p_need_camera_permission,
         'settings': l10n.s_open_settings,
         'notFound': l10n.l_qr_not_found,
-      });
-      if (result == null) throw CancellationException();
-      return result;
+      };
     });
+    final result = await channel.invokeMethod<String>('scan', labels);
+    if (result == null) throw CancellationException();
+    return result;
   }
 }
