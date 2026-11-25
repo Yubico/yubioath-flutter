@@ -68,8 +68,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/Yubico/yubikit-swift",
       "state" : {
-        "branch" : "release/1.5.0",
-        "revision" : "0c868bb0d528c4b402520cb57d6c32820f24edeb"
+        "revision" : "03fe66d15b6e863e87a44c7a263b7bffedda9d79",
+        "version" : "1.5.0"
       }
     }
   ],
