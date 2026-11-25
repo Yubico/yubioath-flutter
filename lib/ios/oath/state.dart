@@ -44,6 +44,8 @@ class _Snapshot {
   /// code or when reading failed after a change.
   final bool refreshed;
 
+  _Snapshot(this.oath, this.credentials) : result = null, refreshed = true;
+
   _Snapshot.fromJson(Map<String, dynamic> json)
     : oath = OathState.fromJson(json['state'] as Map<String, dynamic>),
       credentials = [
@@ -227,11 +229,30 @@ class _IosOathSession extends AsyncNotifier<_Snapshot> {
   Future<_Snapshot> execute(
     String method, [
     Map<String, Object?> arguments = const {},
-  ]) {
+  ]) => _enqueue(() => _execute(method, arguments));
+
+  Future<void> forgetPassword() => _enqueue(() async {
+    final generation = _generation;
+    final previous = state.value;
+    if (previous == null) return;
+    await _channel.invokeMethod<void>('forgetPassword', {
+      'deviceId': previous.oath.deviceId,
+    });
+    if (!ref.mounted || generation != _generation) return;
+    final locked = previous.oath.hasKey;
+    state = AsyncData(
+      _Snapshot(
+        previous.oath.copyWith(locked: locked, remembered: false),
+        locked ? [] : previous.credentials,
+      ),
+    );
+  });
+
+  Future<T> _enqueue<T>(Future<T> Function() run) {
     final generation = _generation;
     _pending++;
     _timer?.cancel();
-    final operation = _queue.then((_) => _execute(method, arguments));
+    final operation = _queue.then((_) => run());
     _queue = operation.then<void>((_) {}, onError: (_) {});
     return operation.whenComplete(() {
       _pending--;
@@ -379,9 +400,7 @@ class IosOathStateNotifier extends OathStateNotifier {
       true;
 
   @override
-  Future<void> forgetPassword() async {
-    await _session.execute('forgetPassword');
-  }
+  Future<void> forgetPassword() => _session.forgetPassword();
 }
 
 IosCredentialListNotifier buildIosCredentialList(

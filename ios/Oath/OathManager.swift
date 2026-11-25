@@ -50,6 +50,21 @@ final class OathManager {
         let method = call.method
         let args = call.arguments as? [String: Any] ?? [:]
         let controller = controller
+        if method == "forgetPassword" {
+            guard let deviceId = args["deviceId"] as? String else {
+                return result(FlutterError(code: "oath_error", message: "Missing OATH device ID", details: nil))
+            }
+            Task {
+                do {
+                    try await controller.forget(deviceId)
+                    result(nil)
+                } catch {
+                    oathLog.error("forgetPassword failed: \(String(describing: error), privacy: .private)")
+                    result(Self.flutterError(error))
+                }
+            }
+            return
+        }
         Task {
             do {
                 let outcome = try await managementManager.runApplicationOperation(
@@ -128,6 +143,11 @@ private actor OathController {
     ]
     private var accessKeys: [String: Data] = [:]
 
+    func forget(_ deviceId: String) throws {
+        try OathKeychain.delete(deviceId)
+        accessKeys.removeValue(forKey: deviceId)
+    }
+
     func execute(
         _ method: String,
         args: [String: Any],
@@ -205,10 +225,6 @@ private actor OathController {
             }
             locked = false
             result = true
-        case "forgetPassword":
-            try OathKeychain.delete(metadata.deviceId)
-            accessKeys.removeValue(forKey: metadata.deviceId)
-            storedKey = nil
         case "reset":
             try await session.reset()
             try OathKeychain.delete(metadata.deviceId)

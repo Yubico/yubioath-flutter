@@ -392,6 +392,21 @@ void main() {
     },
   );
 
+  test('forgetting the password locks without contacting the key', () async {
+    handler = (_) => snapshot(hasKey: true, remembered: true);
+    start();
+    await container.read(oathStateProvider(path).future);
+    handler = (_) => null;
+
+    await container.read(oathStateProvider(path).notifier).forgetPassword();
+    expect(calls.map((call) => call.method), ['get', 'forgetPassword']);
+    expect(calls.last.arguments['deviceId'], 'oath-device');
+    final state = await container.read(oathStateProvider(path).future);
+    expect(state.locked, isTrue);
+    expect(state.remembered, isFalse);
+    expect(container.read(credentialListProvider(path)), isEmpty);
+  });
+
   test('a wrong current password keeps the accounts unlocked', () async {
     start();
     await container.read(oathStateProvider(path).future);
@@ -539,7 +554,7 @@ void main() {
     () async {
       start();
       await container.read(oathStateProvider(path).future);
-      final pending = Completer<String>();
+      final pending = Completer<String?>();
       handler = (call) => call.method == 'forgetPassword'
           ? pending.future
           : snapshot(result: true);
@@ -549,7 +564,7 @@ void main() {
       await Future<void>.delayed(const Duration(milliseconds: 50));
       expect(calls.map((call) => call.method), ['get', 'forgetPassword']);
 
-      pending.complete(snapshot());
+      pending.complete(null);
       await first;
       expect(await second, isTrue);
       expect(calls.map((call) => call.method), [
@@ -568,8 +583,10 @@ void main() {
       throwsA(isA<OathStateReadException>()),
     );
     handler = (_) => snapshot();
-    await container.read(oathStateProvider(path).notifier).forgetPassword();
-    expect(calls.last.method, 'forgetPassword');
+    await container
+        .read(oathStateProvider(path).notifier)
+        .setPassword(null, 'new');
+    expect(calls.last.method, 'setPassword');
     expect(calls.last.arguments, isNot(contains('deviceId')));
     expect(
       (await container.read(oathStateProvider(path).future)).deviceId,
