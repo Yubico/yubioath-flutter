@@ -392,6 +392,22 @@ void main() {
     },
   );
 
+  test('a wrong current password keeps the accounts unlocked', () async {
+    start();
+    await container.read(oathStateProvider(path).future);
+    final notifier = container.read(oathStateProvider(path).notifier);
+    handler = (_) =>
+        snapshot(locked: true, hasKey: true, pairs: [], result: false);
+
+    expect(await notifier.setPassword('wrong', 'new'), isFalse);
+    expect(await notifier.unsetPassword('wrong'), isFalse);
+    expect(
+      (await container.read(oathStateProvider(path).future)).locked,
+      isFalse,
+    );
+    expect(container.read(credentialListProvider(path)), hasLength(1));
+  });
+
   test('a failed reset cancels so the reset dialog can recover', () async {
     start();
     await container.read(oathStateProvider(path).future);

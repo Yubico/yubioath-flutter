@@ -254,6 +254,11 @@ class _IosOathSession extends AsyncNotifier<_Snapshot> {
     });
     final sameDevice =
         previous != null && next.oath.deviceId == previous.oath.deviceId;
+    if (sameDevice &&
+        next.result == false &&
+        (method == 'setPassword' || method == 'unsetPassword')) {
+      return next;
+    }
     if (!next.refreshed && sameDevice && !next.oath.locked) {
       next.credentials.addAll(
         _applyResult(method, arguments, next.result, previous.credentials),
