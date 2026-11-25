@@ -7,8 +7,10 @@ import '../app/features.dart' as features;
 import '../app/models.dart';
 import '../app/state.dart';
 import '../core/state.dart';
+import '../fido/state.dart';
 import '../management/state.dart';
 import '../oath/state.dart';
+import 'fido/state.dart';
 import 'management/state.dart';
 import 'oath/state.dart';
 import 'qr_scanner.dart';
@@ -34,11 +36,7 @@ Future<Widget> initialize() async {
       ]),
       featureFlagProvider.overrideWith(
         (ref) => FeatureFlagsNotifier()
-          ..loadConfig({
-            features.fido.path: false,
-            features.piv.path: false,
-            features.otp.path: false,
-          }),
+          ..loadConfig({features.piv.path: false, features.otp.path: false}),
       ),
       attachedDevicesProvider.overrideWith(IosAttachedDevicesNotifier.new),
       currentDeviceDataProvider.overrideWith(
@@ -50,6 +48,8 @@ Future<Widget> initialize() async {
       managementStateProvider.overrideWith2(IosManagementStateNotifier.new),
       oathStateProvider.overrideWith2(IosOathStateNotifier.new),
       credentialListProvider.overrideWith(buildIosCredentialList),
+      fidoStateProvider.overrideWith2(IosFidoStateNotifier.new),
+      credentialProvider.overrideWith2(IosFidoCredentialsNotifier.new),
       qrScannerProvider.overrideWith(
         (ref) => IosQrScanner(ref.watch(withContextProvider)),
       ),

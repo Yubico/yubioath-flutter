@@ -563,7 +563,7 @@ void main() {
     );
     expect(container.read(featureProvider)(features.management), isTrue);
     expect(container.read(featureProvider)(features.oath), isTrue);
-    expect(container.read(featureProvider)(features.fido), isFalse);
+    expect(container.read(featureProvider)(features.fido), isTrue);
     expect(container.read(featureProvider)(features.piv), isFalse);
 
     wired = {..._deviceInfo, 'serial': 654321, 'name': 'Wired YubiKey'};
@@ -621,7 +621,6 @@ void main() {
     await tester.pumpAndSettle();
 
     for (final section in [
-      Section.passkeys,
       Section.certificates,
       Section.slots,
       Section.settings,
