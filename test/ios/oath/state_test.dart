@@ -118,6 +118,7 @@ void main() {
     bool remembered = false,
     List<Map<String, Object?>>? pairs,
     Object? result,
+    bool refreshed = true,
   }) => jsonEncode({
     'state': {
       'device_id': 'oath-device',
@@ -127,11 +128,12 @@ void main() {
       'remembered': remembered,
       'keystore': 'allowed',
     },
-    'credentials':
-        pairs ??
-        [
-          {'credential': credential(), 'code': code('123456')},
-        ],
+    'credentials': refreshed
+        ? pairs ??
+              [
+                {'credential': credential(), 'code': code('123456')},
+              ]
+        : null,
     'result': result,
   });
 
@@ -272,7 +274,12 @@ void main() {
       start();
       await container.read(oathStateProvider(path).future);
       final list = container.read(credentialListProvider(path).notifier);
-      final added = credential(id: '6e6577', name: 'new', type: 16);
+      final added = credential(
+        id: '6e6577',
+        name: 'new',
+        type: 16,
+        touch: true,
+      );
       handler = (call) {
         switch (call.method) {
           case 'addAccount':
@@ -288,32 +295,22 @@ void main() {
               ],
               result: added,
             );
+          // The key does not report touch on rename, and the account
+          // list could not be read again afterwards.
           case 'renameAccount':
-            final renamed = {
-              ...added,
-              'id': '72656e616d6564',
-              'name': 'renamed',
-            };
             return snapshot(
-              pairs: [
-                {'credential': renamed, 'code': null},
-              ],
-              result: renamed,
+              refreshed: false,
+              result: {
+                ...added,
+                'id': '72656e616d6564',
+                'name': 'renamed',
+                'touch_required': false,
+              },
             );
           case 'calculate':
-            final renamed = {
-              ...added,
-              'id': '72656e616d6564',
-              'name': 'renamed',
-            };
-            return snapshot(
-              pairs: [
-                {'credential': renamed, 'code': code('654321')},
-              ],
-              result: code('654321'),
-            );
+            return snapshot(refreshed: false, result: code('654321'));
           case 'deleteAccount':
-            return snapshot(pairs: []);
+            return snapshot(refreshed: false);
           default:
             fail('Unexpected call ${call.method}');
         }
@@ -325,6 +322,11 @@ void main() {
       expect(account.oathType, OathType.hotp);
       final renamed = await list.renameAccount(account, null, 'renamed');
       expect(renamed.name, 'renamed');
+      expect(renamed.touchRequired, isTrue);
+      expect(
+        container.read(credentialListProvider(path))!.map((p) => p.credential),
+        [renamed],
+      );
       expect((await list.calculate(renamed)).value, '654321');
       expect(
         container.read(credentialListProvider(path))!.single.code!.value,
@@ -402,24 +404,10 @@ void main() {
     start();
     await container.read(oathStateProvider(path).future);
     final list = container.read(credentialListProvider(path).notifier);
-    handler = (_) => snapshot(
-      pairs: [
-        {
-          'credential': hotp,
-          'code': {...code('111111'), 'valid_to': 0},
-        },
-        {'credential': touch, 'code': null},
-      ],
-      result: {...code('111111'), 'valid_to': 0},
-    );
+    handler = (_) =>
+        snapshot(refreshed: false, result: {...code('111111'), 'valid_to': 0});
     await list.calculate(OathCredential.fromJson(hotp));
-    handler = (_) => snapshot(
-      pairs: [
-        {'credential': hotp, 'code': null},
-        {'credential': touch, 'code': code('222222')},
-      ],
-      result: code('222222'),
-    );
+    handler = (_) => snapshot(refreshed: false, result: code('222222'));
     await list.calculate(OathCredential.fromJson(touch));
     final pairs = container.read(credentialListProvider(path))!;
     expect(pairs.map((pair) => pair.code!.value), ['111111', '222222']);

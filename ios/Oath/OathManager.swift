@@ -100,6 +100,11 @@ final class OathManager {
 }
 
 private actor OathController {
+    /// Operations that change the key. Their result is kept even if reading
+    /// the accounts afterwards fails.
+    private static let writes: Set<String> = [
+        "setPassword", "unsetPassword", "reset", "addAccount", "renameAccount", "deleteAccount",
+    ]
     private var accessKeys: [String: Data] = [:]
 
     func execute(
@@ -129,8 +134,6 @@ private actor OathController {
         }
 
         var result: Any = NSNull()
-        var calculatedId: Data?
-        var calculatedCode: [String: Any]?
         switch method {
         case "get":
             break
@@ -160,7 +163,7 @@ private actor OathController {
                 } catch OATHSessionError.invalidPassword {
                     return try await snapshot(
                         session, metadata: metadata, locked: true,
-                        remembered: storedKey != nil, result: false
+                        remembered: storedKey != nil, result: false, credentials: []
                     )
                 }
             }
@@ -205,22 +208,23 @@ private actor OathController {
         case "calculate", "renameAccount", "deleteAccount":
             try requireUnlocked(locked)
             let id = try string("credentialId", args)
-            let credentials = try await session.calculateCredentialCodes()
-            guard let credential = credentials.first(where: { hex($0.0.id) == id })?.0 else {
+            let credentials = try await session.listCredentials()
+            guard let credential = credentials.first(where: { hex($0.id) == id }) else {
                 throw OathError.message("The OATH account no longer exists on this YubiKey")
             }
             if method == "calculate" {
-                let code = try await calculate(session, credential: credential)
-                result = code
-                calculatedCode = code
-                calculatedId = credential.id
+                // Only the requested code is returned, the app keeps the others.
+                return try await snapshot(
+                    session, metadata: metadata, locked: locked, remembered: storedKey != nil,
+                    result: try await calculate(session, credential: credential), credentials: nil
+                )
             } else if method == "renameAccount" {
                 let name = try string("name", args)
                 guard !name.isEmpty else { throw OathError.message("OATH account name must not be empty") }
                 let issuer = args["issuer"] as? String
                 let identifier = credentialIdentifier(name: name, issuer: issuer, type: credential.type)
                 try validateIdentifier(identifier)
-                guard !credentials.contains(where: { $0.0.id != credential.id && $0.0.id == Data(identifier.utf8) }) else {
+                guard !credentials.contains(where: { $0.id != credential.id && $0.id == Data(identifier.utf8) }) else {
                     throw OathError.message("An OATH account with this name and issuer already exists")
                 }
                 try await session.renameCredential(credential, newName: name, newIssuer: issuer)
@@ -235,37 +239,46 @@ private actor OathController {
         default:
             throw OathError.message("Unknown OATH operation")
         }
+        var pairs: [[String: Any]]?
+        do {
+            pairs = try await readPairs(session, locked: locked)
+        } catch where Self.writes.contains(method) {
+            // The key has applied the change, so report it and let the app
+            // update the accounts it already has.
+            oathLog.warning("\(method, privacy: .public) succeeded but reading accounts failed: \(String(describing: error), privacy: .private)")
+        }
         return try await snapshot(
             session, metadata: metadata, locked: locked, remembered: storedKey != nil,
-            result: result, calculatedId: calculatedId, calculatedCode: calculatedCode
+            result: result, credentials: pairs
         )
     }
 
+    private func readPairs(_ session: OATHSession, locked: Bool) async throws -> [[String: Any]] {
+        guard !locked else { return [] }
+        var pairs: [[String: Any]] = []
+        for (credential, code) in try await session.calculateCredentialCodes() {
+            var serializedCode = code.map(serialize)
+            if code != nil && credential.issuer == "Steam" && credential.type.period != nil {
+                serializedCode = try await calculate(session, credential: credential)
+            }
+            pairs.append([
+                "credential": serialize(credential),
+                "code": serializedCode.map { $0 as Any } ?? NSNull(),
+            ])
+        }
+        return pairs
+    }
+
+    /// `credentials` is nil when the accounts were not read again.
     private func snapshot(
         _ session: OATHSession,
         metadata: OathMetadata,
         locked: Bool,
         remembered: Bool,
         result: Any,
-        calculatedId: Data? = nil,
-        calculatedCode: [String: Any]? = nil
+        credentials: [[String: Any]]?
     ) async throws -> String {
         let version = await session.version
-        var pairs: [[String: Any]] = []
-        if !locked {
-            for (credential, code) in try await session.calculateCredentialCodes() {
-                var serializedCode = code.map(serialize)
-                if credential.id == calculatedId {
-                    serializedCode = calculatedCode
-                } else if code != nil && credential.issuer == "Steam" && credential.type.period != nil {
-                    serializedCode = try await calculate(session, credential: credential)
-                }
-                pairs.append([
-                    "credential": serialize(credential),
-                    "code": serializedCode.map { $0 as Any } ?? NSNull(),
-                ])
-            }
-        }
         let data = try JSONSerialization.data(withJSONObject: [
             "state": [
                 "device_id": metadata.deviceId,
@@ -275,7 +288,7 @@ private actor OathController {
                 "remembered": remembered,
                 "keystore": "allowed",
             ],
-            "credentials": pairs,
+            "credentials": credentials.map { $0 as Any } ?? NSNull(),
             "result": result,
         ])
         guard let json = String(data: data, encoding: .utf8) else {

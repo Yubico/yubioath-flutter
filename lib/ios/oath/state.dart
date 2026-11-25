@@ -39,13 +39,64 @@ class _Snapshot {
   final List<OathPair> credentials;
   final Object? result;
 
+  /// False when the key did not read the accounts again, e.g. for a single
+  /// code or when reading failed after a change.
+  final bool refreshed;
+
   _Snapshot.fromJson(Map<String, dynamic> json)
     : oath = OathState.fromJson(json['state'] as Map<String, dynamic>),
-      credentials = (json['credentials'] as List)
-          .map((pair) => OathPair.fromJson(pair as Map<String, dynamic>))
-          .toList(),
+      credentials = [
+        for (final pair in json['credentials'] as List? ?? const [])
+          OathPair.fromJson(pair as Map<String, dynamic>),
+      ],
+      refreshed = json['credentials'] != null,
       result = json['result'];
 }
+
+/// Applies the result of [method] to [pairs], for when the key did not read
+/// the accounts again.
+List<OathPair> _applyResult(
+  String method,
+  Map<String, Object?> arguments,
+  Object? result,
+  List<OathPair> pairs,
+) {
+  final id = arguments['credentialId'];
+  return switch (method) {
+    'calculate' => [
+      for (final pair in pairs)
+        pair.credential.id == id
+            ? pair.copyWith(
+                code: OathCode.fromJson(result as Map<String, dynamic>),
+              )
+            : pair,
+    ],
+    'addAccount' => [
+      ...pairs,
+      OathPair(OathCredential.fromJson(result as Map<String, dynamic>), null),
+    ],
+    'renameAccount' => [
+      for (final pair in pairs)
+        pair.credential.id == id
+            ? pair.copyWith(
+                credential: _renamed(result, pair.credential.touchRequired),
+              )
+            : pair,
+    ],
+    'deleteAccount' => [
+      for (final pair in pairs)
+        if (pair.credential.id != id) pair,
+    ],
+    'reset' => [],
+    _ => pairs,
+  };
+}
+
+/// The key does not report touch when renaming, so it is kept from before.
+OathCredential _renamed(Object? result, bool touchRequired) =>
+    OathCredential.fromJson(
+      result as Map<String, dynamic>,
+    ).copyWith(touchRequired: touchRequired);
 
 /// Whether the user has asked to read OATH over NFC for a device.
 ///
@@ -200,7 +251,13 @@ class _IosOathSession extends AsyncNotifier<_Snapshot> {
       if (previous != null && method != 'get')
         'deviceId': previous.oath.deviceId,
     });
-    if (previous != null && next.oath.deviceId == previous.oath.deviceId) {
+    final sameDevice =
+        previous != null && next.oath.deviceId == previous.oath.deviceId;
+    if (!next.refreshed && sameDevice && !next.oath.locked) {
+      next.credentials.addAll(
+        _applyResult(method, arguments, next.result, previous.credentials),
+      );
+    } else if (sameDevice) {
       final codes = {
         for (final pair in previous.credentials) pair.credential.id: pair.code,
       };
@@ -385,7 +442,7 @@ class IosCredentialListNotifier extends OathCredentialListNotifier {
       'issuer': issuer,
       'name': name,
     });
-    return OathCredential.fromJson(next.result as Map<String, dynamic>);
+    return _renamed(next.result, credential.touchRequired);
   }
 
   final _deleting = <String, Future<void>>{};
