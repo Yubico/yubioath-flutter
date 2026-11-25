@@ -20,6 +20,7 @@ import 'package:logging/logging.dart';
 import 'package:material_symbols_icons/symbols.dart';
 
 import '../../app/logging.dart';
+import '../../app/message.dart';
 import '../../app/models.dart';
 import '../../app/state.dart';
 import '../../app/views/user_interaction.dart';
@@ -328,7 +329,26 @@ class IosOathStateNotifier extends OathStateNotifier {
 
   @override
   Future<void> reset() async {
-    await _session.execute('reset');
+    try {
+      await _session.execute('reset');
+    } on CancellationException {
+      rethrow;
+    } on Exception catch (error, stack) {
+      _log.error('OATH reset failed', error, stack);
+      final message = error is PlatformException
+          ? error.message ?? error.code
+          : error.toString();
+      ref
+          .read(withContextProvider)(
+            (context) async => showMessage(
+              context,
+              message,
+              duration: const Duration(seconds: 4),
+            ),
+          )
+          .ignore();
+      throw CancellationException();
+    }
   }
 
   @override

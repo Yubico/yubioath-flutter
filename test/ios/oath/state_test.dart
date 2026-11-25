@@ -392,6 +392,20 @@ void main() {
     },
   );
 
+  test('a failed reset cancels so the reset dialog can recover', () async {
+    start();
+    await container.read(oathStateProvider(path).future);
+    handler = (_) => throw PlatformException(
+      code: 'device_changed',
+      message: 'A different YubiKey was scanned.',
+    );
+    await expectLater(
+      container.read(oathStateProvider(path).notifier).reset(),
+      throwsA(isA<CancellationException>()),
+    );
+    expect(container.read(credentialListProvider(path)), hasLength(1));
+  });
+
   test('refresh retains manually calculated HOTP and touch codes', () async {
     final hotp = credential(id: '01', name: 'hotp', type: 16);
     final touch = credential(id: '02', name: 'touch', touch: true);
