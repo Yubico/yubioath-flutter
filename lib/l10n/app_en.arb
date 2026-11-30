@@ -581,7 +581,7 @@
     "l_ready_to_use": "Ready to use",
     "l_register_sk_on_websites": "Register as a Security Key on websites",
     "l_no_discoverable_accounts": "No passkeys stored",
-    "p_non_passkeys_note": "Non-passkey credentials may exist, but can not be listed.",
+    "p_non_passkeys_note": "Non-passkey credentials may exist, but cannot be listed.",
     "s_delete_passkey": "Delete passkey",
     "q_delete_passkey": "Delete passkey?",
     "l_delete_passkey_desc": "Remove the passkey from the YubiKey",
@@ -1088,6 +1088,8 @@
     "l_launch_app_on_usb_off": "Other apps can use the YubiKey over USB",
     "s_allow_screenshots": "Allow screenshots",
     "l_allow_screenshots_desc": "Allow other apps to take screenshots",
+    "l_nfc_tap_not_active": "Not active",
+    "l_nfc_tap_not_active_desc": "Add my.yubico.com to activate",
     "@_nfc": {},
 
     "s_nfc_ready_to_scan": "Ready to scan",
