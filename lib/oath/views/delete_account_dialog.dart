@@ -29,13 +29,42 @@ import '../keys.dart' as keys;
 import '../models.dart';
 import '../state.dart';
 
-class DeleteAccountDialog extends ConsumerWidget {
+class DeleteAccountDialog extends ConsumerStatefulWidget {
   final DevicePath devicePath;
   final OathCredential credential;
   const DeleteAccountDialog(this.devicePath, this.credential, {super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<DeleteAccountDialog> createState() =>
+      _DeleteAccountDialogState();
+}
+
+class _DeleteAccountDialogState extends ConsumerState<DeleteAccountDialog> {
+  bool _deleting = false;
+
+  Future<void> _delete() async {
+    final l10n = AppLocalizations.of(context);
+    final route = ModalRoute.of(context);
+    final withContext = ref.read(withContextProvider);
+    setState(() => _deleting = true);
+    try {
+      await ref
+          .read(credentialListProvider(widget.devicePath).notifier)
+          .deleteAccount(widget.credential);
+      await withContext((context) async {
+        // The dialog may already have been closed while deleting.
+        if (route?.isCurrent ?? false) Navigator.of(context).pop(true);
+        showMessage(context, l10n.s_account_deleted);
+      });
+    } on CancellationException catch (_) {
+      // ignored
+    } finally {
+      if (mounted) setState(() => _deleting = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     return BasicDialog(
       icon: Icon(Symbols.delete),
@@ -43,19 +72,7 @@ class DeleteAccountDialog extends ConsumerWidget {
       actions: [
         TextButton(
           key: keys.deleteButton,
-          onPressed: () async {
-            try {
-              await ref
-                  .read(credentialListProvider(devicePath).notifier)
-                  .deleteAccount(credential);
-              await ref.read(withContextProvider)((context) async {
-                Navigator.of(context).pop(true);
-                showMessage(context, l10n.s_account_deleted);
-              });
-            } on CancellationException catch (_) {
-              // ignored
-            }
-          },
+          onPressed: _deleting ? null : _delete,
           child: Text(l10n.s_delete),
         ),
       ],
