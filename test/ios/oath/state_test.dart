@@ -376,6 +376,41 @@ void main() {
     },
   );
 
+  test(
+    'adding several accounts uses one call and keeps partial results',
+    () async {
+      start();
+      await container.read(oathStateProvider(path).future);
+      final added = credential(id: '02', name: 'first');
+      handler = (_) => snapshot(
+        refreshed: false,
+        result: {
+          'added': [added],
+          'error': 'Tag was lost',
+        },
+      );
+
+      final list =
+          container.read(credentialListProvider(path).notifier)
+              as IosCredentialListNotifier;
+      expect(
+        await list.addAccounts([
+          (Uri.parse('otpauth://totp/first?secret=AAAAAAAAAAAAAAAA'), false),
+          (Uri.parse('otpauth://totp/second?secret=AAAAAAAAAAAAAAAA'), true),
+        ]),
+        (1, 'Tag was lost'),
+      );
+      expect(calls.last.method, 'addAccounts');
+      expect(calls.last.arguments['accounts'], hasLength(2));
+      expect(
+        container
+            .read(credentialListProvider(path))!
+            .map((pair) => pair.credential.name),
+        unorderedEquals(['test', 'first']),
+      );
+    },
+  );
+
   test('forgetting the password locks without contacting the key', () async {
     handler = (_) => snapshot(hasKey: true, remembered: true);
     start();

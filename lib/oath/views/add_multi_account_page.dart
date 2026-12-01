@@ -31,6 +31,7 @@ import '../../desktop/models.dart';
 import '../../exception/apdu_exception.dart';
 import '../../exception/cancellation_exception.dart';
 import '../../generated/l10n/app_localizations.dart';
+import '../../ios/oath/state.dart';
 import '../../widgets/responsive_dialog.dart';
 import '../models.dart';
 import '../state.dart';
@@ -61,6 +62,10 @@ class _OathAddMultiAccountPageState
 
   late Map<CredentialData, (bool, bool, bool)> _credStates;
   List<OathCredential>? _credentials;
+  bool _adding = false;
+
+  /// Accounts added before adding the rest failed, shown until closing.
+  final _added = <CredentialData>{};
 
   @override
   void initState() {
@@ -94,7 +99,12 @@ class _OathAddMultiAccountPageState
 
     return ResponsiveDialog(
       title: Text(l10n.s_add_accounts),
-      actions: [TextButton(onPressed: submit, child: Text(l10n.s_save))],
+      actions: [
+        TextButton(
+          onPressed: _adding ? null : submit,
+          child: Text(l10n.s_save),
+        ),
+      ],
       builder: (context, _) => Column(
         crossAxisAlignment: .start,
         mainAxisSize: .min,
@@ -210,7 +220,15 @@ class _OathAddMultiAccountPageState
                                     maxLines: 1,
                                     softWrap: false,
                                   ),
-                                if (!unique)
+                                if (_added.contains(cred))
+                                  Text(
+                                    l10n.s_account_added,
+                                    style: TextStyle(
+                                      color: colorScheme.primary,
+                                      fontSize: 12, // TODO: use Theme
+                                    ),
+                                  )
+                                else if (!unique)
                                   Text(
                                     l10n.l_account_already_exists,
                                     style: TextStyle(
@@ -285,6 +303,9 @@ class _OathAddMultiAccountPageState
       return;
     }
     final deviceNode = ref.watch(currentDeviceProvider);
+    final listNotifier = widget.devicePath != null
+        ? ref.read(credentialListProvider(widget.devicePath!).notifier)
+        : null;
     if (isAndroid &&
         (widget.devicePath == null || deviceNode?.transport == Transport.nfc)) {
       var uris = <String>[];
@@ -301,6 +322,8 @@ class _OathAddMultiAccountPageState
       }
 
       await _addCredentials(uris: uris, touchRequired: touchRequired);
+    } else if (listNotifier is IosCredentialListNotifier) {
+      await _addIosAccounts(listNotifier);
     } else {
       _credStates.forEach((cred, value) {
         if (value.$1) {
@@ -337,6 +360,52 @@ class _OathAddMultiAccountPageState
         l10n.l_account_add_failed(errorMessage),
         duration: const Duration(seconds: 4),
       );
+    }
+  }
+
+  /// Adds the selected accounts in one NFC session and closes when all were
+  /// added. Otherwise the dialog stays open and marks the added accounts.
+  Future<void> _addIosAccounts(IosCredentialListNotifier notifier) async {
+    final l10n = AppLocalizations.of(context);
+    final selected = [
+      for (final MapEntry(key: cred, value: (checked, touch, _))
+          in _credStates.entries)
+        if (checked) (cred, touch),
+    ];
+    setState(() => _adding = true);
+    try {
+      final (added, error) = await notifier.addAccounts([
+        for (final (cred, touch) in selected) (cred.toUri(), touch),
+      ]);
+      if (!mounted) return;
+      if (error == null) {
+        Navigator.of(context).pop();
+        showMessage(context, l10n.s_account_added);
+        return;
+      }
+      setState(() {
+        for (final (cred, touch) in selected.take(added)) {
+          _added.add(cred);
+          _credStates[cred] = (false, touch, false);
+        }
+      });
+      showMessage(
+        context,
+        l10n.l_account_add_failed(error),
+        duration: const Duration(seconds: 4),
+      );
+    } on CancellationException catch (_) {
+      // ignored
+    } catch (e) {
+      _log.error('Failed to add multiple accounts', e);
+      if (!mounted) return;
+      showMessage(
+        context,
+        l10n.l_account_add_failed(e is ApduException ? e.message : '$e'),
+        duration: const Duration(seconds: 4),
+      );
+    } finally {
+      if (mounted) setState(() => _adding = false);
     }
   }
 

@@ -24,7 +24,7 @@ final class OathManager {
     static let channelName = "com.yubico.authenticator/oath"
     private static let methods: Set<String> = [
         "get", "unlock", "setPassword", "unsetPassword", "forgetPassword",
-        "reset", "calculate", "addAccount", "renameAccount", "deleteAccount",
+        "reset", "calculate", "addAccount", "addAccounts", "renameAccount", "deleteAccount",
     ]
     private let managementManager: ManagementManager
     private let controller = OathController()
@@ -139,7 +139,8 @@ private actor OathController {
     /// Operations that change the key. Their result is kept even if reading
     /// the accounts afterwards fails.
     private static let writes: Set<String> = [
-        "setPassword", "unsetPassword", "reset", "addAccount", "renameAccount", "deleteAccount",
+        "setPassword", "unsetPassword", "reset", "addAccount", "addAccounts", "renameAccount",
+        "deleteAccount",
     ]
     private var accessKeys: [String: Data] = [:]
 
@@ -242,6 +243,34 @@ private actor OathController {
             }
             let credential = try await session.addCredential(template: template)
             result = serialize(credential)
+        case "addAccounts":
+            // Adds all accounts in one session, so NFC needs a single tap.
+            try requireUnlocked(locked)
+            guard let accounts = args["accounts"] as? [[String: Any]], !accounts.isEmpty else {
+                throw OathError.message("No OATH accounts to add")
+            }
+            let templates = try accounts.map { try makeTemplate($0) }
+            var existing = Set(try await session.listCredentials().map(\.id))
+            var added: [[String: Any]] = []
+            var failure: String?
+            for template in templates {
+                do {
+                    let id = Data(template.identifier.utf8)
+                    guard !existing.contains(id) else {
+                        throw OathError.message("An OATH account with this name and issuer already exists")
+                    }
+                    let credential = try await session.addCredential(template: template)
+                    added.append(serialize(credential))
+                    existing.insert(id)
+                } catch {
+                    // Report the accounts already added, so the app can show them.
+                    guard !added.isEmpty else { throw error }
+                    oathLog.warning("Adding OATH accounts stopped after \(added.count): \(String(describing: error), privacy: .private)")
+                    failure = error.localizedDescription
+                    break
+                }
+            }
+            result = ["added": added, "error": failure.map { $0 as Any } ?? NSNull()]
         case "calculate", "renameAccount", "deleteAccount":
             try requireUnlocked(locked)
             let id = try string("credentialId", args)

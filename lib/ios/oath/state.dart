@@ -78,6 +78,11 @@ List<OathPair> _applyResult(
       ...pairs,
       OathPair(OathCredential.fromJson(result as Map<String, dynamic>), null),
     ],
+    'addAccounts' => [
+      ...pairs,
+      for (final added in (result as Map<String, dynamic>)['added'] as List)
+        OathPair(OathCredential.fromJson(added as Map<String, dynamic>), null),
+    ],
     'renameAccount' => [
       for (final pair in pairs)
         pair.credential.id == id
@@ -462,8 +467,31 @@ class IosCredentialListNotifier extends OathCredentialListNotifier {
     Uri otpauth, {
     bool requireTouch = false,
   }) async {
+    final next = await _session.execute(
+      'addAccount',
+      _accountArguments(otpauth, requireTouch),
+    );
+    return OathCredential.fromJson(next.result as Map<String, dynamic>);
+  }
+
+  /// Adds [accounts] in one NFC session, in order. If adding stops after some
+  /// accounts were added, returns how many were added and the error.
+  Future<(int added, String? error)> addAccounts(
+    List<(Uri otpauth, bool requireTouch)> accounts,
+  ) async {
+    final next = await _session.execute('addAccounts', {
+      'accounts': [
+        for (final (otpauth, requireTouch) in accounts)
+          _accountArguments(otpauth, requireTouch),
+      ],
+    });
+    final result = next.result as Map<String, dynamic>;
+    return ((result['added'] as List).length, result['error'] as String?);
+  }
+
+  Map<String, Object?> _accountArguments(Uri otpauth, bool requireTouch) {
     final credential = CredentialData.fromOtpauth(otpauth);
-    final next = await _session.execute('addAccount', {
+    return {
       'credential': {
         ...credential.toJson(),
         'secret': Uint8List.fromList(
@@ -471,8 +499,7 @@ class IosCredentialListNotifier extends OathCredentialListNotifier {
         ),
       },
       'requireTouch': requireTouch,
-    });
-    return OathCredential.fromJson(next.result as Map<String, dynamic>);
+    };
   }
 
   @override
