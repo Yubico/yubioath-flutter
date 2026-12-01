@@ -77,14 +77,17 @@ class _OathAddMultiAccountPageState
     final colorScheme = Theme.of(context).colorScheme;
     final l10n = AppLocalizations.of(context);
 
-    if (widget.devicePath != null) {
+    final deviceNode = ref.watch(currentDeviceProvider);
+    // Without a device path (Android), use the tapped key to detect duplicates.
+    final credentialsPath = widget.devicePath ?? deviceNode?.path;
+    if (credentialsPath != null) {
       _credentials = ref
-          .watch(credentialListProvider(widget.devicePath!))
+          .watch(credentialListProvider(credentialsPath))
           ?.map((e) => e.credential)
           .toList();
 
       _numCreds = ref.watch(
-        credentialListProvider(widget.devicePath!)
+        credentialListProvider(credentialsPath)
             .select((value) => value?.length),
       );
     }
@@ -92,7 +95,6 @@ class _OathAddMultiAccountPageState
     // If the credential is not unique, make sure the checkbox is not checked
     checkForDuplicates();
 
-    final deviceNode = ref.watch(currentDeviceProvider);
     final OathState? oathState;
     if (widget.state == null && deviceNode != null) {
       oathState = ref
