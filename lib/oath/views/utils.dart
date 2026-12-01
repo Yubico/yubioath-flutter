@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2022-2025 Yubico.
+ * Copyright (C) 2022-2026 Yubico.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -89,11 +89,17 @@ Future<void> handleUri(
     showMessage(context, l10n.l_invalid_qr);
     return;
   }
+  // On Android, the key often only becomes known when it is tapped to save or
+  // unlock. Name the route so that main_page keeps the dialog open then.
+  final routeSettings = isAndroid
+      ? const RouteSettings(name: 'oath_add_account')
+      : null;
   if (creds.isEmpty) {
     showMessage(context, l10n.l_qr_not_found);
   } else if (creds.length == 1) {
     await showBlurDialog(
       context: context,
+      routeSettings: routeSettings,
       builder: (context) => OathAddAccountPage(
         devicePath,
         state,
@@ -104,6 +110,7 @@ Future<void> handleUri(
   } else {
     await showBlurDialog(
       context: context,
+      routeSettings: routeSettings,
       builder: (context) => OathAddMultiAccountPage(
         devicePath,
         state,
