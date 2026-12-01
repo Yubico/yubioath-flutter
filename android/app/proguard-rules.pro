@@ -35,8 +35,9 @@
 
 -keep class org.bouncycastle.** { *; }
 
-# these are not part of Android SDK (referenced by logback via JNDI)
+# these are not part of Android SDK (referenced by logback and BouncyCastle via JNDI)
 -dontwarn javax.naming.Binding
+-dontwarn javax.naming.NameClassPair
 -dontwarn javax.naming.NamingEnumeration
 -dontwarn javax.naming.NamingException
 -dontwarn javax.naming.directory.Attribute
