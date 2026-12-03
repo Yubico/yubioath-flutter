@@ -261,6 +261,7 @@
     "p_operation_failed_try_again": "Thao tác không thành công, vui lòng thử lại.",
     "l_configuration_unsupported": "Cấu hình không được hỗ trợ",
     "p_scp_unsupported": "Để giao tiếp qua NFC, YubiKey yêu cầu công nghệ không được điện thoại này hỗ trợ. Vui lòng cắm YubiKey vào cổng USB của điện thoại.",
+    "p_fido_usb_unsupported": null,
     "@_general_errors": {},
 
     "l_error_occurred": "Đã xảy ra lỗi",

@@ -261,6 +261,7 @@
     "p_operation_failed_try_again": "הפעולה נכשלה, נא לנסות שוב.",
     "l_configuration_unsupported": "ההגדרות לא נתמכות",
     "p_scp_unsupported": "כדי לתקשר דרך NFC, ה־YubiKey דורש טכנולוגיה שהטלפון הזה לא תומך בה. נא לחבר את ה־YubiKey לשקע ה־USB של הטלפון.",
+    "p_fido_usb_unsupported": null,
     "@_general_errors": {},
 
     "l_error_occurred": "אירעה שגיאה",

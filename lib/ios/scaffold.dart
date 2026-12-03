@@ -12,6 +12,7 @@ import '../app/views/device_error_screen.dart';
 import '../app/views/message_page.dart';
 import '../core/models.dart';
 import '../exception/cancellation_exception.dart';
+import '../fido/views/fingerprints_screen.dart';
 import '../fido/views/passkeys_screen.dart';
 import '../generated/l10n/app_localizations.dart';
 import '../home/views/home_message_page.dart';
@@ -61,6 +62,7 @@ class IOSScaffoldPage extends ConsumerWidget {
 
     if (section == Section.home ||
         section == Section.accounts ||
+        section == Section.fingerprints ||
         section == Section.passkeys) {
       final node = ref.watch(currentDeviceProvider);
       if (node != null) {
@@ -69,6 +71,16 @@ class IOSScaffoldPage extends ConsumerWidget {
             .when(
               data: (data) => switch (section) {
                 Section.home => HomeScreen(data, onRefresh: scanNfc),
+                Section.fingerprints ||
+                Section.passkeys when !iosSupportsFido(data) => MessagePage(
+                  title: title,
+                  capabilities: const [Capability.fido2],
+                  centered: true,
+                  header: l10n.s_unsupported_yk,
+                  message: l10n.p_fido_usb_unsupported,
+                ),
+                // Bio keys have no NFC, so FIDO is read like on desktop.
+                Section.fingerprints => FingerprintsScreen(data),
                 Section.passkeys => _IosPasskeysScreen(data),
                 _ => _IosAccountsScreen(data),
               },

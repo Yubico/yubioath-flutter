@@ -29,6 +29,7 @@ Future<Widget> initialize() async {
       supportedSectionsProvider.overrideWithValue(const [
         Section.home,
         Section.accounts,
+        Section.fingerprints,
         Section.passkeys,
         Section.certificates,
         Section.slots,
@@ -50,6 +51,7 @@ Future<Widget> initialize() async {
       credentialListProvider.overrideWith(buildIosCredentialList),
       fidoStateProvider.overrideWith2(IosFidoStateNotifier.new),
       credentialProvider.overrideWith2(IosFidoCredentialsNotifier.new),
+      fingerprintProvider.overrideWith2(IosFidoFingerprintsNotifier.new),
       qrScannerProvider.overrideWith(
         (ref) => IosQrScanner(ref.watch(withContextProvider)),
       ),

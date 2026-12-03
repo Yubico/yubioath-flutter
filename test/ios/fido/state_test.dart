@@ -63,7 +63,11 @@ void main() {
     },
   });
 
-  String snapshot({bool unlocked = false, Object? result}) => jsonEncode({
+  String snapshot({
+    bool unlocked = false,
+    Object? result,
+    List<Object>? fingerprints,
+  }) => jsonEncode({
     'state': {
       'info': {
         'options': {'clientPin': true, 'credMgmt': true},
@@ -83,6 +87,7 @@ void main() {
             },
           ]
         : null,
+    'fingerprints': fingerprints,
     'result': result,
   });
 
@@ -100,6 +105,7 @@ void main() {
         currentDeviceProvider.overrideWith(_CurrentDevice.new),
         fidoStateProvider.overrideWith2(IosFidoStateNotifier.new),
         credentialProvider.overrideWith2(IosFidoCredentialsNotifier.new),
+        fingerprintProvider.overrideWith2(IosFidoFingerprintsNotifier.new),
       ],
     );
     container.read(_deviceData.notifier).state = AsyncData(
@@ -108,6 +114,7 @@ void main() {
     container.listen(iosFidoNfcReadRequestedProvider(path), (_, _) {});
     container.listen(fidoStateProvider(path), (_, _) {});
     container.listen(credentialProvider(path), (_, _) {});
+    container.listen(fingerprintProvider(path), (_, _) {});
   });
 
   tearDown(() {
@@ -189,5 +196,79 @@ void main() {
     expect(events, [InteractionEvent.wait]);
     await container.pump();
     expect(calls.map((c) => c.method), ['get', 'reset']);
+  });
+
+  Future<void> sendFingerprintEvent(Map<String, Object> event) =>
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .handlePlatformMessage(
+            channel.name,
+            channel.codec.encodeMethodCall(
+              MethodCall('fingerprintEvent', jsonEncode(event)),
+            ),
+            (_) {},
+          );
+
+  test('fingerprint capture events stream until enrolled', () async {
+    request();
+    await container.read(fidoStateProvider(path).future);
+    handler = (call) async {
+      await sendFingerprintEvent({'status': 'capture', 'remaining': 2});
+      await sendFingerprintEvent({'status': 'capture-error', 'code': 3});
+      return snapshot(
+        unlocked: true,
+        result: {'success': true, 'template_id': 'aa', 'name': null},
+        fingerprints: [
+          {'template_id': 'aa', 'name': null},
+        ],
+      );
+    };
+    final events = await container
+        .read(fingerprintProvider(path).notifier)
+        .registerFingerprint()
+        .toList();
+    expect(events, [
+      FingerprintEvent.capture(2),
+      FingerprintEvent.error(3),
+      FingerprintEvent.complete(Fingerprint('aa', null)),
+    ]);
+    expect(await container.read(fingerprintProvider(path).future), [
+      Fingerprint('aa', null),
+    ]);
+  });
+
+  test('closing the enrollment cancels it on the key', () async {
+    request();
+    await container.read(fidoStateProvider(path).future);
+    final done = Completer<String>();
+    handler = (call) =>
+        call.method == 'cancelRegisterFingerprint' ? null : done.future;
+    final subscription = container
+        .read(fingerprintProvider(path).notifier)
+        .registerFingerprint()
+        .listen((_) {});
+    await container.pump();
+    await subscription.cancel();
+    expect(calls.last.method, 'cancelRegisterFingerprint');
+    done.complete(
+      snapshot(result: {'success': false, 'status': 'user-cancelled'}),
+    );
+  });
+
+  test('FIDO is not sent over USB to keys before firmware 5.8', () async {
+    container.read(_deviceData.notifier).state = AsyncData(
+      YubiKeyData(
+        DeviceNode.usbYubiKey(path, 'YubiKey', null, info),
+        'YubiKey',
+        info,
+      ),
+    );
+    container.listen(iosFidoSessionStatusProvider(path), (_, _) {});
+    request();
+    await Future<void>.delayed(Duration.zero);
+    expect(
+      container.read(iosFidoSessionStatusProvider(path)).error,
+      isA<PlatformException>(),
+    );
+    expect(calls, isEmpty);
   });
 }

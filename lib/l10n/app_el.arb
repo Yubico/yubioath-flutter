@@ -261,6 +261,7 @@
     "p_operation_failed_try_again": "Η λειτουργία απέτυχε, παρακαλώ προσπαθήστε ξανά.",
     "l_configuration_unsupported": "Η διαμόρφωση δεν υποστηρίζεται",
     "p_scp_unsupported": "Για επικοινωνία μέσω NFC, το YubiKey απαιτεί τεχνολογία η οποία δεν υποστηρίζεται από αυτό το τηλέφωνο. Παρακαλούμε συνδέστε το YubiKey στη θύρα USB του τηλεφώνου.",
+    "p_fido_usb_unsupported": null,
     "@_general_errors": {},
 
     "l_error_occurred": "Παρουσιάστηκε σφάλμα",

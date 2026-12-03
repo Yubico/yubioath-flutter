@@ -261,6 +261,7 @@
     "p_operation_failed_try_again": "De bewerking is mislukt, probeer het opnieuw.",
     "l_configuration_unsupported": "Configuratie niet ondersteund",
     "p_scp_unsupported": "Om NFC te gebruiken vereist de YubiKey technologie die niet door deze telefoon wordt ondersteund. Sluit de YubiKey aan op de USB-poort van de telefoon.",
+    "p_fido_usb_unsupported": null,
     "@_general_errors": {},
 
     "l_error_occurred": "Er is een fout opgetreden",

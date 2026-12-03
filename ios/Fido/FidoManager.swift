@@ -17,16 +17,18 @@ private let fidoLog = Logger(subsystem: "com.yubico.authenticator", category: "f
 /// MethodChannel handler for the FIDO2 application.
 ///
 /// Every call runs in one connection (one NFC tap) and returns the FIDO state,
-/// plus the passkeys when a valid PIN is given. Dart keeps the PIN in memory.
+/// plus the passkeys and fingerprints when a valid PIN is given. Dart keeps the PIN in memory.
 /// A remembered read-only token, stored in Keychain, lists passkeys without the PIN.
 @MainActor
 final class FidoManager {
     static let channelName = "com.yubico.authenticator/fido"
     private static let methods: Set<String> = [
         "get", "unlock", "setPin", "deleteCredential", "enableEnterpriseAttestation", "reset",
+        "registerFingerprint", "renameFingerprint", "deleteFingerprint",
     ]
     private let managementManager: ManagementManager
     private var channel: FlutterMethodChannel?
+    private var enrollment: FidoEnrollment?
 
     init(managementManager: ManagementManager) {
         self.managementManager = managementManager
@@ -42,12 +44,24 @@ final class FidoManager {
     }
 
     private func handle(_ call: FlutterMethodCall, result: @escaping FlutterResult) {
+        if call.method == "cancelRegisterFingerprint" {
+            enrollment?.cancel()
+            return result(nil)
+        }
         guard Self.methods.contains(call.method) else {
             return result(FlutterMethodNotImplemented)
         }
         let method = call.method
         let args = call.arguments as? [String: Any] ?? [:]
-        Task {
+        var enrollment: FidoEnrollment?
+        if method == "registerFingerprint" {
+            self.enrollment?.cancel()
+            enrollment = FidoEnrollment { [weak self] event in
+                await self?.sendFingerprintEvent(event)
+            }
+            self.enrollment = enrollment
+        }
+        Task { [enrollment] in
             do {
                 let outcome = try await managementManager.runApplicationOperation(
                     expectedDevice: args["expectedDevice"],
@@ -57,7 +71,8 @@ final class FidoManager {
                         method,
                         args: args,
                         connection: connection,
-                        scpKeyParams: scpKeyParams
+                        scpKeyParams: scpKeyParams,
+                        enrollment: enrollment
                     )
                 }
                 result(outcome.value)
@@ -69,6 +84,10 @@ final class FidoManager {
                 result(flutterError)
             }
         }
+    }
+
+    private func sendFingerprintEvent(_ event: String) {
+        channel?.invokeMethod("fingerprintEvent", arguments: event)
     }
 
     private static func flutterError(_ error: Error) -> FlutterError {
@@ -117,7 +136,8 @@ private enum FidoController {
         _ method: String,
         args: [String: Any],
         connection: any SmartCardConnection,
-        scpKeyParams: SCPKeyParams?
+        scpKeyParams: SCPKeyParams?,
+        enrollment: FidoEnrollment?
     ) async throws -> String {
         let session = try await CTAP2.Session.makeSession(connection: connection, scpKeyParams: scpKeyParams)
         var pin = args["pin"] as? String
@@ -185,6 +205,21 @@ private enum FidoController {
             guard let token else { throw FidoError.message("Unlock FIDO before changing settings") }
             try await session.config(token: token).enableEnterpriseAttestation()
             info = try await session.getInfo()
+        case "registerFingerprint", "renameFingerprint", "deleteFingerprint":
+            guard let token else { throw FidoError.message("Unlock FIDO before managing fingerprints") }
+            let bio = try await session.bioEnrollment(token: token)
+            switch method {
+            case "registerFingerprint":
+                guard let enrollment else { throw FidoError.message("Missing fingerprint enrollment") }
+                result = try await registerFingerprint(bio, name: args["name"] as? String, enrollment: enrollment)
+            case "renameFingerprint":
+                try await bio.setFriendlyName(try string("name", args), for: try templateId(args))
+                result = ["success": true]
+            default:
+                try await bio.removeEnrollment(try templateId(args))
+                result = ["success": true]
+            }
+            info = try await session.getInfo()
         default:
             break
         }
@@ -198,6 +233,16 @@ private enum FidoController {
                 guard token == nil, isPinAuthInvalid(error) else { throw error }
                 try FidoTokenStore.delete(remembered)
                 remembered = nil
+            }
+        }
+        var fingerprints: [[String: Any]]?
+        if let token, info.options.bioEnroll != nil {
+            fingerprints = try await session.bioEnrollment(token: token).enrollments.enumerate().map {
+                [
+                    "template_id": hex($0.templateId),
+                    // Empty names are shown as unnamed, like on desktop.
+                    "name": $0.friendlyName.flatMap { $0.isEmpty ? nil : $0 as Any } ?? NSNull(),
+                ]
             }
         }
         let retries = info.options.clientPin == true ? try await session.getPinRetries().retries : nil
@@ -223,6 +268,7 @@ private enum FidoController {
                 "pin_retries": retries.map { $0 as Any } ?? NSNull(),
             ],
             "credentials": credentials.map { $0 as Any } ?? NSNull(),
+            "fingerprints": fingerprints.map { $0 as Any } ?? NSNull(),
             "result": result,
         ])
         guard let json = String(data: data, encoding: .utf8) else {
@@ -243,6 +289,7 @@ private enum FidoController {
         var permissions = CTAP2.ClientPin.Permission()
         if supportsCredentialManagement(info) { permissions.insert(.credentialManagement) }
         if info.options.authenticatorConfig == true { permissions.insert(.authenticatorConfig) }
+        if info.options.bioEnroll != nil { permissions.insert(.bioEnrollment) }
         guard permissions.isEmpty else {
             return try await session.getPinUVToken(using: .pin(pin), permissions: permissions)
         }
@@ -297,6 +344,75 @@ private enum FidoController {
             }
         }
         return credentials
+    }
+
+    /// Streams capture events to Dart until the fingerprint is enrolled, timed out or cancelled.
+    private static func registerFingerprint(
+        _ bio: CTAP2.BioEnrollment,
+        name: String?,
+        enrollment: FidoEnrollment
+    ) async throws -> [String: Any] {
+        let capture = Task { () async throws -> Data? in
+            for try await sample in bio.enroll() {
+                switch sample {
+                case .waitingForUser:
+                    break
+                case let .sample(status, remaining):
+                    await enrollment.emit(status == .good
+                        ? ["status": "capture", "remaining": Int(remaining)]
+                        : ["status": "capture-error", "code": sampleCode(status)])
+                case let .completed(templateId, _):
+                    await enrollment.emit(["status": "capture", "remaining": 0])
+                    return templateId
+                }
+            }
+            return nil
+        }
+        enrollment.start(capture)
+        let templateId: Data?
+        do {
+            templateId = try await capture.value
+        } catch CTAP2.SessionError.ctapError(.userActionTimeout, _) {
+            try? await bio.cancelEnrollment()
+            return ["success": false, "status": "user-action-timeout"]
+        } catch CTAP2.SessionError.ctapError(.keepaliveCancel, _) {
+            templateId = nil
+        }
+        guard let templateId else {
+            // Waits for the cancelled capture to finish, so the next operation finds the key idle.
+            try? await bio.cancelEnrollment()
+            return ["success": false, "status": "user-cancelled"]
+        }
+        if let name, !name.isEmpty {
+            try await bio.setFriendlyName(name, for: templateId)
+        }
+        return ["success": true, "template_id": hex(templateId), "name": name.map { $0 as Any } ?? NSNull()]
+    }
+
+    /// The CTAP lastEnrollSampleStatus byte.
+    private static func sampleCode(_ status: CTAP2.BioEnrollment.SampleStatus) -> Int {
+        switch status {
+        case .good: 0x00
+        case .tooHigh: 0x01
+        case .tooLow: 0x02
+        case .tooLeft: 0x03
+        case .tooRight: 0x04
+        case .tooFast: 0x05
+        case .tooSlow: 0x06
+        case .poorQuality: 0x07
+        case .tooSkewed: 0x08
+        case .tooShort: 0x09
+        case .mergeFailure: 0x0A
+        case .exists: 0x0B
+        case .noUserActivity: 0x0D
+        case .noUserPresenceTransition: 0x0E
+        case let .other(code): Int(code)
+        }
+    }
+
+    private static func templateId(_ args: [String: Any]) throws -> Data {
+        guard let templateId = parseHex(args["templateId"]) else { throw FidoError.message("Invalid fingerprint ID") }
+        return templateId
     }
 
     private static func string(_ key: String, _ args: [String: Any]) throws -> String {
@@ -415,6 +531,40 @@ private enum FidoTokenStore {
 
     private static func hex(_ data: Data) -> String {
         data.map { String(format: "%02x", $0) }.joined()
+    }
+}
+
+/// Lets `cancelRegisterFingerprint` stop a running `registerFingerprint`.
+private final class FidoEnrollment: @unchecked Sendable {
+    private let send: @Sendable (String) async -> Void
+    private let lock = NSLock()
+    private var capture: Task<Data?, Error>?
+    private var cancelled = false
+
+    init(send: @escaping @Sendable (String) async -> Void) {
+        self.send = send
+    }
+
+    func emit(_ event: [String: Any]) async {
+        guard let data = try? JSONSerialization.data(withJSONObject: event),
+              let json = String(data: data, encoding: .utf8) else { return }
+        await send(json)
+    }
+
+    func start(_ capture: Task<Data?, Error>) {
+        lock.lock()
+        self.capture = capture
+        let cancelled = cancelled
+        lock.unlock()
+        if cancelled { capture.cancel() }
+    }
+
+    func cancel() {
+        lock.lock()
+        cancelled = true
+        let capture = capture
+        lock.unlock()
+        capture?.cancel()
     }
 }
 
