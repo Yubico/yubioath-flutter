@@ -18,6 +18,7 @@ private let fidoLog = Logger(subsystem: "com.yubico.authenticator", category: "f
 ///
 /// Every call runs in one connection (one NFC tap) and returns the FIDO state,
 /// plus the passkeys when a valid PIN is given. Dart keeps the PIN in memory.
+/// A remembered read-only token, stored in Keychain, lists passkeys without the PIN.
 @MainActor
 final class FidoManager {
     static let channelName = "com.yubico.authenticator/fido"
@@ -121,6 +122,8 @@ private enum FidoController {
         let session = try await CTAP2.Session.makeSession(connection: connection, scpKeyParams: scpKeyParams)
         var pin = args["pin"] as? String
         var result: Any = NSNull()
+        // Looked up first, since a reset or PIN change makes it unrecognizable.
+        var remembered = try await FidoTokenStore.find(session)
 
         switch method {
         case "unlock":
@@ -135,12 +138,16 @@ private enum FidoController {
                 }
                 pin = newPin
                 result = ["success": true]
+                try FidoTokenStore.delete(remembered)
+                remembered = nil
             } catch {
                 result = try await pinFailure(error, session: session)
             }
         case "reset":
             try await session.reset().value
             pin = nil
+            try FidoTokenStore.delete(remembered)
+            remembered = nil
         default:
             break
         }
@@ -149,6 +156,10 @@ private enum FidoController {
         var token: CTAP2.Token?
         if let pin, info.options.clientPin == true {
             do {
+                if method == "unlock", args["remember"] as? Bool == true, remembered == nil,
+                   info.options.perCredMgmtRO == true {
+                    remembered = try await FidoTokenStore.create(session, info: info, pin: pin)
+                }
                 token = try await makeToken(session, info: info, pin: pin)
                 if method == "unlock" { result = ["success": true] }
             } catch {
@@ -179,8 +190,15 @@ private enum FidoController {
         }
 
         var credentials: [[String: Any]]?
-        if let token, supportsCredentialManagement(info) {
-            credentials = try await listCredentials(session, token: token)
+        if let readToken = token ?? remembered?.token, supportsCredentialManagement(info) {
+            do {
+                credentials = try await listCredentials(session, token: readToken)
+            } catch {
+                // The key no longer accepts the remembered token, e.g. after a PIN change elsewhere.
+                guard token == nil, isPinAuthInvalid(error) else { throw error }
+                try FidoTokenStore.delete(remembered)
+                remembered = nil
+            }
         }
         let retries = info.options.clientPin == true ? try await session.getPinRetries().retries : nil
 
@@ -194,15 +212,14 @@ private enum FidoController {
                         "bioEnroll": info.options.bioEnroll.map { $0 as Any } ?? NSNull(),
                         "alwaysUv": info.options.alwaysUV ?? false,
                         "ep": info.options.enterpriseAttestation.map { $0 as Any } ?? NSNull(),
-                        // Hides "remember PIN"; iOS does not store a read-only token.
-                        "perCredMgmtRO": false,
+                        "perCredMgmtRO": info.options.perCredMgmtRO ?? false,
                     ],
                     "min_pin_length": Int(info.minPinLength ?? 4),
                     "force_pin_change": info.forcePinChange ?? false,
                     "remaining_disc_creds": info.remainingDiscoverableCredentials.map { Int($0) as Any } ?? NSNull(),
                 ],
                 "unlocked": token != nil,
-                "unlocked_read": token != nil,
+                "unlocked_read": token != nil || remembered != nil,
                 "pin_retries": retries.map { $0 as Any } ?? NSNull(),
             ],
             "credentials": credentials.map { $0 as Any } ?? NSNull(),
@@ -256,13 +273,19 @@ private enum FidoController {
         }
     }
 
+    private static func isPinAuthInvalid(_ error: Error) -> Bool {
+        guard let sessionError = error as? CTAP2.SessionError,
+              case let .ctapError(code, _) = sessionError else { return false }
+        return code == .pinAuthInvalid
+    }
+
     private static func listCredentials(
         _ session: CTAP2.Session,
         token: CTAP2.Token
     ) async throws -> [[String: Any]] {
         let management = try await session.credentialManagement(token: token)
         var credentials: [[String: Any]] = []
-        for try await rp in management.rps {
+        for rp in try await management.rps.enumerate() {
             for try await credential in management.credentials(for: rp.rpIdHash) {
                 credentials.append([
                     "rp_id": rp.rp.id,
@@ -292,6 +315,102 @@ private enum FidoController {
             index = next
         }
         return data
+    }
+
+    private static func hex(_ data: Data) -> String {
+        data.map { String(format: "%02x", $0) }.joined()
+    }
+}
+
+/// Persistent read-only tokens ("remember PIN"), stored per key identifier like on Android and desktop.
+private enum FidoTokenStore {
+    struct Remembered {
+        let identifier: String
+        let token: CTAP2.Token
+    }
+
+    private static let service = "com.yubico.authenticator.fido.ppuat"
+
+    /// Finds the stored token that decrypts this key's identifier.
+    static func find(_ session: CTAP2.Session) async throws -> Remembered? {
+        let stored = try readAll()
+        guard !stored.isEmpty else { return nil }
+        let info = try await session.getInfo()
+        guard info.options.perCredMgmtRO == true, let encrypted = info.encIdentifier else { return nil }
+        for (identifier, data) in stored {
+            guard let first = data.first,
+                  let version = CTAP2.ClientPin.ProtocolVersion(rawValue: Int(first)),
+                  let token = try? CTAP2.Token(data: Data(data.dropFirst()), protocolVersion: version),
+                  let decrypted = try? encrypted.decryptedData(using: token),
+                  hex(decrypted) == identifier else { continue }
+            return Remembered(identifier: identifier, token: token)
+        }
+        return nil
+    }
+
+    /// Gets a persistent token with `pin` and stores it. PIN errors are thrown.
+    static func create(
+        _ session: CTAP2.Session,
+        info: CTAP2.GetInfo.Response,
+        pin: String
+    ) async throws -> Remembered? {
+        guard let encrypted = info.encIdentifier else { return nil }
+        let token = try await session.getPinUVToken(
+            using: .pin(pin),
+            permissions: .persistentCredentialManagement
+        )
+        let identifier = hex(try encrypted.decryptedData(using: token))
+        try save(Data([UInt8(token.protocolVersion.rawValue)]) + token.data, identifier: identifier)
+        return Remembered(identifier: identifier, token: token)
+    }
+
+    static func delete(_ remembered: Remembered?) throws {
+        guard let remembered else { return }
+        let status = SecItemDelete(query(remembered.identifier) as CFDictionary)
+        guard status == errSecSuccess || status == errSecItemNotFound else {
+            throw FidoError.message("Could not delete the remembered FIDO PIN from Keychain (\(status))")
+        }
+    }
+
+    private static func query(_ identifier: String? = nil) -> [String: Any] {
+        var query: [String: Any] = [
+            kSecClass as String: kSecClassGenericPassword,
+            kSecAttrService as String: service,
+        ]
+        if let identifier { query[kSecAttrAccount as String] = identifier }
+        return query
+    }
+
+    private static func readAll() throws -> [(String, Data)] {
+        var request = query()
+        request[kSecReturnAttributes as String] = true
+        request[kSecReturnData as String] = true
+        request[kSecMatchLimit as String] = kSecMatchLimitAll
+        var result: CFTypeRef?
+        let status = SecItemCopyMatching(request as CFDictionary, &result)
+        if status == errSecItemNotFound { return [] }
+        guard status == errSecSuccess, let items = result as? [[String: Any]] else {
+            throw FidoError.message("Could not read the remembered FIDO PIN from Keychain (\(status))")
+        }
+        return items.compactMap { item in
+            guard let identifier = item[kSecAttrAccount as String] as? String,
+                  let data = item[kSecValueData as String] as? Data else { return nil }
+            return (identifier, data)
+        }
+    }
+
+    private static func save(_ data: Data, identifier: String) throws {
+        let attributes: [String: Any] = [
+            kSecValueData as String: data,
+            kSecAttrAccessible as String: kSecAttrAccessibleWhenUnlockedThisDeviceOnly,
+        ]
+        var status = SecItemUpdate(query(identifier) as CFDictionary, attributes as CFDictionary)
+        if status == errSecItemNotFound {
+            status = SecItemAdd(query(identifier).merging(attributes) { _, value in value } as CFDictionary, nil)
+        }
+        guard status == errSecSuccess else {
+            throw FidoError.message("Could not save the remembered FIDO PIN in Keychain (\(status))")
+        }
     }
 
     private static func hex(_ data: Data) -> String {

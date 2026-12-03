@@ -224,7 +224,11 @@ class IosFidoStateNotifier extends FidoStateNotifier {
   @override
   Future<PinResult> unlock(String pin, {bool remember = false}) async =>
       _pinResult(
-        await _session.execute('unlock', arguments: {'pin': pin}, newPin: pin),
+        await _session.execute(
+          'unlock',
+          arguments: {'pin': pin, 'remember': remember},
+          newPin: pin,
+        ),
       );
 
   @override

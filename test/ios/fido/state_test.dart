@@ -155,6 +155,17 @@ void main() {
     expect((calls.last.arguments as Map)['pin'], isNull);
   });
 
+  test('remember PIN is passed to the key', () async {
+    request();
+    await container.read(fidoStateProvider(path).future);
+    handler = (_) => snapshot(unlocked: true, result: {'success': true});
+    await container
+        .read(fidoStateProvider(path).notifier)
+        .unlock('1234', remember: true);
+    expect(calls.last.method, 'unlock');
+    expect((calls.last.arguments as Map)['remember'], isTrue);
+  });
+
   test('wrong PIN reports remaining retries', () async {
     request();
     await container.read(fidoStateProvider(path).future);
