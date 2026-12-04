@@ -36,69 +36,181 @@ fn capture_screen() -> Result<RgbaImage, String> {
         .map_err(|e| format!("Failed to capture screenshot: {e}"))
 }
 
+// Screenshots may contain secrets, so Linux capture avoids files where it can.
+// X11 is read directly into memory, and grim writes to a pipe. Tools that
+// require an output path write into a private directory, preferably in the
+// per-user runtime tmpfs, which is removed after reading.
 #[cfg(target_os = "linux")]
 fn capture_screen() -> Result<RgbaImage, String> {
-    use std::process::Command;
-
-    let tmp = std::env::temp_dir().join(format!("qr_capture_{}.png", std::process::id()));
-    let tmp_path = tmp.to_str().ok_or("Invalid temp path")?;
-
-    // Restore original LD_LIBRARY_PATH if it was overridden (e.g., by PyInstaller)
-    let mut env_override = Vec::new();
-    if let Ok(orig) = std::env::var("LD_LIBRARY_PATH_ORIG") {
-        env_override.push(("LD_LIBRARY_PATH", orig));
+    let wayland = std::env::var_os("WAYLAND_DISPLAY").is_some()
+        || std::env::var("XDG_SESSION_TYPE").is_ok_and(|t| t == "wayland");
+    // XWayland only exposes X11 clients, so the root window is not a usable
+    // screenshot in a Wayland session.
+    if !wayland && std::env::var_os("DISPLAY").is_some() {
+        match capture_x11() {
+            Ok(img) => return Ok(img),
+            Err(e) => log::debug!("X11 screen capture failed: {e}"),
+        }
     }
 
-    // Try gnome-screenshot
-    let result = Command::new("gnome-screenshot")
-        .args(["-f", tmp_path])
-        .envs(env_override.iter().map(|(k, v)| (*k, v.as_str())))
-        .status();
-
-    if let Ok(status) = result
-        && status.success()
-    {
-        let img = image::open(&tmp)
-            .map_err(|e| format!("Failed to open screenshot: {e}"))?
-            .into_rgba8();
-        let _ = std::fs::remove_file(&tmp);
-        return Ok(img);
+    match capture_grim() {
+        Ok(img) => return Ok(img),
+        Err(e) => log::debug!("grim screen capture failed: {e}"),
     }
 
-    // Try spectacle (KDE)
-    let result = Command::new("spectacle")
-        .args(["-b", "-n", "-o", tmp_path])
-        .envs(env_override.iter().map(|(k, v)| (*k, v.as_str())))
-        .status();
-
-    if let Ok(status) = result
-        && status.success()
-    {
-        let img = image::open(&tmp)
-            .map_err(|e| format!("Failed to open screenshot: {e}"))?
-            .into_rgba8();
-        let _ = std::fs::remove_file(&tmp);
-        return Ok(img);
+    let dir = PrivateDir::new().map_err(|e| format!("Failed to create temp dir: {e}"))?;
+    let path = dir.0.join("screenshot.png");
+    let path_str = path.to_str().ok_or("Invalid temp path")?;
+    let tools: [(&str, &[&str]); 2] = [
+        ("gnome-screenshot", &["-f", path_str]),
+        ("spectacle", &["-b", "-n", "-o", path_str]),
+    ];
+    for (tool, args) in tools {
+        match screenshot_command(tool).args(args).status() {
+            Ok(status) if status.success() => {
+                return image::open(&path)
+                    .map(|img| img.into_rgba8())
+                    .map_err(|e| format!("Failed to open screenshot: {e}"));
+            }
+            Ok(status) => log::debug!("{tool} failed: {status}"),
+            Err(e) => log::debug!("{tool} failed: {e}"),
+        }
     }
-
-    // Try grim (Wayland/Sway)
-    let result = Command::new("grim")
-        .args([tmp_path])
-        .envs(env_override.iter().map(|(k, v)| (*k, v.as_str())))
-        .status();
-
-    if let Ok(status) = result
-        && status.success()
-    {
-        let img = image::open(&tmp)
-            .map_err(|e| format!("Failed to open screenshot: {e}"))?
-            .into_rgba8();
-        let _ = std::fs::remove_file(&tmp);
-        return Ok(img);
-    }
-
-    let _ = std::fs::remove_file(&tmp);
     Err("Unable to capture screenshot".to_string())
+}
+
+#[cfg(target_os = "linux")]
+fn capture_x11() -> Result<RgbaImage, String> {
+    use x11rb::connection::Connection;
+    use x11rb::protocol::xproto::{ConnectionExt, ImageFormat, ImageOrder};
+
+    let (conn, screen_num) = x11rb::connect(None).map_err(|e| e.to_string())?;
+    let setup = conn.setup();
+    let screen = setup.roots.get(screen_num).ok_or("Invalid X11 screen")?;
+    let (width, height) = (screen.width_in_pixels, screen.height_in_pixels);
+    let reply = conn
+        .get_image(ImageFormat::Z_PIXMAP, screen.root, 0, 0, width, height, !0)
+        .map_err(|e| e.to_string())?
+        .reply()
+        .map_err(|e| e.to_string())?;
+    let bits_per_pixel = setup
+        .pixmap_formats
+        .iter()
+        .find(|f| f.depth == reply.depth)
+        .map(|f| f.bits_per_pixel)
+        .ok_or("Unknown X11 pixmap format")?;
+    let visual = screen
+        .allowed_depths
+        .iter()
+        .flat_map(|d| &d.visuals)
+        .find(|v| v.visual_id == reply.visual)
+        .ok_or("Unknown X11 visual")?;
+    x11_to_rgba(
+        reply.data,
+        u32::from(width),
+        u32::from(height),
+        bits_per_pixel,
+        setup.image_byte_order == ImageOrder::MSB_FIRST,
+        [visual.red_mask, visual.green_mask, visual.blue_mask],
+    )
+}
+
+/// Convert a 32-bit-per-pixel X11 ZPixmap to RGBA.
+#[cfg(target_os = "linux")]
+fn x11_to_rgba(
+    mut data: Vec<u8>,
+    width: u32,
+    height: u32,
+    bits_per_pixel: u8,
+    msb_first: bool,
+    masks: [u32; 3],
+) -> Result<RgbaImage, String> {
+    if bits_per_pixel != 32 {
+        return Err(format!("Unsupported X11 pixel size: {bits_per_pixel}"));
+    }
+    if masks
+        .iter()
+        .any(|&m| m.count_ones() != 8 || m >> m.trailing_zeros() != 0xff)
+    {
+        return Err(format!("Unsupported X11 color masks: {masks:x?}"));
+    }
+    let len = width as usize * height as usize * 4;
+    if data.len() < len {
+        return Err("Truncated X11 image".to_string());
+    }
+    data.truncate(len);
+    let shifts = masks.map(|m| m.trailing_zeros());
+    for px in data.as_chunks_mut::<4>().0 {
+        let value = if msb_first {
+            u32::from_be_bytes(*px)
+        } else {
+            u32::from_le_bytes(*px)
+        };
+        for (c, shift) in shifts.iter().enumerate() {
+            px[c] = (value >> shift) as u8;
+        }
+        px[3] = 0xff;
+    }
+    RgbaImage::from_raw(width, height, data).ok_or_else(|| "Invalid X11 image".to_string())
+}
+
+#[cfg(target_os = "linux")]
+fn capture_grim() -> Result<RgbaImage, String> {
+    let output = screenshot_command("grim")
+        .arg("-")
+        .stdout(std::process::Stdio::piped())
+        .output()
+        .map_err(|e| e.to_string())?;
+    if !output.status.success() {
+        return Err(output.status.to_string());
+    }
+    image::load_from_memory(&output.stdout)
+        .map(|img| img.into_rgba8())
+        .map_err(|e| e.to_string())
+}
+
+/// Prepare a screenshot tool command that cannot read or write the RPC stream.
+#[cfg(target_os = "linux")]
+fn screenshot_command(program: &str) -> std::process::Command {
+    use std::process::{Command, Stdio};
+
+    let mut cmd = Command::new(program);
+    cmd.stdin(Stdio::null()).stdout(Stdio::null());
+    cmd
+}
+
+/// A newly created directory accessible only by the current user, removed on drop.
+#[cfg(target_os = "linux")]
+struct PrivateDir(std::path::PathBuf);
+
+#[cfg(target_os = "linux")]
+impl PrivateDir {
+    fn new() -> std::io::Result<Self> {
+        use std::os::unix::fs::DirBuilderExt;
+
+        let base = std::env::var_os("XDG_RUNTIME_DIR")
+            .map(std::path::PathBuf::from)
+            .filter(|p| p.is_absolute() && p.is_dir())
+            .unwrap_or_else(std::env::temp_dir);
+        loop {
+            let mut suffix = [0u8; 16];
+            getrandom::fill(&mut suffix).map_err(std::io::Error::other)?;
+            let path = base.join(format!("yubioath-qr-{}", hex::encode(suffix)));
+            // mkdir fails rather than following an existing path or symlink.
+            match std::fs::DirBuilder::new().mode(0o700).create(&path) {
+                Ok(()) => return Ok(Self(path)),
+                Err(e) if e.kind() == std::io::ErrorKind::AlreadyExists => continue,
+                Err(e) => return Err(e),
+            }
+        }
+    }
+}
+
+#[cfg(target_os = "linux")]
+impl Drop for PrivateDir {
+    fn drop(&mut self) {
+        let _ = std::fs::remove_dir_all(&self.0);
+    }
 }
 
 fn decode_qr(gray: &image::GrayImage) -> Result<Option<String>, String> {
@@ -189,6 +301,41 @@ mod tests {
         let truncated = image::imageops::crop_imm(&image, 0, 0, 116, 58).to_image();
         let data = png_base64(truncated);
         assert_eq!(scan_qr(Some(&data)).unwrap(), None);
+    }
+
+    #[cfg(target_os = "linux")]
+    #[test]
+    fn converts_x11_pixels() {
+        let masks = [0xff0000, 0x00ff00, 0x0000ff];
+        let lsb = x11_to_rgba(vec![3, 2, 1, 0, 6, 5, 4, 0, 9], 2, 1, 32, false, masks).unwrap();
+        assert_eq!(lsb.into_raw(), [1, 2, 3, 255, 4, 5, 6, 255]);
+        let msb = x11_to_rgba(vec![0, 1, 2, 3], 1, 1, 32, true, masks).unwrap();
+        assert_eq!(msb.into_raw(), [1, 2, 3, 255]);
+        let bgr = x11_to_rgba(vec![1, 2, 3, 0], 1, 1, 32, false, [0xff, 0xff00, 0xff0000]);
+        assert_eq!(bgr.unwrap().into_raw(), [1, 2, 3, 255]);
+    }
+
+    #[cfg(target_os = "linux")]
+    #[test]
+    fn rejects_unsupported_x11_pixels() {
+        let masks = [0xff0000, 0x00ff00, 0x0000ff];
+        assert!(x11_to_rgba(vec![0; 2], 1, 1, 16, false, masks).is_err());
+        assert!(x11_to_rgba(vec![0; 3], 1, 1, 32, false, masks).is_err());
+        assert!(x11_to_rgba(vec![0; 4], 1, 1, 32, false, [0xf800, 0x7e0, 0x1f]).is_err());
+    }
+
+    #[cfg(target_os = "linux")]
+    #[test]
+    fn private_dir_is_owner_only_and_removed() {
+        use std::os::unix::fs::PermissionsExt;
+
+        let dir = PrivateDir::new().unwrap();
+        let path = dir.0.clone();
+        std::fs::write(path.join("screenshot.png"), b"secret").unwrap();
+        let mode = std::fs::metadata(&path).unwrap().permissions().mode();
+        assert_eq!(mode & 0o077, 0);
+        drop(dir);
+        assert!(!path.exists());
     }
 
     #[test]
