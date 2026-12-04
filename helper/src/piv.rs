@@ -710,10 +710,10 @@ fn parse_file(data: &[u8], password: Option<&str>) -> ParsedFile {
 }
 
 fn decrypt_pem_private_key(pem_text: &str, password: &str) -> Result<Vec<u8>, RpcError> {
-    use pkcs8::EncryptedPrivateKeyInfo;
+    use pkcs8::EncryptedPrivateKeyInfoRef;
 
     let der = pem_decode(pem_text)?;
-    let enc_key = EncryptedPrivateKeyInfo::try_from(der.as_slice())
+    let enc_key = EncryptedPrivateKeyInfoRef::try_from(der.as_slice())
         .map_err(|e| RpcError::new("parse-error", format!("Failed to parse encrypted key: {e}")))?;
     let dec_key = enc_key
         .decrypt(password)
@@ -722,9 +722,9 @@ fn decrypt_pem_private_key(pem_text: &str, password: &str) -> Result<Vec<u8>, Rp
 }
 
 fn extract_from_pkcs12(data: &[u8], password: &str) -> Result<KeyCertPair, RpcError> {
-    use p12_keystore::{KeyStore, KeyStoreEntry};
+    use p12_keystore::{KeyStore, KeyStoreEntry, Pkcs12ImportPolicy};
 
-    let ks = KeyStore::from_pkcs12(data, password)
+    let ks = KeyStore::from_pkcs12(data, password, Pkcs12ImportPolicy::Strict)
         .map_err(|e| RpcError::new("parse-error", format!("Failed to parse PKCS#12: {e}")))?;
 
     let mut private_key = None;
@@ -732,8 +732,8 @@ fn extract_from_pkcs12(data: &[u8], password: &str) -> Result<KeyCertPair, RpcEr
 
     // Try to get key + cert from a key chain first
     if let Some((_, chain)) = ks.private_key_chain() {
-        private_key = Some(chain.key().to_vec());
-        if let Some(cert) = chain.chain().first() {
+        private_key = Some(chain.key().as_der().to_vec());
+        if let Some(cert) = chain.certs().first() {
             certificate = Some(cert.as_der().to_vec());
         }
     }
