@@ -74,7 +74,7 @@ jobs:
       - name: Build ykman-svc
         if: steps.cache-helper.outputs.cache-hit != 'true'
         run: |
-          cargo build --release --manifest-path yubikey-manager\Cargo.toml -p ykman-svc
+          cargo build --locked --release --manifest-path yubikey-manager\Cargo.toml -p ykman-svc
           Copy-Item yubikey-manager\target\release\ykman-svc.exe build\windows\ykman-svc.exe
 
       - name: Install Flutter
