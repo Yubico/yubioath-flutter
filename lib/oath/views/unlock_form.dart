@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2022-2025 Yubico.
+ * Copyright (C) 2022-2026 Yubico.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -46,11 +46,18 @@ class _UnlockFormState extends ConsumerState<UnlockForm> {
   bool _passwordIsWrong = false;
   String? _passwordError;
   bool _isObscure = true;
+  bool _routeWasCurrent = false;
 
   @override
-  void initState() {
-    super.initState();
-    _passwordFocus.requestFocus();
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    // Focus the password field whenever this route becomes the top one, e.g.
+    // when the NFC overlay shown on top of an add account dialog is dismissed.
+    final isCurrent = ModalRoute.of(context)?.isCurrent ?? true;
+    if (isCurrent && !_routeWasCurrent) {
+      _passwordFocus.requestFocus();
+    }
+    _routeWasCurrent = isCurrent;
   }
 
   @override
@@ -112,7 +119,9 @@ class _UnlockFormState extends ConsumerState<UnlockForm> {
                   key: keys.passwordField,
                   controller: _passwordController,
                   focusNode: _passwordFocus,
-                  autofocus: true,
+                  // Hidden routes (e.g. the OATH screen behind an add account dialog)
+                  // must not take focus from the route in front.
+                  autofocus: ModalRoute.of(context)?.isCurrent ?? true,
                   obscureText: _isObscure,
                   autofillHints: const [AutofillHints.password],
                   decoration: AppInputDecoration(

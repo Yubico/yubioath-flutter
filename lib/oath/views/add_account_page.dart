@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2022-2025 Yubico.
+ * Copyright (C) 2022-2026 Yubico.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -457,10 +457,11 @@ class _OathAddAccountPageState extends ConsumerState<OathAddAccountPage>
       child: ResponsiveDialog(
         title: Text(l10n.s_add_account),
         actions: [
-          TextButton(
-            onPressed: submit,
-            child: Text(l10n.s_save, key: keys.saveButton),
-          ),
+          if (!isLocked)
+            TextButton(
+              onPressed: submit,
+              child: Text(l10n.s_save, key: keys.saveButton),
+            ),
         ],
         builder: (context, fullScreen) => isLocked
             ? Padding(

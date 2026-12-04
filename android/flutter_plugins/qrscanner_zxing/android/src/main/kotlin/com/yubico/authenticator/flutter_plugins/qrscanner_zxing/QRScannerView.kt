@@ -21,7 +21,10 @@ import android.app.Activity
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.hardware.camera2.CameraManager
 import android.hardware.camera2.CaptureRequest
+import android.os.Handler
+import android.os.Looper
 import android.provider.Settings
 import android.util.Log
 import android.util.Size
@@ -30,6 +33,7 @@ import android.view.Surface
 import android.view.View
 import android.view.ViewTreeObserver
 import androidx.annotation.OptIn
+import androidx.camera.camera2.interop.Camera2CameraInfo
 import androidx.camera.camera2.interop.Camera2Interop
 import androidx.camera.camera2.interop.ExperimentalCamera2Interop
 import androidx.camera.core.CameraSelector
@@ -408,6 +412,9 @@ internal class QRScannerView
                 orientationEventListener.enable()
 
                 camera?.cameraInfo?.cameraState?.let {
+                    stateChangeObserver.cameraId = runCatching {
+                        Camera2CameraInfo.from(camera.cameraInfo).cameraId
+                    }.getOrNull()
                     it.removeObservers(lifecycleOwner)
                     it.observe(lifecycleOwner, stateChangeObserver)
                 }
@@ -563,6 +570,13 @@ internal class QRScannerView
     private class StateChangeObserver(val context: Context) : Observer<CameraState> {
         private var cameraOpened: Boolean = false
 
+        // Camera2 id of the bound camera, used to wait for the system to release it.
+        var cameraId: String? = null
+
+        private val handler = Handler(Looper.getMainLooper())
+        private val cameraManager = context.getSystemService(CameraManager::class.java)
+        private var releaseCallback: CameraManager.AvailabilityCallback? = null
+
         // Call before re-observing on a new camera session so that the CLOSED event
         // emitted by unbindAll() during rebind does not trigger a spurious broadcast.
         fun reset() { cameraOpened = false }
@@ -571,18 +585,64 @@ internal class QRScannerView
             Log.v(TAG, "Camera state changed to ${value.type}")
 
             if (value.type == CameraState.Type.OPEN) {
+                cancelReleaseWait()
                 cameraOpened = true
             }
 
             if (cameraOpened && value.type == CameraState.Type.CLOSED) {
                 Log.v(TAG, "Camera closed")
-                val stateChangedIntent =
-                    Intent("com.yubico.authenticator.QRScannerView.CameraClosed").apply {
-                        setPackage(context.packageName)
-                    }
-                context.sendBroadcast(stateChangedIntent)
                 cameraOpened = false
+                sendCameraClosedWhenReleased()
             }
+        }
+
+        // CameraX reports CLOSED before the system releases the camera, and some devices
+        // (Samsung) ignore NFC reader mode until then. Broadcast shortly after the camera
+        // is available again, so the restart does not race the device's NFC service.
+        private fun sendCameraClosedWhenReleased() {
+            cancelReleaseWait()
+            val id = cameraId
+            if (id == null || cameraManager == null) {
+                sendCameraClosed()
+                return
+            }
+            val callback = object : CameraManager.AvailabilityCallback() {
+                override fun onCameraAvailable(availableId: String) {
+                    if (availableId == id) {
+                        Log.v(TAG, "Camera $id released")
+                        cancelReleaseWait()
+                        handler.postDelayed(::sendCameraClosed, NFC_RESTART_DELAY_MS)
+                    }
+                }
+            }
+            releaseCallback = callback
+            cameraManager.registerAvailabilityCallback(callback, handler)
+            // Safety net: if the camera is not reported available (e.g. another app took
+            // it right away), restart NFC anyway instead of leaving it off.
+            handler.postDelayed({
+                Log.v(TAG, "Camera $id not released in time")
+                cancelReleaseWait()
+                sendCameraClosed()
+            }, CAMERA_RELEASE_TIMEOUT_MS)
+        }
+
+        private fun cancelReleaseWait() {
+            handler.removeCallbacksAndMessages(null)
+            releaseCallback?.let { cameraManager?.unregisterAvailabilityCallback(it) }
+            releaseCallback = null
+        }
+
+        private fun sendCameraClosed() {
+            val stateChangedIntent =
+                Intent("com.yubico.authenticator.QRScannerView.CameraClosed").apply {
+                    setPackage(context.packageName)
+                }
+            context.sendBroadcast(stateChangedIntent)
+        }
+
+        companion object {
+            const val CAMERA_RELEASE_TIMEOUT_MS = 3000L
+            const val NFC_RESTART_DELAY_MS = 300L
         }
     }
 
