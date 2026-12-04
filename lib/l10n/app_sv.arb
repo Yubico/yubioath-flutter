@@ -261,6 +261,7 @@
     "p_operation_failed_try_again": "Åtgärden misslyckades, vänligen försök igen.",
     "l_configuration_unsupported": "Konfiguration stöds inte",
     "p_scp_unsupported": "För att kommunicera via NFC kräver YubiKey teknik som inte stöds av den här telefonen. Anslut YubiKey till telefonens USB-port.",
+    "p_fido_usb_unsupported": null,
     "@_general_errors": {},
 
     "l_error_occurred": "Ett fel har inträffat",

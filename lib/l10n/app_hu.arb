@@ -261,6 +261,7 @@
     "p_operation_failed_try_again": "A művelet sikertelen volt, próbálja újra.",
     "l_configuration_unsupported": "Nem támogatott konfiguráció",
     "p_scp_unsupported": "Az NFC-n keresztüli kommunikációhoz a YubiKey olyan technológiát igényel, amelyet ez a telefon nem támogat. Kérjük, csatlakoztassa a YubiKey-t a telefon USB-portjához.",
+    "p_fido_usb_unsupported": null,
     "@_general_errors": {},
 
     "l_error_occurred": "Hiba lépett fel",

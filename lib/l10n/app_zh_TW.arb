@@ -261,6 +261,7 @@
     "p_operation_failed_try_again": "操作失敗，請再試一次。",
     "l_configuration_unsupported": "不支援的設定",
     "p_scp_unsupported": "如要使用 NFC 與 YubiKey 通訊，必須配置搭載了相應技術的手機。請將 YubiKey 插入手機的 USB 連接埠。",
+    "p_fido_usb_unsupported": null,
     "@_general_errors": {},
 
     "l_error_occurred": "發生錯誤",

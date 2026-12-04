@@ -261,6 +261,7 @@
     "p_operation_failed_try_again": "La operación ha fallado, por favor inténtalo de nuevo.",
     "l_configuration_unsupported": "Configuración no soportada",
     "p_scp_unsupported": "Para comunicarse a través de NFC, la YubiKey requiere una tecnología que no es compatible con este teléfono. Conecta la YubiKey al puerto USB del teléfono.",
+    "p_fido_usb_unsupported": null,
     "@_general_errors": {},
 
     "l_error_occurred": "Ha ocurrido un error",

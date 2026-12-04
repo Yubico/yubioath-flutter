@@ -261,6 +261,7 @@
     "p_operation_failed_try_again": "İşlem başarısız oldu, lütfen tekrar deneyin.",
     "l_configuration_unsupported": "Yapılandırma desteklenmiyor",
     "p_scp_unsupported": "NFC üzerinden iletişim kurmak için YubiKey'in bu telefon tarafından desteklenmeyen bir teknolojiye ihtiyacı vardır. Lütfen YubiKey'i telefonun USB girişine takın.",
+    "p_fido_usb_unsupported": null,
     "@_general_errors": {},
 
     "l_error_occurred": "Bir hata meydana geldi",

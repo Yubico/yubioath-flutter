@@ -261,6 +261,7 @@
     "p_operation_failed_try_again": "操作に失敗しました。もう一度やり直してください。",
     "l_configuration_unsupported": "設定に対応していません",
     "p_scp_unsupported": "YubiKey が NFCで通信するには、この携帯電話が対応していない技術が必要です。YubiKey を携帯電話の USB ポートに接続してください。",
+    "p_fido_usb_unsupported": null,
     "@_general_errors": {},
 
     "l_error_occurred": "エラーが発生しました",
