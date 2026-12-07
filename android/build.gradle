@@ -4,7 +4,7 @@ buildscript {
         mavenCentral()
     }
     dependencies {
-        classpath("org.jetbrains.kotlin:kotlin-gradle-plugin:2.4.21")
+        classpath("org.jetbrains.kotlin:kotlin-gradle-plugin:2.5.0")
     }
 }
 
@@ -34,7 +34,7 @@ subprojects {
     if (project.name == 'desktop_drop') {
         // Its bundled Kotlin plugin omits compiled classes from AGP's compile jar.
         buildscript.configurations.classpath.resolutionStrategy.force(
-            'org.jetbrains.kotlin:kotlin-gradle-plugin:2.4.21'
+            'org.jetbrains.kotlin:kotlin-gradle-plugin:2.5.0'
         )
     }
 }
