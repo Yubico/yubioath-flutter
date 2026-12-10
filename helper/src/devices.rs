@@ -452,7 +452,7 @@ fn negotiate_scp11b(device: &dyn YubiKeyDevice) -> Option<ScpKeyParams> {
 fn extract_ec_pubkey_from_cert(cert_der: &[u8]) -> Result<Vec<u8>, &'static str> {
     let cert =
         x509_cert::Certificate::from_der(cert_der).map_err(|_| "Failed to parse certificate")?;
-    let spki = &cert.tbs_certificate.subject_public_key_info;
+    let spki = cert.tbs_certificate().subject_public_key_info();
     let pk_bytes = spki
         .subject_public_key
         .as_bytes()

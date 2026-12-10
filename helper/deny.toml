@@ -3,10 +3,6 @@
 
 [advisories]
 version = 2
-ignore = [
-    # Retain the SDK's exception for RSA used in local PKCS#12 operations.
-    { id = "RUSTSEC-2023-0071", reason = "no patch available; only used for local PKCS#12 operations" },
-]
 
 [licenses]
 version = 2

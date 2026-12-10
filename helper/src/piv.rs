@@ -8,7 +8,7 @@ use serde_json::{Value, json};
 use sha2::Digest;
 
 use x509_cert::Certificate;
-use x509_cert::builder::{Builder, CertificateBuilder, Profile, RequestBuilder};
+use x509_cert::builder::{Builder, CertificateBuilder, RequestBuilder, profile::BuilderProfile};
 use x509_cert::der::{Decode, Encode, EncodePem, pem::LineEnding};
 use x509_cert::name::Name;
 use x509_cert::serial_number::SerialNumber;
@@ -576,19 +576,20 @@ fn generate_chuid(session: &mut PivSession<impl SmartCardConnection>) -> Result<
 fn parse_cert_info(cert_der: &[u8]) -> Option<Value> {
     let fingerprint = hex::encode(sha2::Sha256::digest(cert_der));
     let cert = Certificate::from_der(cert_der).ok()?;
-    let tbs = &cert.tbs_certificate;
+    let tbs = cert.tbs_certificate();
 
-    let subject = tbs.subject.to_string();
-    let issuer = tbs.issuer.to_string();
-    let serial = hex::encode(tbs.serial_number.as_bytes());
-    let not_before = tbs.validity.not_before.to_string();
-    let not_after = tbs.validity.not_after.to_string();
+    let subject = tbs.subject().to_string();
+    let issuer = tbs.issuer().to_string();
+    let serial = hex::encode(tbs.serial_number().as_bytes());
+    let not_before = tbs.validity().not_before.to_string();
+    let not_after = tbs.validity().not_after.to_string();
 
-    let key_type = PublicKey::from_spki(&tbs.subject_public_key_info.to_der().unwrap_or_default())
-        .ok()
-        .and_then(|pk| KeyType::from_public_key(&pk).ok())
-        .map(|kt| json!(kt as u8))
-        .unwrap_or(json!(null));
+    let key_type =
+        PublicKey::from_spki(&tbs.subject_public_key_info().to_der().unwrap_or_default())
+            .ok()
+            .and_then(|pk| KeyType::from_public_key(&pk).ok())
+            .map(|kt| json!(kt as u8))
+            .unwrap_or(json!(null));
 
     Some(json!({
         "key_type": key_type,
@@ -709,10 +710,10 @@ fn parse_file(data: &[u8], password: Option<&str>) -> ParsedFile {
 }
 
 fn decrypt_pem_private_key(pem_text: &str, password: &str) -> Result<Vec<u8>, RpcError> {
-    use pkcs8::EncryptedPrivateKeyInfo;
+    use pkcs8::EncryptedPrivateKeyInfoRef;
 
     let der = pem_decode(pem_text)?;
-    let enc_key = EncryptedPrivateKeyInfo::try_from(der.as_slice())
+    let enc_key = EncryptedPrivateKeyInfoRef::try_from(der.as_slice())
         .map_err(|e| RpcError::new("parse-error", format!("Failed to parse encrypted key: {e}")))?;
     let dec_key = enc_key
         .decrypt(password)
@@ -721,9 +722,9 @@ fn decrypt_pem_private_key(pem_text: &str, password: &str) -> Result<Vec<u8>, Rp
 }
 
 fn extract_from_pkcs12(data: &[u8], password: &str) -> Result<KeyCertPair, RpcError> {
-    use p12_keystore::{KeyStore, KeyStoreEntry};
+    use p12_keystore::{KeyStore, KeyStoreEntry, Pkcs12ImportPolicy};
 
-    let ks = KeyStore::from_pkcs12(data, password)
+    let ks = KeyStore::from_pkcs12(data, password, Pkcs12ImportPolicy::Strict)
         .map_err(|e| RpcError::new("parse-error", format!("Failed to parse PKCS#12: {e}")))?;
 
     let mut private_key = None;
@@ -731,8 +732,8 @@ fn extract_from_pkcs12(data: &[u8], password: &str) -> Result<KeyCertPair, RpcEr
 
     // Try to get key + cert from a key chain first
     if let Some((_, chain)) = ks.private_key_chain() {
-        private_key = Some(chain.key().to_vec());
-        if let Some(cert) = chain.chain().first() {
+        private_key = Some(chain.key().as_der().to_vec());
+        if let Some(cert) = chain.certs().first() {
             certificate = Some(cert.as_der().to_vec());
         }
     }
@@ -758,6 +759,45 @@ fn random_serial_number() -> Result<SerialNumber, RpcError> {
         buf[0] = 0x01;
     }
     SerialNumber::new(&buf).map_err(|e| RpcError::new("serial-error", format!("{e}")))
+}
+
+// Preserve the extensions emitted by the former x509-cert Profile::Root.
+struct SelfSignedRoot(Name);
+
+impl BuilderProfile for SelfSignedRoot {
+    fn get_issuer(&self, subject: &Name) -> Name {
+        subject.clone()
+    }
+
+    fn get_subject(&self) -> Name {
+        self.0.clone()
+    }
+
+    fn build_extensions(
+        &self,
+        spki: x509_cert::spki::SubjectPublicKeyInfoRef<'_>,
+        _: x509_cert::spki::SubjectPublicKeyInfoRef<'_>,
+        tbs: &x509_cert::TbsCertificate,
+    ) -> x509_cert::builder::Result<Vec<x509_cert::ext::Extension>> {
+        use x509_cert::ext::ToExtension;
+        use x509_cert::ext::pkix::{BasicConstraints, KeyUsage, KeyUsages, SubjectKeyIdentifier};
+
+        let subject = tbs.subject();
+        let mut extensions =
+            vec![SubjectKeyIdentifier::try_from(spki)?.to_extension(subject, &[])?];
+        extensions.push(
+            BasicConstraints {
+                ca: true,
+                path_len_constraint: None,
+            }
+            .to_extension(subject, &extensions)?,
+        );
+        extensions.push(
+            KeyUsage(KeyUsages::KeyCertSign | KeyUsages::CRLSign)
+                .to_extension(subject, &extensions)?,
+        );
+        Ok(extensions)
+    }
 }
 
 // --- SlotsNode ---
@@ -1246,15 +1286,14 @@ impl SlotNode {
                             let hash_alg = hash_algorithm_for_key_type(key_type);
                             let signer =
                                 PivSigner::new(session, self.slot, key_type, hash_alg, &spki_der);
-                            let builder =
-                                RequestBuilder::new(subject_name, &signer).map_err(|e| {
-                                    RpcError::new(
-                                        "device-error",
-                                        format!("Failed to create CSR builder: {e}"),
-                                    )
-                                })?;
+                            let builder = RequestBuilder::new(subject_name).map_err(|e| {
+                                RpcError::new(
+                                    "device-error",
+                                    format!("Failed to create CSR builder: {e}"),
+                                )
+                            })?;
 
-                            let csr = builder.build::<PivSignature>().map_err(|e| {
+                            let csr = builder.build::<_, PivSignature>(&signer).map_err(|e| {
                                 RpcError::new("device-error", format!("Failed to build CSR: {e}"))
                             })?;
 
@@ -1320,12 +1359,10 @@ impl SlotNode {
                                     session, self.slot, key_type, hash_alg, &spki_der,
                                 );
                                 let builder = CertificateBuilder::new(
-                                    Profile::Root,
+                                    SelfSignedRoot(subject_name),
                                     serial,
                                     validity,
-                                    subject_name,
-                                    spki.clone(),
-                                    &signer,
+                                    spki,
                                 )
                                 .map_err(|e| {
                                     RpcError::new(
@@ -1334,12 +1371,13 @@ impl SlotNode {
                                     )
                                 })?;
 
-                                let cert = builder.build::<PivSignature>().map_err(|e| {
-                                    RpcError::new(
-                                        "device-error",
-                                        format!("Failed to build certificate: {e}"),
-                                    )
-                                })?;
+                                let cert =
+                                    builder.build::<_, PivSignature>(&signer).map_err(|e| {
+                                        RpcError::new(
+                                            "device-error",
+                                            format!("Failed to build certificate: {e}"),
+                                        )
+                                    })?;
 
                                 cert.to_der().map_err(|e| {
                                     RpcError::new(
@@ -1494,7 +1532,7 @@ fn public_key_match(cert_der: &[u8], metadata: &yubikit::piv::SlotMetadata) -> b
         Ok(c) => c,
         Err(_) => return false,
     };
-    let cert_spki = match cert.tbs_certificate.subject_public_key_info.to_der() {
+    let cert_spki = match cert.tbs_certificate().subject_public_key_info().to_der() {
         Ok(der) => der,
         Err(_) => return false,
     };
