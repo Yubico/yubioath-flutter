@@ -77,6 +77,48 @@ jobs:
           cargo build --locked --release --manifest-path yubikey-manager\Cargo.toml -p ykman-svc
           Copy-Item yubikey-manager\target\release\ykman-svc.exe build\windows\ykman-svc.exe
 
+      # Some windows-11-arm images lack unzip in Git Bash, which flutter-action
+      # needs to extract the SDK on a cache miss. Use Windows' bsdtar instead.
+      - name: Provide unzip for flutter-action
+        if: matrix.arch == 'arm64'
+        shell: bash
+        run: |
+          if command -v unzip >/dev/null 2>&1; then
+            echo "unzip found: $(command -v unzip)"
+            exit 0
+          fi
+          shim_dir="$RUNNER_TEMP/unzip-shim"
+          mkdir -p "$shim_dir"
+          cat > "$shim_dir/unzip" <<'EOF'
+          #!/usr/bin/env bash
+          # Minimal unzip replacement supporting: unzip [-q] [-o] ARCHIVE -d DEST
+          set -eu
+          archive=""
+          dest="."
+          while [ $# -gt 0 ]; do
+            case "$1" in
+              -q|-o) ;;
+              -d) dest="$2"; shift ;;
+              -*) echo "unzip shim: unsupported option $1" >&2; exit 2 ;;
+              *) archive="$1" ;;
+            esac
+            shift
+          done
+          [ -n "$archive" ] || { echo "unzip shim: no archive given" >&2; exit 2; }
+          mkdir -p "$dest"
+          exec /c/Windows/System32/tar.exe -xf "$archive" -C "$dest"
+          EOF
+          chmod +x "$shim_dir/unzip"
+          # Self-test: round-trip a small zip through the shim.
+          test_dir="$RUNNER_TEMP/unzip-shim-test"
+          mkdir -p "$test_dir/src"
+          echo ok > "$test_dir/src/file.txt"
+          (cd "$test_dir/src" && /c/Windows/System32/tar.exe -a -cf ../test.zip file.txt)
+          "$shim_dir/unzip" -q -o "$(cygpath -w "$test_dir/test.zip")" -d "$(cygpath -w "$test_dir/out")"
+          grep -qx ok "$test_dir/out/file.txt"
+          rm -rf "$test_dir"
+          cygpath -w "$shim_dir" >> "$GITHUB_PATH"
+
       - name: Install Flutter
         uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
         with:
