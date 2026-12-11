@@ -1,0 +1,1158 @@
+{
+    "@@locale": "ko",
+
+    "app_name": "Yubico 인증기",
+    "native_language_name": "한국어",
+    "@native_language_name": {
+        "description": "IMPORTANT: This is the name of YOUR language written in YOUR language. For example: 'Deutsch' for German, 'Français' for French. DO NOT translate the word 'English'."
+    },
+    "s_translated": "번역 완료: {percentage}%",
+    "@s_translated": {
+        "placeholders": {
+            "percentage": {
+                "type": "int"
+            }
+        }
+    },
+    "s_proofread": "수정: {percentage}%",
+    "@s_proofread": {
+        "placeholders": {
+            "percentage": {
+                "type": "int"
+            }
+        }
+    },
+    "l_incomplete_translation": "미번역",
+    "p_translation_progress_desc": "상태 표시바는 번역 진행 상황을 나타냅니다.",
+    "s_community": "커뮤니티",
+    "l_localization_project": "현지화 프로젝트",
+
+    "s_save": "저장",
+    "s_cancel": "취소",
+    "s_close": "닫기",
+    "s_delete": "삭제",
+    "s_move": "이동",
+    "s_quit": "종료",
+    "s_enable": "활성화",
+    "s_enabled": "활성화됨",
+    "s_disabled": "비활성화됨",
+    "s_status": "상태",
+    "s_unlock": "잠금 해제",
+    "s_calculate": "계산",
+    "s_import": "가져오기",
+    "s_overwrite": "덮어쓰기",
+    "s_done": "완료",
+    "s_success": "성공",
+    "s_loading": "로딩 중\u2026",
+    "s_more": "더보기",
+    "s_label": "라벨",
+    "s_name": "이름",
+    "s_usb": "USB",
+    "s_nfc": "NFC",
+    "s_options": "설정",
+    "s_details": "세부 정보",
+    "s_required": "필수",
+    "s_show_window": "창 표시",
+    "s_hide_window": "창 숨기기",
+    "s_show_navigation": "탐색 바 표시하기",
+    "s_expand_navigation": "탐색 바 확장",
+    "s_collapse_navigation": "탐색 바 축소",
+    "s_expand_collapse_navigation": "탐색 바 확장/축소",
+    "s_expanded": "펼쳐짐",
+    "s_collapsed": "접힘",
+    "s_show_menu": "메뉴 표시",
+    "s_menu": "메뉴",
+    "s_expand_menu_bar": "메뉴 바 펼치기",
+    "s_collapse_menu_bar": "메뉴 바 접기",
+    "s_toggle_menu_bar": "메뉴 바 열기/닫기",
+    "s_more_info": "상세 정보",
+    "l_bullet": "• {item}",
+    "@l_bullet": {
+        "placeholders": {
+            "item": {
+                "type": "String"
+            }
+        }
+    },
+    "s_none": "<없음>",
+
+    "s_about": "정보",
+    "s_algorithm": "알고리즘",
+    "s_appearance": "모양",
+    "s_actions": "작업",
+    "s_manage": "관리",
+    "s_setup": "설정",
+    "s_device": "기기",
+    "s_application": "프로그램",
+    "s_settings": "설정",
+    "s_reset_settings": "설정 초기화",
+    "l_reset_settings_desc": "설정을 기본값으로 초기화합니다",
+    "q_reset_settings": "초기화 할까요?",
+    "p_reset_settings_confirmation_desc": "모든 설정이 기본값으로 적용됩니다.",
+    "s_support": "지원",
+    "s_certificates": "인증서",
+    "s_security_key": "보안 키",
+    "s_slots": "슬롯",
+    "s_help_and_about": "도움말 및 정보",
+    "s_help": "도움말",
+    "s_app_information": "프로그램 정보",
+    "s_home": "홈",
+    "s_user_guide": "사용자 가이드",
+    "s_i_need_help": "도움이 필요해요",
+    "s_terms_of_use": "이용 약관",
+    "s_privacy_policy": "개인정보 보호정책",
+    "s_open_src_licenses": "오픈소스 라이선스 열기",
+    "s_please_wait": "잠시만 기다려 주세요\u2026",
+    "s_secret_key": "비밀 키",
+    "s_show_secret_key": "비밀 키 보기",
+    "s_hide_secret_key": "비밀 키 숨기기",
+    "s_private_key": "개인 키",
+    "s_public_key": "공개 키",
+    "s_invalid_length": "잘못된 길이입니다",
+    "l_invalid_format_allowed_chars": "잘못된 형식입니다, 허용된 문자: {characters}",
+    "@l_invalid_format_allowed_chars": {
+        "placeholders": {
+            "characters": {
+                "type": "String"
+            }
+        }
+    },
+    "l_invalid_keyboard_character": "선택한 키보드에서는 유효하지 않은 문자입니다",
+    "s_require_touch": "터치 요구하기",
+    "q_have_account_info": "계정 정보가 있나요?",
+    "s_debugging_tools": "디버깅 도구",
+    "s_run_diagnostics": "진단 실행",
+    "l_run_diagnostics_desc": "진단을 실행하여 문제를 해결합니다",
+    "s_logging_level": "로그 레벨",
+    "s_current_log_level": "로그 레벨: {level}",
+    "@s_current_log_level": {
+        "placeholders": {
+            "level": {
+                "type": "String"
+            }
+        }
+    },
+    "s_character_count": "문자 수",
+    "l_characters_used": "{max}자 중 {used}자 사용됨",
+    "@l_characters_used": {
+        "placeholders": {
+            "used": {
+                "type": "int"
+            },
+            "max": {
+                "type": "int"
+            }
+        }
+    },
+    "@_language": {},
+
+    "s_language": "언어",
+    "@_theme": {},
+
+    "s_app_theme": "애플리케이션 테마",
+    "s_system_default": "시스템 기본값",
+    "s_light_mode": "라이트 모드",
+    "s_dark_mode": "다크 모드",
+    "@_layout": {},
+
+    "s_list_layout": "목록 레이아웃",
+    "s_grid_layout": "그리드 레이아웃",
+    "s_mixed_layout": "복합 레이아웃",
+    "s_select_layout": "레이아웃 선택",
+    "@_yubikey_selection": {},
+
+    "s_select_to_scan": "인식하려면 선택",
+    "s_sn_serial": "S/N: {serial}",
+    "@s_sn_serial": {
+        "placeholders": {
+            "serial": {
+                "type": "int"
+            }
+        }
+    },
+    "s_fw_version": "F/W: {version}",
+    "@s_fw_version": {
+        "placeholders": {
+            "version": {
+                "type": "Object"
+            }
+        }
+    },
+    "l_serial_number": "일련 번호: {serial}",
+    "@l_serial_number": {
+        "placeholders": {
+            "serial": {
+                "type": "int"
+            }
+        }
+    },
+    "l_firmware_version": "펌웨어 버전: {version}",
+    "@l_firmware_version": {
+        "placeholders": {
+            "version": {
+                "type": "Object"
+            }
+        }
+    },
+    "l_fips_capable": "FIPS 지원",
+    "l_fips_approved": "FIPS 승인됨",
+    "@_yubikey_interactions": {},
+
+    "l_insert_yk": "YubiKey를 연결하세요",
+    "l_insert_or_tap_yk": "YubiKey를 리더기에 대거나 연결하세요",
+    "l_unplug_yk": "YubiKey를 제거해 주세요",
+    "l_reinsert_yk": "YubiKey를 다시 연결해 주세요",
+    "l_place_on_nfc_reader": "YubiKey를 NFC 리더기에 올려주세요",
+    "l_replace_yk_on_reader": "YubiKey를 NFC 리더기에 다시 올려주세요",
+    "l_remove_yk_from_reader": "YubiKey를 NFC 리더에서 떼어 주세요",
+    "p_try_reinsert_yk": "YubiKey를 다시 연결해 주세요.",
+    "l_reinsert_yk_nfc_required": "YubiKey를 리더기에 다시 대야 합니다",
+    "p_reinsert_yk_nfc_required": "YubiKey가 요청을 완료하지 못했습니다. 계속하려면 NFC 리더기에서 YubiKey를 뗀 다음 다시 대 주십시오.",
+    "s_touch_required": "터치 필요",
+    "l_touch_button_now": "지금 YubiKey의 버튼을 터치하세요.",
+    "l_long_touch_button_now": "YubiKey의 버튼을 5초간 눌러 주세요",
+    "l_keep_touching_yk": "계속 YubiKey를 반복해서 터치하세요\u2026",
+    "@_capabilities": {},
+
+    "s_capability_otp": "Yubico OTP",
+    "s_capability_u2f": "FIDO U2F",
+    "s_capability_fido2": "FIDO2",
+    "s_capability_oath": "OATH",
+    "s_capability_piv": "PIV",
+    "s_capability_openpgp": "OpenPGP",
+    "s_capability_hsmauth": "YubiHSM 인증",
+    "@_app_configuration": {},
+
+    "s_toggle_applications": "기능 설정",
+    "s_toggle_interfaces": "인터페이스 설정",
+    "p_toggle_applications_desc": "사용 가능한 방식 중에서 기능을 켜거나 끕니다.",
+    "p_toggle_interfaces_desc": "USB를 사용하거나 차단합니다.",
+    "l_toggle_applications_desc": "기능 켜기/끄기",
+    "l_toggle_interfaces_desc": "인터페이스 켜기/끄기",
+    "s_reconfiguring_yk": "YubiKey를 설정하는 중\u2026",
+    "s_config_updated": "설정 업데이트",
+    "l_config_updated_reinsert": "설정이 저장되었습니다. YubiKey를 제거하고 다시 연결해 주세요",
+    "s_fido_disabled": "FIDO2 비활성화됨",
+    "l_webauthn_req_fido2": "WebAuthn을 사용하려면 YubiKey에서 FIDO2를 활성화해야 합니다",
+    "s_lock_code": "잠금 코드",
+    "l_wrong_lock_code": "잠금 코드가 틀렸습니다",
+    "s_show_lock_code": "잠금 코드 보기",
+    "s_hide_lock_code": "잠금 코드 숨기기",
+    "p_lock_code_required_desc": "이 작업에는 설정 잠금 코드를 입력해야 합니다.",
+    "@_connectivity_issues": {},
+
+    "l_helper_not_responding": "지원 프로세스가 응답하지 않습니다",
+    "l_yk_no_access": "이 YubiKey에 접근할 수 없습니다",
+    "s_yk_inaccessible": "장치 접근 불가",
+    "l_open_connection_failed": "연결 실패",
+    "l_ccid_connection_failed": "스마트카드 연결 실패",
+    "p_ccid_service_unavailable": "스마트 카드가 정상 작동 중인지 확인해 주세요.",
+    "p_pcscd_unavailable": "pcscd 패키지가 설치되어 있는지 확인해 주세요.",
+    "l_no_yk_present": "YubiKey 없음",
+    "s_unknown_type": "알 수 없는 유형",
+    "s_unknown_device": "알 수 없는 장치",
+    "s_restricted_nfc": "NFC 활성화",
+    "l_deactivate_restricted_nfc": "NFC 활성화 방법",
+    "p_deactivate_restricted_nfc_desc": "YubiKey를 컴퓨터나 기타 USB 전원 장치에 3초간 연결해 주십시오.\n\n전원이 켜지면, NFC가 활성화되어 사용할 준비가 됩니다.",
+    "p_deactivate_restricted_nfc_footer": "이 YubiKey는, 배송 간 외부 접근을 막기 위해 NFC 보호가 설정되어 있습니다. 즉, NFC 기능을 활성화 하기 전까지는 사용할 수 없습니다.",
+    "s_unsupported_yk": "지원되지 않는 YubiKey",
+    "p_operation_failed_try_again": "작업에 실패했습니다. 다시 시도해 주세요.",
+    "l_configuration_unsupported": "지원되지 않는 설정",
+    "p_scp_unsupported": "이 YubiKey를 NFC로 통신하기 위해선, 본 기기에서 지원하지 않는 기능이 필요합니다. YubiKey를 USB로 연결해 주십시오.",
+    "@_general_errors": {},
+
+    "l_error_occurred": "오류 발생",
+    "s_application_error": "애플리케이션 오류",
+    "l_import_error": "가져오기 오류",
+    "l_file_not_found": "파일을 찾을 수 없음",
+    "l_file_too_big": "파일 크기 초과",
+    "l_filesystem_error": "파일 시스템 오류",
+    "@_pins": {},
+
+    "s_pin": "PIN",
+    "s_puk": "PUK",
+    "s_set_pin": "PIN 설정",
+    "s_change_pin": "PIN 변경",
+    "s_change_puk": "PUK 변경",
+    "s_show_pin": "PIN 표시",
+    "s_hide_pin": "PIN 숨기기",
+    "s_show_puk": "PUK 표시",
+    "s_hide_puk": "PUK 숨기기",
+    "s_current_pin": "현재 PIN",
+    "s_current_puk": "현재 PUK",
+    "s_new_pin": "새 PIN",
+    "s_new_puk": "새 PUK",
+    "s_confirm_pin": "PIN 확인",
+    "s_confirm_puk": "PUK 확인",
+    "s_unblock_pin": "PIN 재설정",
+    "l_pin_mismatch": "PIN이 일치하지 않습니다",
+    "l_puk_mismatch": "PUK가 일치하지 않습니다",
+    "s_pin_set": "PIN이 설정되었습니다",
+    "s_puk_set": "PUK가 설정되었습니다",
+    "l_set_pin_failed": "PIN 설정에 실패했습니다: {message}",
+    "@l_set_pin_failed": {
+        "placeholders": {
+            "message": {
+                "type": "String"
+            }
+        }
+    },
+    "l_attempts_remaining": "{retries, plural, =1{{retries}회 남음}other{{retries}회 남음}}",
+    "@l_attempts_remaining": {
+        "placeholders": {
+            "retries": {
+                "type": "int"
+            }
+        }
+    },
+    "l_wrong_pin_attempts_remaining": "PIN 틀림, {retries, plural, =1{{retries}회 남음}other{{retries}회 남음}}",
+    "@l_wrong_pin_attempts_remaining": {
+        "placeholders": {
+            "retries": {
+                "type": "int"
+            }
+        }
+    },
+    "l_wrong_puk_attempts_remaining": "PUK 틀림, {retries, plural, =1{{retries}회 남음}other{{retries}회 남음}}",
+    "@l_wrong_puk_attempts_remaining": {
+        "placeholders": {
+            "retries": {
+                "type": "int"
+            }
+        }
+    },
+    "s_fido_pin_protection": "FIDO PIN 보호",
+    "s_pin_change_required": "PIN 변경 필요",
+    "l_enter_fido2_pin": "이 YubiKey의 FIDO2 PIN을 입력해주세요.",
+    "p_fido2_pin_required": "이 작업에는 FIDO2 PIN을 입력해야 합니다.",
+    "l_pin_blocked_reset": "PIN이 차단됨; FIDO 애플리케이션을 공장 초기화해야 합니다.",
+    "l_pin_blocked": "PIN 차단됨",
+    "l_set_pin_first": "PIN 필요",
+    "l_unlock_pin_first": "PIN으로 잠금 해제",
+    "l_pin_soft_locked": "YubiKey를 다시 연결하기 전까지 PIN 입력이 차단되었습니다",
+    "l_pin_change_required_desc": "이 기능을 사용하려면 새 PIN을 설정해야 합니다",
+    "p_new_fido2_pin_requirements": "PIN은 {min_length}-{max_length}자여야 하며 글자와 숫자, 특수문자를 넣을 수 있습니다.",
+    "@p_new_fido2_pin_requirements": {
+        "placeholders": {
+            "min_length": {
+                "type": "int"
+            },
+            "max_length": {
+                "type": "int"
+            }
+        }
+    },
+    "p_new_fido2_pin_complexity_active_requirements": "PIN은 {min_length}-{max_length}자여야 하며, 적어도 {unique_characters}자의 특수문자와, \"{common_pin}\"와(과) 같이 통상 PIN에 쓰이지 않는 문자가 있어야 하며, 문자, 숫자, 그리고 특수문자를 넣을 수 있습니다.",
+    "@p_new_fido2_pin_complexity_active_requirements": {
+        "placeholders": {
+            "min_length": {
+                "type": "int"
+            },
+            "max_length": {
+                "type": "int"
+            },
+            "unique_characters": {
+                "type": "int"
+            },
+            "common_pin": {
+                "type": "String"
+            }
+        }
+    },
+    "s_persist_read_only_access": "읽기 전용 액세스 유지",
+    "s_ep_attestation": "기업 인증",
+    "s_ep_attestation_enabled": "기업 인증 켜짐",
+    "q_enable_ep_attestation": "기업 인증을 켤까요?",
+    "p_enable_ep_attestation_desc": "기업 인증을 켜면, 인증된 기관에서 YubiKey를 통해 고유 증명이 가능합니다.",
+    "p_enable_ep_attestation_disable_with_factory_reset": "한번 켠 뒤에는 FIDO를 공장 초기화해야 기업 인증을 끌 수 있습니다.",
+    "s_pin_required": "PIN 필요",
+    "p_pin_required_desc": "이 작업에는 PIV PIN을 입력해야 합니다.",
+    "l_piv_pin_blocked": "차단됨, PUK 요망",
+    "p_piv_pin_blocked_desc": "PIN이 차단되었습니다. PUK을 입력해 초기화 해주세요.",
+    "p_piv_pin_blocked_bio_desc": "PIN이 차단되었습니다. 공장 초기화를 해야 합니다.",
+    "l_piv_pin_puk_blocked": "차단됨, 공장 초기화 요망",
+    "p_piv_pin_puk_blocked_desc": "PIN과 PUK 모두 차단되었습니다. PIV 기능을 공장 초기화해야 합니다.",
+    "p_new_piv_pin_puk_requirements": "{name} 은 최소 {length}자 이상이어야 합니다.",
+    "@p_new_piv_pin_puk_requirements": {
+        "placeholders": {
+            "name": {
+                "type": "String"
+            },
+            "length": {
+                "type": "int"
+            }
+        }
+    },
+    "p_new_piv_pin_puk_complexity_active_requirements": "{name} 은 최소 {length}자 이상이어야 하고, 특수 문자 2개 이상을 포함해야 하며, \"{common}\"와(과) 같이 일반적으로 사용되는 {name}이 아니어야 합니다.",
+    "@p_new_piv_pin_puk_complexity_active_requirements": {
+        "placeholders": {
+            "name": {
+                "type": "String"
+            },
+            "length": {
+                "type": "int"
+            },
+            "common": {
+                "type": "String"
+            }
+        }
+    },
+    "p_pin_puk_complexity_failure": "새 {name}은 기준에 맞지 않습니다.",
+    "@p_pin_puk_complexity_failure": {
+        "placeholders": {
+            "name": {
+                "type": "String"
+            }
+        }
+    },
+    "s_dismiss": "닫기",
+    "p_default_pin_puk_key_desc": "기본 PIN, PUK 및 관리 키를 변경하는 것이 좋습니다.",
+    "p_default_pin_puk_key_fips_desc": "FIPS 기준을 충족하려면 기본 PIN, PUK 및 관리 키를 변경해야 합니다.",
+    "l_warning_default_pin": "경고: 기본 PIN 사용됨",
+    "l_warning_default_puk": "경고: 기본 PUK 사용됨",
+    "l_default_pin_used": "기본 PIN 사용됨",
+    "l_default_puk_used": "기본 PUK 사용됨",
+    "l_pin_complexity": "PIN 요구사항 강제됨",
+    "@_passwords": {},
+
+    "s_password": "비밀번호",
+    "s_manage_password": "비밀번호 관리",
+    "s_set_password": "비밀번호 설정",
+    "s_password_set": "비밀번호가 설정되었습니다",
+    "s_show_password": "비밀번호 표시",
+    "s_hide_password": "비밀번호 숨기기",
+    "l_password_protection": "계정 비밀번호 보호",
+    "s_new_password": "새 비밀번호",
+    "s_current_password": "현재 비밀번호",
+    "s_confirm_password": "비밀번호 확인",
+    "l_password_mismatch": "비밀번호가 일치하지 않습니다",
+    "s_wrong_password": "잘못된 비밀번호",
+    "p_wrong_password": "비밀번호가 틀렸습니다. 비밀번호를 잊어버렸다면, YubiKey를 초기화해야 합니다.",
+    "s_remove_password": "비밀번호 제거",
+    "s_password_removed": "비밀번호가 제거되었습니다",
+    "s_remember_password": "비밀번호 저장",
+    "s_clear_saved_password": "저장된 비밀번호 지우기",
+    "s_password_forgotten": "비밀번호 삭제됨",
+    "l_keystore_unavailable": "OS 키 저장소 사용할 수 없음",
+    "l_remember_pw_failed": "비밀번호 저장 실패",
+    "l_unlock_first": "패스워드로 잠금 해제",
+    "l_set_password_first": "패스워드 설정",
+    "l_enter_oath_pw": "YubiKey의 OATH 비밀번호를 입력하세요",
+    "p_new_password_requirements": "비밀번호는 문자, 그리고 숫자와 특수문자를 넣을 수 있습니다.",
+    "@_management_key": {},
+
+    "s_management_key": "관리 키",
+    "s_current_management_key": "현재 관리 키",
+    "s_new_management_key": "새 관리 키",
+    "l_change_management_key": "관리 키 바꾸기",
+    "l_management_key_changed": "관리 키 변경됨",
+    "l_default_key_used": "기본 관리 키 사용됨",
+    "s_generate_random": "무작위 생성",
+    "s_use_default": "기본값 사용",
+    "l_warning_default_key": "경고: 기본 키 사용됨",
+    "s_protect_key": "PIN으로 보호",
+    "p_protect_key_desc": "관리 키 인증이 필요한 작업에 PIN을 대신 사용합니다.",
+    "s_management_key_algorithm": "관리 키 알고리즘",
+    "p_management_key_algorithm_desc": "관리 키에 선택할 알고리즘입니다.",
+    "l_pin_protected_key": "PIN을 대신 사용할 수 있습니다",
+    "l_wrong_key": "잘못된 키",
+    "l_unlock_piv_management": "PIV 관리 기능 잠금 해제",
+    "p_unlock_piv_management_desc": "이 작업에는 PIV 관리 키가 필요합니다.",
+    "@_oath_accounts": {},
+
+    "l_account": "계정: {label}",
+    "@l_account": {
+        "placeholders": {
+            "label": {
+                "type": "String"
+            }
+        }
+    },
+    "s_accounts": "계정",
+    "s_no_accounts": "계정 없음",
+    "l_results_for": "\"{query}\" 검색 결과",
+    "@l_results_for": {
+        "placeholders": {
+            "query": {
+                "type": "String"
+            }
+        }
+    },
+    "l_authenticator_get_started": "OTP 계정 사용 시작하기",
+    "l_no_accounts_desc": "OATH TOTP/HOTP를 지원하는 서비스 제공자 계정을 YubiKey에 추가",
+    "s_add_account": "계정 추가",
+    "p_add_account_desc": "QR 코드를 스캔하거나 인증 정보를 직접 입력하십시오.",
+    "s_add_accounts": "계정 추가",
+    "l_drop_qr_description": "QR 코드 드래그로 계정 추가",
+    "p_add_account_three_ways": "계정을 추가하는 방법은 세 가지가 있습니다.",
+    "s_scanning": "스캔(권장)",
+    "p_scanning_desc": "QR 코드를 스캔하기 전에 전체 코드가 화면에 표시되는지 확인하세요.",
+    "s_drag_and_drop": "끌어다 놓기",
+    "p_drag_and_drop_desc": "QR 코드가 포함된 이미지를 계정 보기 어디든 끌어놓을 수 있습니다.",
+    "s_manually": "수동",
+    "p_manually_desc": "인증 세부 정보를 정해진 양식에 직접 입력할 수 있습니다.",
+    "s_account_added": "계정 추가됨",
+    "l_account_add_failed": "계정 추가 실패: {message}",
+    "@l_account_add_failed": {
+        "placeholders": {
+            "message": {
+                "type": "String"
+            }
+        }
+    },
+    "l_add_account_password_required": "패스워드 필요",
+    "l_add_account_unlock_required": "잠금 해제 필요",
+    "l_add_account_func_missing": "기능이 없거나 비활성화됨",
+    "l_account_name_required": "계정에는 이름이 있어야 합니다",
+    "l_field_required": "필수 항목입니다",
+    "l_name_already_exists": "이 발급자에 대한 이름이 이미 존재합니다",
+    "l_account_already_exists": "이 계정은 이미 YubiKey에 존재합니다",
+    "l_invalid_character_issuer": "허용되지 않는 문자: ':'는 발급자 정보에 사용할 수 없습니다",
+    "l_select_accounts": "YubiKey에 추가할 계정을 선택하십시오",
+    "s_pin_account": "계정 고정 표시",
+    "s_unpin_account": "계정 고정 해제",
+    "s_no_pinned_accounts": "고정 표시된 계정 없음",
+    "s_pinned": "고정됨",
+    "l_pin_account_desc": "중요 계정을 한 곳에 모아두세요",
+    "s_rename_account": "계정 이름 변경",
+    "l_rename_account_desc": "계정의 발행자나 이름을 수정합니다",
+    "s_account_renamed": "계정 이름 변경됨",
+    "l_rename_account_failed": "계정 이름 변경 실패: {message}",
+    "@l_rename_account_failed": {
+        "placeholders": {
+            "message": {
+                "type": "String"
+            }
+        }
+    },
+    "p_rename_will_change_account_displayed": "목록에 표시되는 계정 이름이 변경됩니다.",
+    "s_delete_account": "계정 삭제",
+    "q_delete_account": "계정을 삭제할까요?",
+    "l_delete_account_desc": "YubiKey에서 계정을 삭제합니다",
+    "s_account_deleted": "계정 삭제됨",
+    "p_warning_delete_account": "경고! 이 작업을 수행하면 YubiKey에서 계정이 삭제됩니다.",
+    "p_warning_disable_credential": "로그인이 막히지 않도록, 이 계정이 등록된 서비스에서 먼저 비활성화해야 합니다.",
+    "s_account_name": "계정 이름",
+    "s_search_accounts": "계정 검색",
+    "s_clear_search": "검색 지우기",
+    "l_accounts_used": "{capacity} 중 {used} 개의 계정 사용 중",
+    "@l_accounts_used": {
+        "placeholders": {
+            "used": {
+                "type": "int"
+            },
+            "capacity": {
+                "type": "int"
+            }
+        }
+    },
+    "s_num_digits": "{num} 자리",
+    "@s_num_digits": {
+        "placeholders": {
+            "num": {
+                "type": "int"
+            }
+        }
+    },
+    "s_num_sec": "{num} 초",
+    "@s_num_sec": {
+        "placeholders": {
+            "num": {
+                "type": "int"
+            }
+        }
+    },
+    "s_counter_based": "카운터 기준",
+    "s_time_based": "시간 기준",
+    "l_copy_code_desc": "다른 애플리케이션에 코드를 붙여 넣으세요",
+    "l_calculate_code_desc": "YubiKey에서 새 코드를 받습니다",
+    "s_account_type": "계정 유형",
+    "s_period": "기간",
+    "s_digits": "자릿수",
+    "@_fido_credentials": {},
+
+    "s_rp_id": "RP ID",
+    "s_user_id": "사용자 ID",
+    "s_credential_id": "자격 증명 ID",
+    "s_display_name": "표시되는 이름",
+    "s_user_name": "사용자 이름",
+    "s_passkeys": "패스키",
+    "s_no_passkeys": "패스키 없음",
+    "l_ready_to_use": "사용 준비 완료",
+    "l_register_sk_on_websites": "웹사이트에 보안 키로 등록하세요",
+    "l_no_discoverable_accounts": "저장된 패스키 없음",
+    "p_non_passkeys_note": "패스키가 아닌 자격 증명이 있을 수 있지만 목록에 표시되지 않습니다.",
+    "s_delete_passkey": "패스키 삭제",
+    "q_delete_passkey": "패스키를 삭제할까요?",
+    "l_delete_passkey_desc": "YubiKey에서 패스키를 삭제합니다",
+    "s_passkey_deleted": "패스키 삭제됨",
+    "p_warning_delete_passkey": "경고! 이 작업을 수행하면 YubiKey에서 패스키가 삭제됩니다.",
+    "p_warning_delete_passkey_desc": "등록된 서비스에 더 이상 이 패스키를 사용할 수 없습니다.",
+    "l_do_not_remove_yk_delete": "삭제 중에는 YubiKey를 분리하지 마십시오",
+    "s_search_passkeys": "패스키 검색",
+    "p_passkeys_used": "{max}개 중 {used}개의 패스키 사용됨.",
+    "@p_passkeys_used": {
+        "placeholders": {
+            "used": {
+                "type": "int"
+            },
+            "max": {
+                "type": "int"
+            }
+        }
+    },
+    "@_fingerprints": {},
+    "s_biometrics": "생체 인식",
+    "l_fingerprint": "지문: {label}",
+    "@l_fingerprint": {
+        "placeholders": {
+            "label": {
+                "type": "String"
+            }
+        }
+    },
+    "s_fingerprints": "지문",
+    "l_fingerprint_captured": "지문이 성공적으로 캡처되었습니다!",
+    "s_fingerprint_added": "지문이 추가되었습니다",
+    "l_adding_fingerprint_failed": "지문 추가 오류: {message}",
+    "@l_adding_fingerprint_failed": {
+        "placeholders": {
+            "message": {
+                "type": "String"
+            }
+        }
+    },
+    "l_setting_name_failed": "이름 설정 오류: {message}",
+    "@l_setting_name_failed": {
+        "placeholders": {
+            "message": {
+                "type": "String"
+            }
+        }
+    },
+    "s_setup_fingerprints": "지문 등록하기",
+    "p_setup_fingerprints_desc": "키를 사용하려면 먼저 지문을 등록해야 합니다.",
+    "s_add_fingerprint": "지문 등록",
+    "s_delete_fingerprint": "지문 삭제",
+    "q_delete_fingerprint": "지문을 삭제할까요?",
+    "l_delete_fingerprint_desc": "YubiKey에서 지문을 제거합니다",
+    "s_fingerprint_deleted": "지문 삭제됨",
+    "p_warning_delete_fingerprint": "YubiKey에서 지문을 삭제합니다.",
+    "s_fingerprints_get_started": "지문 사용 시작하기",
+    "p_set_fingerprints_desc": "지문을 등록하기 전에 PIN을 설정해야 합니다.",
+    "l_no_fps_added": "등록된 지문이 없습니다",
+    "s_rename_fp": "지문 이름 변경",
+    "l_rename_fp_desc": "이름을 바꿉니다",
+    "s_fingerprint_renamed": "지문 이름 변경 완료",
+    "l_rename_fp_failed": "이름 변경 오류: {message}",
+    "@l_rename_fp_failed": {
+        "placeholders": {
+            "message": {
+                "type": "String"
+            }
+        }
+    },
+    "l_add_one_or_more_fps": "지문을 하나 이상(최대 5개) 등록하세요",
+    "l_fingerprints_used": "{used}/5개 지문 등록됨",
+    "@l_fingerprints_used": {
+        "placeholders": {
+            "used": {
+                "type": "int"
+            }
+        }
+    },
+    "p_press_fingerprint_begin": "시작하려면 YubiKey에 손가락을 대세요.",
+    "l_name_fingerprint": "지문 이름 지정",
+    "@_fido_errors": {},
+
+    "l_user_action_timeout_error": "사용자 입력이 없어 실패했습니다",
+    "l_wrong_inserted_yk_error": "재삽입된 YubiKey가 최초 기기와 일치하지 않습니다",
+    "l_failed_connecting_to_fido": "FIDO 인터페이스 연결 실패",
+    "@_certificates": {},
+
+    "l_self_signed_certificate": "자체 서명 인증서",
+    "l_certificate_signing_request": "인증서 서명 요청(CSR)",
+    "s_certificate": "인증서",
+    "s_subject": "인증서 주체",
+    "l_export_csr_file": "CSR를 파일로 저장",
+    "l_export_public_key": "공개 키 내보내기",
+    "l_export_public_key_file": "공개 키를 파일로 저장",
+    "l_export_public_key_desc": "공개 키를 파일로 내보냅니다",
+    "l_public_key_exported": "공개 키 내보내기 완료",
+    "l_export_certificate": "인증서 내보내기",
+    "l_export_certificate_file": "인증서를 파일로 내보내기",
+    "l_export_certificate_desc": "인증서를 파일로 내보냅니다",
+    "l_certificate_exported": "인증서 내보내짐",
+    "l_select_import_file": "가져올 파일을 선택하세요",
+    "l_import_file": "파일 가져오기",
+    "l_import_desc": "키 및/또는 인증서를 가져옵니다",
+    "l_import_nothing": "가져올 항목이 없습니다",
+    "l_importing_file": "파일 가져오는 중\u2026",
+    "s_file_imported": "파일 가져오기 완료",
+    "l_unsupported_key_type": "지원되지 않는 키 유형",
+    "l_delete_certificate": "인증서 삭제",
+    "q_delete_certificate": "인증서를 삭제할까요?",
+    "l_delete_certificate_desc": "YubiKey에서 인증서를 제거합니다",
+    "l_delete_key": "키 삭제",
+    "q_delete_key": "키를 삭제할까요?",
+    "l_delete_key_desc": "YubiKey에서 키를 삭제합니다",
+    "l_delete_certificate_or_key": "인증서/키 삭제",
+    "q_delete_certificate_or_key": "인증서/키를 삭제할까요?",
+    "l_delete_certificate_or_key_desc": "YubiKey에서 인증서 또는 키를 제거합니다",
+    "l_move_key": "키 이동",
+    "l_move_key_desc": "한 PIV 슬롯에 있는 키를 다른 슬롯으로 이동합니다",
+    "l_change_defaults": "기본 액세스 코드 변경",
+    "s_issuer": "발급자",
+    "s_serial": "일련번호",
+    "s_certificate_fingerprint": "지문",
+    "s_valid_from": "유효기간 시작",
+    "s_valid_to": "유효기간 종료",
+    "l_no_certificate": "인증서 없음",
+    "l_key_no_certificate": "인증서 없는 키",
+    "s_generate_key": "키 생성",
+    "l_generate_desc": "새 인증서 또는 CSR 생성",
+    "p_generate_desc": "YubiKey PIV 슬롯 {slot}에 새 키를 생성합니다.",
+    "@p_generate_desc": {
+        "placeholders": {
+            "slot": {
+                "type": "String"
+            }
+        }
+    },
+    "s_private_key_generated": "개인 키 생성됨",
+    "p_select_what_to_delete": "슬롯에서 삭제할 항목을 선택하십시오.",
+    "p_warning_delete_certificate": "경고! 이 작업을 수행하면 YubiKey에서 인증서가 삭제됩니다.",
+    "p_warning_delete_key": "경고! 이 작업을 수행하면 YubiKey에서 개인 키가 삭제됩니다.",
+    "p_warning_delete_certificate_and_key": "경고! 이 작업을 수행하면 YubiKey에서 인증서와 개인 키가 삭제됩니다.",
+    "p_warning_usb_preferred": "RSA 키는 USB 연결을 권장합니다. NFC에서는 오류가 발생할 수 있습니다.",
+    "p_delete_certificate_desc": "PIV 슬롯 {slot}의 인증서를 삭제합니다.",
+    "@p_delete_certificate_desc": {
+        "placeholders": {
+            "slot": {
+                "type": "String"
+            }
+        }
+    },
+    "p_delete_key_desc": "PIV 슬롯 {slot}의 개인 키를 삭제합니다.",
+    "@p_delete_key_desc": {
+        "placeholders": {
+            "slot": {
+                "type": "String"
+            }
+        }
+    },
+    "p_delete_certificate_and_key_desc": "PIV 슬롯 {slot}의 인증서 및 개인 키를 삭제합니다.",
+    "@p_delete_certificate_and_key_desc": {
+        "placeholders": {
+            "slot": {
+                "type": "String"
+            }
+        }
+    },
+    "l_certificate_deleted": "인증서 삭제됨",
+    "l_key_deleted": "키 삭제됨",
+    "l_certificate_and_key_deleted": "인증서 및 키 삭제됨",
+    "l_include_certificate": "인증서 포함",
+    "s_destination_slot": "대상 슬롯",
+    "l_select_destination_slot": "대상 슬롯 선택",
+    "q_move_key_confirm": "PIV 슬롯 {from_slot}의 개인 키를 옮기겠습니까?",
+    "@q_move_key_confirm": {
+        "placeholders": {
+            "from_slot": {
+                "type": "String"
+            }
+        }
+    },
+    "q_move_key_to_slot_confirm": "PIV 슬롯 {from_slot}의 개인 키를 슬롯 {to_slot}(으)로 옮기겠습니까?",
+    "@q_move_key_to_slot_confirm": {
+        "placeholders": {
+            "from_slot": {
+                "type": "String"
+            },
+            "to_slot": {
+                "type": "String"
+            }
+        }
+    },
+    "q_move_key_and_certificate_to_slot_confirm": "PIV 슬롯 {from_slot}의 개인 키와 인증서를 슬롯 {to_slot}(으)로 옮기겠습니까?",
+    "@q_move_key_and_certificate_to_slot_confirm": {
+        "placeholders": {
+            "from_slot": {
+                "type": "String"
+            },
+            "to_slot": {
+                "type": "String"
+            }
+        }
+    },
+    "p_password_protected_file": "선택한 파일은 패스워드로 보호되어 있습니다.",
+    "p_import_items_desc": "다음 항목을 PIV 슬롯 {slot}(으)로 가져옵니다.",
+    "@p_import_items_desc": {
+        "placeholders": {
+            "slot": {
+                "type": "String"
+            }
+        }
+    },
+    "l_warning_public_key_mismatch": "인증서 공개 키가 슬롯 개인 키와 일치하지 않습니다",
+    "l_key_moved": "키 이동됨",
+    "l_key_and_certificate_moved": "키 및 인증서 이동됨",
+    "p_subject_desc": "RFC 4514 규격에 맞게 작성한 고유 이름(DN)입니다.",
+    "l_rfc4514_invalid": "RFC 4514 형식이 올바르지 않습니다",
+    "rfc4514_examples": "예시:\nCN=Example Name\nCN=jsmith,DC=example,DC=net",
+    "s_allow_fingerprint": "지문 허용",
+    "s_pin_policy": "PIN 정책",
+    "s_output_format": "출력 형식",
+    "s_expiration_date": "만료일",
+    "p_algorithm_desc": "사용할 키 알고리즘.",
+    "p_expiration_date_desc": "인증서 만료일, 기본값은 1년입니다(인증서 출력 시에만 해당).",
+    "p_key_options_bio_desc": "PIN 대신 생체 인식을 사용하도록 허용합니다.",
+    "q_overwrite_slot": "슬롯을 덮어쓸까요?",
+    "p_overwrite_slot_desc": "{slot} 번 슬롯의 기존 내용을 영구적으로 덮어씁니다.",
+    "@p_overwrite_slot_desc": {
+        "placeholders": {
+            "slot": {
+                "type": "String"
+            }
+        }
+    },
+    "l_overwrite_cert": "인증서가 덮어쓰여집니다",
+    "l_overwrite_key": "개인 키가 덮어쓰여집니다",
+    "l_overwrite_key_maybe": "슬롯에 있는 개인 키가 덮어쓰입니다",
+    "@_piv_slots": {},
+
+    "s_slot_display_name": "{name} ({hexid})",
+    "@s_slot_display_name": {
+        "placeholders": {
+            "name": {
+                "type": "String"
+            },
+            "hexid": {
+                "type": "String"
+            }
+        }
+    },
+    "s_slot_9a": "인증",
+    "s_slot_9c": "전자 서명",
+    "s_slot_9d": "키 관리",
+    "s_slot_9e": "카드 인증",
+    "s_retired_slot": "폐기된 키 관리",
+    "@_otp_slots": {},
+
+    "s_otp_slot_one": "짧은 터치",
+    "s_otp_slot_two": "길게 터치",
+    "l_otp_slot_empty": "슬롯이 비어 있습니다",
+    "l_otp_slot_configured": "슬롯이 구성됨",
+    "@_otp_slot_configurations": {},
+
+    "l_yubiotp_desc": "Yubico OTP 자격 증명을 설정합니다",
+    "s_challenge_response": "챌린지-응답",
+    "l_challenge_response_desc": "챌린지-응답 자격 증명 프로그래밍",
+    "s_static_password": "정적 비밀번호",
+    "l_static_password_desc": "정적 비밀번호를 구성합니다",
+    "s_hotp": "OATH-HOTP",
+    "l_hotp_desc": "HMAC-SHA1 기반 자격 증명을 설정합니다",
+    "s_public_id": "공개 ID",
+    "s_private_id": "개인 ID",
+    "s_use_serial": "일련번호 사용",
+    "l_select_file": "파일 선택",
+    "l_create_export_file": "새 내보내기 파일 생성",
+    "l_no_export_file": "내보내기 파일 없음",
+    "s_no_export": "내보내기 없음",
+    "s_export": "내보내기",
+    "l_export_configuration_file": "구성을 파일로 내보내기",
+    "l_exported_can_be_uploaded_at": "내보낸 자격 증명은 {url}에서 업로드할 수 있습니다",
+    "@l_exported_can_be_uploaded_at": {
+        "placeholders": {
+            "url": {
+                "type": "String"
+            }
+        }
+    },
+    "s_keyboard_layout": "키보드 레이아웃",
+    "s_keyboard_variant": "레이아웃 변형",
+    "s_keyboard_variant_default": "기본",
+    "l_keyboard_layout": "키보드 {layout}",
+    "@l_keyboard_layout": {
+        "placeholders": {
+            "layout": {
+                "type": "Object"
+            }
+        }
+    },
+    "@_otp_slot_actions": {},
+
+    "s_delete_slot": "자격 증명 삭제",
+    "q_delete_slot": "자격 증명을 삭제하시겠습니까?",
+    "l_delete_slot_desc": "슬롯에서 자격 증명 삭제",
+    "p_warning_delete_slot_configuration": "경고! {slot_id} 슬롯에서 자격 증명을 영구적으로 제거합니다.",
+    "@p_warning_delete_slot_configuration": {
+        "placeholders": {
+            "slot_id": {
+                "type": "int"
+            }
+        }
+    },
+    "l_slot_deleted": "자격 증명 삭제됨",
+    "s_swap": "교환",
+    "s_swap_slots": "슬롯 교환",
+    "q_swap_slots": "슬롯을 교환하시겠습니까?",
+    "l_swap_slots_desc": "짧은 터치/긴 터치 교환",
+    "p_swap_slots_desc": "두 슬롯의 구성을 서로 바꿉니다.",
+    "l_slots_swapped": "슬롯 구성 교환됨",
+    "l_slot_credential_configured": "{type} 자격 증명 구성됨",
+    "@l_slot_credential_configured": {
+        "placeholders": {
+            "type": {
+                "type": "String"
+            }
+        }
+    },
+    "l_slot_credential_configured_and_exported": "{type} 자격 증명 구성 후 {file}로 내보냄",
+    "@l_slot_credential_configured_and_exported": {
+        "placeholders": {
+            "type": {
+                "type": "String"
+            },
+            "file": {
+                "type": "String"
+            }
+        }
+    },
+    "s_append_enter": "⏎ 추가",
+    "l_append_enter_desc": "OTP 출력 후 엔터(Enter) 키 입력을 추가합니다",
+    "@_otp_errors": {},
+
+    "p_otp_swap_error": "슬롯 교환 실패! YubiKey에 접근 권한 제한이 없는지 확인하십시오.",
+    "l_wrong_access_code": "잘못된 액세스 코드",
+    "@_otp_access_code": {},
+
+    "s_access_code": "액세스 코드",
+    "s_show_access_code": "액세스 코드 보기",
+    "s_hide_access_code": "액세스 코드 숨기기",
+    "p_enter_access_code": "슬롯 {slot}의 액세스 코드를 입력하세요.",
+    "@p_enter_access_code": {
+        "placeholders": {
+            "slot": {
+                "type": "String"
+            }
+        }
+    },
+    "@_permissions": {},
+
+
+    "s_enable_nfc": "NFC 활성화",
+    "s_request_access": "액세스 요청",
+    "s_permission_denied": "권한이 거부되었습니다",
+    "l_elevating_permissions": "권한 높이는 중\u2026",
+    "s_review_permissions": "권한 확인",
+    "s_open_windows_settings": "Windows 설정 열기",
+    "l_admin_privileges_required": "관리자 권한이 필요합니다",
+    "p_elevated_permissions_required": "이 장치를 관리하려면 높은 권한이 필요합니다. 또는 Windows 설정을 사용하여 FIDO 구성을 관리할 수 있습니다.",
+    "p_webauthn_elevated_permissions_required": "WebAuthn을 관리하려면 높은 권한이 필요합니다. 또는 Windows 설정을 사용하여 FIDO 구성을 관리할 수 있습니다.",
+    "p_ms_store_permission_note": "Microsoft Store 버전의 앱은 일반적으로 Windows의 샌드박스 제한으로 인해 권한을 높일 수 없습니다. 공식 .msi 설치 프로그램으로 Yubico Authenticator를 설치하는 것을 권장합니다.",
+    "p_need_camera_permission": "Yubico Authenticator는 QR 코드 스캔을 위해 카메라 권한이 필요합니다.",
+    "@_qr_codes": {},
+
+    "s_qr_scan": "QR 코드 스캔",
+    "l_invalid_qr": "잘못된 QR 코드",
+    "l_qr_not_found": "QR 코드를 찾을 수 없음",
+    "l_qr_scanned": "QR 코드 스캔됨",
+    "l_qr_file_too_large": "파일이 너무 큽니다 (최대 {max})",
+    "@l_qr_file_too_large": {
+        "placeholders": {
+            "max": {
+                "type": "String"
+            }
+        }
+    },
+    "l_qr_invalid_image_file": "잘못된 이미지 파일",
+    "l_qr_select_file": "QR 코드가 있는 파일 선택",
+    "l_qr_not_read": "QR 코드 읽기 실패: {message}",
+    "@l_qr_not_read": {
+        "placeholders": {
+            "message": {
+                "type": "String"
+            }
+        }
+    },
+    "l_point_camera_scan": "카메라를 QR 코드에 대고 스캔하십시오",
+    "q_want_to_scan": "스캔하시겠습니까?",
+    "q_no_qr": "QR 코드가 없나요?",
+    "s_enter_manually": "수동으로 입력",
+    "s_read_from_file": "파일에서 읽기",
+    "@_factory_reset": {},
+
+    "s_reset": "초기화",
+    "s_factory_reset": "공장 초기화",
+    "l_factory_reset_desc": "YubiKey 기본값 복원",
+    "l_factory_reset_required": "공장 초기화 필요",
+    "l_oath_application_reset": "OATH 애플리케이션 초기화",
+    "l_fido_app_reset": "FIDO 애플리케이션 초기화",
+    "l_reset_failed": "초기화 수행 오류: {message}",
+    "@l_reset_failed": {
+        "placeholders": {
+            "message": {
+                "type": "String"
+            }
+        }
+    },
+    "l_piv_app_reset": "PIV 애플리케이션 초기화",
+    "p_factory_reset_an_app": "YubiKey 애플리케이션을 공장 초기화합니다.",
+    "p_factory_reset_desc": "데이터는 YubiKey의 여러 애플리케이션에 저장되며, 그 중 일부는 서로 독립적으로 공장 초기화될 수 있습니다.\n\n위에서 초기화할 애플리케이션을 선택하십시오.",
+    "p_warning_factory_reset": "경고! YubiKey에서 모든 OATH TOTP/HOTP 계정을 영구적으로 삭제합니다.",
+    "p_warning_disable_credentials": "OATH 인증 정보와 설정된 비밀번호가 YubiKey에서 제거됩니다. 로그인이 막히지 않도록 해당 웹사이트에서 먼저 비활성화해야 합니다.",
+    "p_warning_deletes_accounts": "경고! YubiKey에서 패스키를 포함한 모든 U2F 및 FIDO2 계정이 영구적으로 삭제됩니다.",
+    "p_warning_disable_accounts": "인증 정보 및 설정된 PIN이 YubiKey에서 제거됩니다. 로그인이 막히지 않도록 해당 웹사이트에서 먼저 비활성화해야 합니다.",
+    "l_reset_not_allowed_over": "{transport}을(를) 통한 FIDO 초기화는 비활성화됩니다",
+    "@l_reset_not_allowed_over": {
+        "placeholders": {
+            "transport": {
+                "type": "String"
+            }
+        }
+    },
+    "p_warning_piv_reset": "경고! YubiKey에서 PIV에 저장된 모든 데이터를 영구적으로 삭제합니다.",
+    "p_warning_piv_reset_desc": "여기에는 개인 키 및 인증서가 포함됩니다. PIN, PUK, 관리 키는 공장 출하 시의 기본값으로 초기화됩니다.",
+    "p_warning_global_reset": "경고! YubiKey에서 자격 증명을 포함한 모든 저장된 데이터를 영구적으로 삭제합니다.",
+    "p_warning_global_reset_desc": "YubiKey 애플리케이션을 공장 초기화합니다. PIN은 공장 출하 시 기본값으로 재설정되며, 등록된 지문 정보를 모두 삭제합니다. 모든 키, 인증서 및 기타 인증 정보를 영구적으로 삭제합니다.",
+    "@_copy_to_clipboard": {},
+
+    "l_copy_to_clipboard": "클립보드에 복사",
+    "s_code_copied": "코드가 복사되었습니다",
+    "l_code_copied_clipboard": "코드가 클립보드에 복사되었습니다",
+    "s_copy_log": "로그 복사",
+    "l_copy_log_clipboard": "로그를 클립보드에 복사",
+    "l_log_copied": "로그가 클립보드에 복사되었습니다",
+    "l_diagnostics_copied": "진단 데이터가 클립보드에 복사되었습니다",
+    "p_target_copied_clipboard": "{label}이(가) 클립보드에 복사되었습니다.",
+    "@p_target_copied_clipboard": {
+        "placeholders": {
+            "label": {
+                "type": "String"
+            }
+        }
+    },
+    "@_custom_icons": {},
+
+    "s_custom_icons": "사용자 지정 아이콘",
+    "l_set_icons_for_accounts": "계정 아이콘 설정",
+    "p_custom_icons_description": "아이콘 팩을 사용하면 친숙한 로고와 색상을 통해 계정을 더 쉽게 구분할 수 있습니다.",
+    "p_custom_icons_format_desc": "아이콘 팩은 {aegis_icon_pack} 형식을 사용합니다. 사전 제작된 아이콘 팩을 다운로드하거나 직접 만들 수 있습니다.",
+    "@p_custom_icons_format_desc": {
+        "placeholders": {
+            "aegis_icon_pack": {
+                "type": "String"
+            }
+        }
+    },
+    "s_replace_icon_pack": "아이콘 팩 교체",
+    "l_loading_icon_pack": "아이콘 팩 불러오는 중\u2026",
+    "s_load_icon_pack": "아이콘 팩 불러오기",
+    "l_load_icon_pack_desc": "파일에서 아이콘 팩 불러오기",
+    "s_remove_icon_pack": "아이콘 팩 제거",
+    "l_remove_icon_pack_desc": "활성 아이콘 팩 삭제",
+    "l_icon_pack_removed": "아이콘 팩 제거됨",
+    "l_remove_icon_pack_failed": "아이콘 팩 제거 오류 발생",
+    "s_choose_icon_pack": "아이콘 팩 선택",
+    "l_icon_pack_imported": "아이콘 팩 가져옴",
+    "l_import_icon_pack_failed": "아이콘 팩 가져오기 오류: {message}",
+    "@l_import_icon_pack_failed": {
+        "placeholders": {
+            "message": {
+                "type": "String"
+            }
+        }
+    },
+    "l_invalid_icon_pack": "유효하지 않은 아이콘 팩",
+    "l_icon_pack_copy_failed": "아이콘 팩 파일 복사 실패",
+    "@_android_settings": {},
+
+    "s_nfc_and_usb_options": "NFC 및 USB 옵션",
+    "l_nfc_and_usb_options_desc": "YubiKey 동작 설정",
+    "l_on_yk_nfc_tap": "NFC 태그 시",
+    "l_on_yk_usb_insert": "USB 연결 시",
+    "l_do_nothing": "아무것도 하지 않음",
+    "l_launch_ya": "Yubico Authenticator 실행",
+    "l_copy_otp_clipboard": "클립보드에 OTP 복사",
+    "l_launch_and_copy_otp": "앱 실행 및 OTP 복사",
+    "l_kbd_layout_for_static": "키보드 레이아웃(정적 비밀번호용)",
+    "s_choose_kbd_layout": "키보드 레이아웃 선택",
+    "l_bypass_touch_requirement": "터치 요구 건너뛰기",
+    "l_bypass_touch_requirement_on": "터치가 필요한 계정이 NFC에서 자동으로 표시됩니다",
+    "l_bypass_touch_requirement_off": "터치가 필요한 계정은 NFC에서 한 번 더 태그해야 합니다",
+    "s_silence_nfc_sounds": "NFC 알림음 끄기",
+    "l_silence_nfc_sounds_on": "NFC 태그 시 소리가 재생되지 않습니다",
+    "l_silence_nfc_sounds_off": "NFC 태그 시 소리가 재생됩니다",
+    "l_launch_app_on_usb_on": "다른 앱이 USB로 YubiKey를 사용할 수 없게 됩니다",
+    "l_launch_app_on_usb_off": "다른 앱이 USB로 YubiKey를 사용할 수 있습니다",
+    "s_allow_screenshots": "스크린샷 허용",
+    "l_allow_screenshots_desc": "다른 앱의 스크린샷을 허용합니다",
+    "l_nfc_tap_not_active": "활성화되지 않음",
+    "l_nfc_tap_not_active_desc": "활성화하려면 my.yubico.com을 추가하십시오",
+    "@_nfc": {},
+
+    "s_nfc_ready_to_scan": "스캔 준비됨",
+    "s_nfc_hold_still": "그대로 유지하세요\u2026",
+    "s_nfc_tap_your_yubikey": "YubiKey를 태그하세요",
+    "s_nfc_remove_key": "YubiKey를 떼세요",
+    "l_nfc_failed_to_scan": "스캔 실패, 다시 시도하세요",
+    "@_usb": {},
+
+    "s_usb_processing": "YubiKey에서 데이터를 읽는 중",
+    "s_usb_dont_remove": "키를 제거하지 마세요\u2026",
+    "l_usb_read_error": "YubiKey에서 데이터를 읽지 못했습니다",
+    "@_ndef": {},
+
+    "p_ndef_set_otp": "YubiKey에서 클립보드에 OTP 코드를 성공적으로 복사했습니다.",
+    "p_ndef_set_password": "YubiKey에서 클립보드에 비밀번호를 성공적으로 복사했습니다.",
+    "p_ndef_parse_failure": "YubiKey에서 OTP 코드를 해석하지 못했습니다.",
+    "p_ndef_set_clip_failure": "YubiKey에서 OTP 코드를 복사하려고 시도했지만 클립보드에 접근하지 못했습니다.",
+    "@_key_customization": {},
+
+    "s_set_label": "라벨 설정",
+    "s_set_color": "색상 설정",
+    "s_color_teal": "청록",
+    "s_color_cyan": "시안",
+    "s_color_blue": "파랑",
+    "s_color_purple": "보라",
+    "s_color_red": "빨강",
+    "s_color_orange": "주황",
+    "s_color_yellow": "노랑",
+    "s_color_green": "초록",
+    "s_change_label": "라벨 변경",
+    "p_set_will_add_custom_name": "YubiKey에 사용자 지정 이름을 지정합니다.",
+    "p_rename_will_change_custom_name": "YubiKey의 라벨을 변경합니다.",
+    "@_shortcuts": {},
+
+    "s_keyboard_shortcuts": "키보드 단축기",
+    "s_global_shortcuts": "글로벌 단축키",
+    "s_application_shortcuts": "애플리케이션 단축키",
+    "@s_quit_app": {
+        "placeholders": {
+            "app": {
+                "type": "String"
+            }
+        }
+    },
+    "s_quit_app": "{app} 종료",
+    "@s_hide_app": {
+        "placeholders": {
+            "app": {
+                "type": "String"
+            }
+        }
+    },
+    "s_hide_app": "{app} 숨기기",
+    "s_search": "검색",
+    "s_next_device": "다음 장치",
+    "s_previous_device": "이전 장치",
+    "s_open_settings": "설정 열기",
+    "s_open_item": "항목 열기",
+    "s_edit_item": "항목 편집",
+    "s_delete_item": "항목 삭제",
+    "s_calculate_oath_code": "OATH 코드 계산",
+    "s_open_keyboard_shortcuts": "키보드 단축키 열기",
+    "@_eof": {}
+
+}

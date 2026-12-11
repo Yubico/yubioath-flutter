@@ -856,7 +856,7 @@
     "s_private_id": "Private ID",
     "s_use_serial": "Użyj numeru seryjnego",
     "l_select_file": "Wybierz plik",
-    "l_create_export_file": null,
+    "l_create_export_file": "Utwórz nowy plik eksportu",
     "l_no_export_file": "Brak pliku eksportu",
     "s_no_export": "Brak eksportu",
     "s_export": "Eksportuj",
@@ -870,8 +870,8 @@
         }
     },
     "s_keyboard_layout": "Układ klawiatury",
-    "s_keyboard_variant": null,
-    "s_keyboard_variant_default": null,
+    "s_keyboard_variant": "Wariant",
+    "s_keyboard_variant_default": "Domyślny",
     "l_keyboard_layout": "Klawiatura {layout}",
     "@l_keyboard_layout": {
         "placeholders": {
@@ -1088,8 +1088,8 @@
     "l_launch_app_on_usb_off": "Inne aplikacje mogą korzystać z klucza YubiKey przez USB",
     "s_allow_screenshots": "Zezwalaj na zrzuty ekranu",
     "l_allow_screenshots_desc": "Zezwalaj innym aplikacjom na wykonywanie zrzutów ekranu",
-    "l_nfc_tap_not_active": null,
-    "l_nfc_tap_not_active_desc": null,
+    "l_nfc_tap_not_active": "Nieaktywne",
+    "l_nfc_tap_not_active_desc": "Aby aktywować, dodaj my.yubico.com",
     "@_nfc": {},
 
     "s_nfc_ready_to_scan": "Gotowy do skanowania",

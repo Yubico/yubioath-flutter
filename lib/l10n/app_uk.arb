@@ -581,7 +581,7 @@
     "l_ready_to_use": "Готовий до використання",
     "l_register_sk_on_websites": "Зареєструватися як ключ безпеки на вебсайтах",
     "l_no_discoverable_accounts": "Ключі доступу не збережено",
-    "p_non_passkeys_note": "Облікові дані без ключа доступу можуть існувати, але їх не можна перерахувати.",
+    "p_non_passkeys_note": null,
     "s_delete_passkey": "Видалити ключ доступу",
     "q_delete_passkey": "Видалити ключ доступу?",
     "l_delete_passkey_desc": "Видаліть ключ доступу з YubiKey",

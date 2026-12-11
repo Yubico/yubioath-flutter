@@ -1,0 +1,1158 @@
+{
+    "@@locale": "sr",
+
+    "app_name": "Yubico Authenticator",
+    "native_language_name": "srpski",
+    "@native_language_name": {
+        "description": "IMPORTANT: This is the name of YOUR language written in YOUR language. For example: 'Deutsch' for German, 'Français' for French. DO NOT translate the word 'English'."
+    },
+    "s_translated": "Prevedeno: {percentage}%",
+    "@s_translated": {
+        "placeholders": {
+            "percentage": {
+                "type": "int"
+            }
+        }
+    },
+    "s_proofread": "Pregledano: {percentage}%",
+    "@s_proofread": {
+        "placeholders": {
+            "percentage": {
+                "type": "int"
+            }
+        }
+    },
+    "l_incomplete_translation": "Nepotpun prevod",
+    "p_translation_progress_desc": "Indikatori napretka odražavaju zrelost prevoda.",
+    "s_community": "Zajednica",
+    "l_localization_project": "Projekat lokalizacije",
+
+    "s_save": "Sačuvaj",
+    "s_cancel": "Otkaži",
+    "s_close": "Zatvori",
+    "s_delete": "Obriši",
+    "s_move": "Premesti",
+    "s_quit": "Izađi",
+    "s_enable": "Omogući",
+    "s_enabled": "Omogućeno",
+    "s_disabled": "Onemogućeno",
+    "s_status": "Status",
+    "s_unlock": "Otključaj",
+    "s_calculate": "Izračunaj",
+    "s_import": "Uvezi",
+    "s_overwrite": "Prepiši",
+    "s_done": "Gotovo",
+    "s_success": "Uspešno",
+    "s_loading": "Učitava se\u2026",
+    "s_more": "Još",
+    "s_label": "Oznaka",
+    "s_name": "Naziv",
+    "s_usb": "USB",
+    "s_nfc": "NFC",
+    "s_options": "Opcije",
+    "s_details": "Detalji",
+    "s_required": "Obavezno",
+    "s_show_window": "Prikaži prozor",
+    "s_hide_window": "Sakrij prozor",
+    "s_show_navigation": "Prikaži navigaciju",
+    "s_expand_navigation": "Proširi navigacionu traku",
+    "s_collapse_navigation": "Skupi navigacionu traku",
+    "s_expand_collapse_navigation": "Proširi/skupi navigacionu traku",
+    "s_expanded": "Prošireno",
+    "s_collapsed": "Skupljeno",
+    "s_show_menu": "Prikaži meni",
+    "s_menu": "Meni",
+    "s_expand_menu_bar": "Proširi traku menija",
+    "s_collapse_menu_bar": "Skupi traku menija",
+    "s_toggle_menu_bar": "Uklj./isklj. traku menija",
+    "s_more_info": "Više informacija",
+    "l_bullet": "• {item}",
+    "@l_bullet": {
+        "placeholders": {
+            "item": {
+                "type": "String"
+            }
+        }
+    },
+    "s_none": "<ništa>",
+
+    "s_about": "O programu",
+    "s_algorithm": "Algoritam",
+    "s_appearance": "Izgled",
+    "s_actions": "Radnje",
+    "s_manage": "Upravljanje",
+    "s_setup": "Podešavanje",
+    "s_device": "Uređaj",
+    "s_application": "Aplikacija",
+    "s_settings": "Podešavanja",
+    "s_reset_settings": "Resetuj podešavanja",
+    "l_reset_settings_desc": "Vraćanje podešavanja na podrazumevano",
+    "q_reset_settings": "Resetovati podešavanja?",
+    "p_reset_settings_confirmation_desc": "Ovo će vratiti sva podešavanja na njihove podrazumevane vrednosti.",
+    "s_support": "Podrška",
+    "s_certificates": "Sertifikati",
+    "s_security_key": "Bezbednosni ključ",
+    "s_slots": "Mesta",
+    "s_help_and_about": "Pomoć i o aplikaciji",
+    "s_help": "Pomoć",
+    "s_app_information": "Informacije o aplikaciji",
+    "s_home": "Početna stranica",
+    "s_user_guide": "Korisničko uputstvo",
+    "s_i_need_help": "Potrebna mi je pomoć",
+    "s_terms_of_use": "Uslovi korišćenja",
+    "s_privacy_policy": "Politika privatnosti",
+    "s_open_src_licenses": "Licence otvorenog koda",
+    "s_please_wait": "Molimo sačekajte\u2026",
+    "s_secret_key": "Tajni ključ",
+    "s_show_secret_key": "Prikaži tajni ključ",
+    "s_hide_secret_key": "Sakrij tajni ključ",
+    "s_private_key": "Privatni ključ",
+    "s_public_key": "Javni ključ",
+    "s_invalid_length": "Neispravna dužina",
+    "l_invalid_format_allowed_chars": "Neispravan format, dozvoljeni karakteri: {characters}",
+    "@l_invalid_format_allowed_chars": {
+        "placeholders": {
+            "characters": {
+                "type": "String"
+            }
+        }
+    },
+    "l_invalid_keyboard_character": "Neispravni karakteri za izabranu tastaturu",
+    "s_require_touch": "Zahtevaj dodir",
+    "q_have_account_info": "Imate li informacije o nalogu?",
+    "s_debugging_tools": "Alati za otklanjanje grešaka",
+    "s_run_diagnostics": "Pokreni dijagnostiku",
+    "l_run_diagnostics_desc": "Pokreće dijagnostiku za rešavanje problema",
+    "s_logging_level": "Nivo logovanja",
+    "s_current_log_level": "Nivo logovanja: {level}",
+    "@s_current_log_level": {
+        "placeholders": {
+            "level": {
+                "type": "String"
+            }
+        }
+    },
+    "s_character_count": "Broj karaktera",
+    "l_characters_used": "iskorišćeno je {used} od {max} karaktera",
+    "@l_characters_used": {
+        "placeholders": {
+            "used": {
+                "type": "int"
+            },
+            "max": {
+                "type": "int"
+            }
+        }
+    },
+    "@_language": {},
+
+    "s_language": "Jezik",
+    "@_theme": {},
+
+    "s_app_theme": "Tema aplikacije",
+    "s_system_default": "Podrazumevano na sistemu",
+    "s_light_mode": "Svetli režim",
+    "s_dark_mode": "Tamni režim",
+    "@_layout": {},
+
+    "s_list_layout": "Raspored liste",
+    "s_grid_layout": "Raspored mreže",
+    "s_mixed_layout": "Mešani raspored",
+    "s_select_layout": "Izaberite raspored",
+    "@_yubikey_selection": {},
+
+    "s_select_to_scan": "Izaberite za skeniranje",
+    "s_sn_serial": "S/N: {serial}",
+    "@s_sn_serial": {
+        "placeholders": {
+            "serial": {
+                "type": "int"
+            }
+        }
+    },
+    "s_fw_version": "F/V: {version}",
+    "@s_fw_version": {
+        "placeholders": {
+            "version": {
+                "type": "Object"
+            }
+        }
+    },
+    "l_serial_number": "Serijski broj: {serial}",
+    "@l_serial_number": {
+        "placeholders": {
+            "serial": {
+                "type": "int"
+            }
+        }
+    },
+    "l_firmware_version": "Verzija firmvera: {version}",
+    "@l_firmware_version": {
+        "placeholders": {
+            "version": {
+                "type": "Object"
+            }
+        }
+    },
+    "l_fips_capable": "Podržava FIPS",
+    "l_fips_approved": "FIPS potvrđeno",
+    "@_yubikey_interactions": {},
+
+    "l_insert_yk": "Priključite svoj YubiKey",
+    "l_insert_or_tap_yk": "Priključite ili dodirnite YubiKey",
+    "l_unplug_yk": "Izvadite svoj YubiKey",
+    "l_reinsert_yk": "Ponovo priključite svoj YubiKey",
+    "l_place_on_nfc_reader": "Postavite vaš YubiKey na NFC čitač",
+    "l_replace_yk_on_reader": "Vratite vaš YubiKey na čitač",
+    "l_remove_yk_from_reader": "Uklonite vaš YubiKey sa NFC čitača",
+    "p_try_reinsert_yk": "Pokušajte da uklonite i ponovo priključite svoj YubiKey.",
+    "l_reinsert_yk_nfc_required": "Potrebno je da YubiKey ponovo postavite na čitač",
+    "p_reinsert_yk_nfc_required": "Vaš YubiKey nije mogao da dovrši zahtev. Da biste nastavili, uklonite ga sa NFC čitača, zatim ga postavite ponovo.",
+    "s_touch_required": "Potreban je dodir",
+    "l_touch_button_now": "Dodirnite sada dugme na vašem YubiKey ključu",
+    "l_long_touch_button_now": "Sada pritisnite i 5 sekundi držite dugme na vašem YubiKey ključu",
+    "l_keep_touching_yk": "Nastavite da dodirujete vaš YubiKey iznova i iznova\u2026",
+    "@_capabilities": {},
+
+    "s_capability_otp": "Yubico OTP",
+    "s_capability_u2f": "FIDO U2F",
+    "s_capability_fido2": "FIDO2",
+    "s_capability_oath": "OATH",
+    "s_capability_piv": "PIV",
+    "s_capability_openpgp": "OpenPGP",
+    "s_capability_hsmauth": "YubiHSM Auth",
+    "@_app_configuration": {},
+
+    "s_toggle_applications": "Uklj./isklj. aplikacije",
+    "s_toggle_interfaces": "Uključi/isključi interfejse",
+    "p_toggle_applications_desc": "Omogućite ili onemogućite aplikacije preko dostupnih transporta.",
+    "p_toggle_interfaces_desc": "Omogućite ili onemogućite USB interfejse.",
+    "l_toggle_applications_desc": "Omogući/onemogući aplikacije",
+    "l_toggle_interfaces_desc": "Omogući/onemogući interfejse",
+    "s_reconfiguring_yk": "Ponovno konfigurisanje YubiKey ključa\u2026",
+    "s_config_updated": "Konfiguracija je ažurirana",
+    "l_config_updated_reinsert": "Konfiguracija je ažurirana, uklonite i ponovo priključite vaš YubiKey",
+    "s_fido_disabled": "FIDO2 je onemogućena",
+    "l_webauthn_req_fido2": "WebAuthn zahteva da FIDO2 aplikacija bude omogućena na vašem YubiKey ključu",
+    "s_lock_code": "Kôd za zaključavanje",
+    "l_wrong_lock_code": "Pogrešan kôd za zaključavanje",
+    "s_show_lock_code": "Prikaži kôd za zaključavanje",
+    "s_hide_lock_code": "Sakrij kôd za zaključavanje",
+    "p_lock_code_required_desc": "Radnja koju nameravate da izvršite zahteva unos kôda za zaključavanje konfiguracije.",
+    "@_connectivity_issues": {},
+
+    "l_helper_not_responding": "Pomoćni proces ne reaguje",
+    "l_yk_no_access": "Ovom YubiKey ključu se ne može pristupiti",
+    "s_yk_inaccessible": "Uređaj je nedostupan",
+    "l_open_connection_failed": "Nije uspelo otvaranje veze",
+    "l_ccid_connection_failed": "Nije uspelo otvaranje veze sa pametnom karticom",
+    "p_ccid_service_unavailable": "Uverite se da vaša usluga pametne kartice funkcioniše.",
+    "p_pcscd_unavailable": "Proverite da li je pcscd instaliran i pokrenut.",
+    "l_no_yk_present": "YubiKey nije prisutan",
+    "s_unknown_type": "Nepoznat tip",
+    "s_unknown_device": "Nepoznat uređaj",
+    "s_restricted_nfc": "NFC aktivacija",
+    "l_deactivate_restricted_nfc": "Kako da aktivirate NFC",
+    "p_deactivate_restricted_nfc_desc": "Povežite vaš YubiKey na bilo koji USB izvor napajanja, poput računara, na najmanje 3 sekunde.\n\nKada dobije napajanje, NFC će se aktivirati i biće spreman za upotrebu.",
+    "p_deactivate_restricted_nfc_footer": "Vaš YubiKey je opremljen sa Restricted NFC, funkcijom dizajniranom da spreči bežičnu manipulaciju tokom transporta. To znači da su NFC operacije privremeno onemogućene dok ih vi ne aktivirate.",
+    "s_unsupported_yk": "Nepodržani YubiKey",
+    "p_operation_failed_try_again": "Operacija nije uspela, pokušajte ponovo.",
+    "l_configuration_unsupported": "Konfiguracija nije podržana",
+    "p_scp_unsupported": "Za komunikaciju preko NFC interfejsa, YubiKey zahteva tehnologiju koju ovaj telefon ne podržava. Molimo vas da YubiKey priključite u USB port telefona.",
+    "@_general_errors": {},
+
+    "l_error_occurred": "Došlo je do greške",
+    "s_application_error": "Greška aplikacije",
+    "l_import_error": "Greška pri uvozu",
+    "l_file_not_found": "Fajl nije pronađen",
+    "l_file_too_big": "Fajl je preveliki",
+    "l_filesystem_error": "Greška pri operaciji fajl sistema",
+    "@_pins": {},
+
+    "s_pin": "PIN",
+    "s_puk": "PUK",
+    "s_set_pin": "Postavi PIN",
+    "s_change_pin": "Promeni PIN",
+    "s_change_puk": "Promeni PUK",
+    "s_show_pin": "Prikaži PIN",
+    "s_hide_pin": "Sakrij PIN",
+    "s_show_puk": "Prikaži PUK",
+    "s_hide_puk": "Sakrij PUK",
+    "s_current_pin": "Trenutni PIN",
+    "s_current_puk": "Trenutni PUK",
+    "s_new_pin": "Novi PIN",
+    "s_new_puk": "Novi PUK",
+    "s_confirm_pin": "Potvrdite PIN",
+    "s_confirm_puk": "Potvrdite PUK",
+    "s_unblock_pin": "Resetuj PIN",
+    "l_pin_mismatch": "PIN-ovi se ne podudaraju",
+    "l_puk_mismatch": "PUK-ovi se ne podudaraju",
+    "s_pin_set": "PIN je postavljen",
+    "s_puk_set": "PUK je postavljen",
+    "l_set_pin_failed": "Nije uspelo postavljanje PIN-a: {message}",
+    "@l_set_pin_failed": {
+        "placeholders": {
+            "message": {
+                "type": "String"
+            }
+        }
+    },
+    "l_attempts_remaining": "{retries, plural, =1{{retries} pokušaj je preostao} one{{retries} pokušaj je preostao} few{{retries} pokušaja su preostala} other{{retries} pokušaja je preostalo}}",
+    "@l_attempts_remaining": {
+        "placeholders": {
+            "retries": {
+                "type": "int"
+            }
+        }
+    },
+    "l_wrong_pin_attempts_remaining": "Pogrešan PIN, {retries, plural, =1 {preostao je {retries} pokušaj} one {preostao je {retries} pokušaj} few {preostala su {retries} pokušaja} other{preostalo je {retries} pokušaja}}",
+    "@l_wrong_pin_attempts_remaining": {
+        "placeholders": {
+            "retries": {
+                "type": "int"
+            }
+        }
+    },
+    "l_wrong_puk_attempts_remaining": "Pogrešan PUK, {retries, plural, =1 {preostao je {retries} pokušaj} one {preostao je {retries} pokušaj} few {preostala su {retries} pokušaja} other{preostalo je {retries} pokušaja}}",
+    "@l_wrong_puk_attempts_remaining": {
+        "placeholders": {
+            "retries": {
+                "type": "int"
+            }
+        }
+    },
+    "s_fido_pin_protection": "FIDO PIN zaštita",
+    "s_pin_change_required": "Potrebna je promena PIN-a",
+    "l_enter_fido2_pin": "Unesite FIDO2 PIN za vaš YubiKey",
+    "p_fido2_pin_required": "Radnja koju nameravate da izvršite zahteva da se unese FIDO2 PIN.",
+    "l_pin_blocked_reset": "PIN je blokiran; fabrički resetujte FIDO aplikaciju",
+    "l_pin_blocked": "PIN je blokiran",
+    "l_set_pin_first": "Potreban je PIN",
+    "l_unlock_pin_first": "Otključaj PIN-om",
+    "l_pin_soft_locked": "PIN je blokiran sve dok se YubiKey ne ukloni i ponovo ne priključi",
+    "l_pin_change_required_desc": "Pre nego što počnete da koristite ovu aplikaciju, morate da se postavite novi PIN",
+    "p_new_fido2_pin_requirements": "PIN mora biti dugačak {min_length}-{max_length} karaktera i može sadržati slova, brojeve i specijalne karaktere.",
+    "@p_new_fido2_pin_requirements": {
+        "placeholders": {
+            "min_length": {
+                "type": "int"
+            },
+            "max_length": {
+                "type": "int"
+            }
+        }
+    },
+    "p_new_fido2_pin_complexity_active_requirements": "PIN mora biti dugačak {min_length}-{max_length} karaktera, sadržati najmanje {unique_characters} jedinstvena karaktera i ne sme biti često korišćen PIN, kao što je „{common_pin}“. Može sadržati slova, brojeve i specijalne karaktere.",
+    "@p_new_fido2_pin_complexity_active_requirements": {
+        "placeholders": {
+            "min_length": {
+                "type": "int"
+            },
+            "max_length": {
+                "type": "int"
+            },
+            "unique_characters": {
+                "type": "int"
+            },
+            "common_pin": {
+                "type": "String"
+            }
+        }
+    },
+    "s_persist_read_only_access": "Zadrži pristup samo za čitanje",
+    "s_ep_attestation": "Atestiranje preduzeća",
+    "s_ep_attestation_enabled": "Omogućeno je atestiranje preduzeća",
+    "q_enable_ep_attestation": "Omogućiti atestiranje preduzeća?",
+    "p_enable_ep_attestation_desc": "Ovo će omogućiti atestiranje preduzeća, čime se dozvoljava da ovlašćeni domeni jedinstveno identifikuju vaš YubiKey.",
+    "p_enable_ep_attestation_disable_with_factory_reset": "Kada se omogući, atestiranje preduzeća se može onemogućiti samo izvršavanjem FIDO fabričkog resetovanja.",
+    "s_pin_required": "Potreban je PIN",
+    "p_pin_required_desc": "Radnja koju nameravate da izvršite zahteva da se unese PIV PIN.",
+    "l_piv_pin_blocked": "Blokirano, koristite PUK da resetujete",
+    "p_piv_pin_blocked_desc": "PIN je blokiran. Upotrebite PUK da ga resetujete.",
+    "p_piv_pin_blocked_bio_desc": "PIN je blokiran. Potrebno je fabričko resetovanje.",
+    "l_piv_pin_puk_blocked": "Blokirano, potreban je fabrički reset",
+    "p_piv_pin_puk_blocked_desc": "I PIN i PUK su blokirani. Potrebno je fabričko resetovanje PIV aplikacije.",
+    "p_new_piv_pin_puk_requirements": "{name} mora biti dugačko najmanje {length} karaktera.",
+    "@p_new_piv_pin_puk_requirements": {
+        "placeholders": {
+            "name": {
+                "type": "String"
+            },
+            "length": {
+                "type": "int"
+            }
+        }
+    },
+    "p_new_piv_pin_puk_complexity_active_requirements": "{name} mora imati najmanje {length} karaktera, sadržati najmanje 2 jedinstvena karaktera i ne sme biti često korišćeni {name}, poput „{common}“.",
+    "@p_new_piv_pin_puk_complexity_active_requirements": {
+        "placeholders": {
+            "name": {
+                "type": "String"
+            },
+            "length": {
+                "type": "int"
+            },
+            "common": {
+                "type": "String"
+            }
+        }
+    },
+    "p_pin_puk_complexity_failure": "Novi {name} ne ispunjava zahteve složenosti.",
+    "@p_pin_puk_complexity_failure": {
+        "placeholders": {
+            "name": {
+                "type": "String"
+            }
+        }
+    },
+    "s_dismiss": "Odbaci",
+    "p_default_pin_puk_key_desc": "Preporučuje se da promenite podrazumevani PIN, PUK i ključ za upravljanje.",
+    "p_default_pin_puk_key_fips_desc": "FIPS usklađenost zahteva da promenite podrazumevani PIN, PUK i ključ za upravljanje.",
+    "l_warning_default_pin": "Upozorenje: Koristi se podrazumevani PIN",
+    "l_warning_default_puk": "Upozorenje: Koristi se podrazumevani PUK",
+    "l_default_pin_used": "Koristi se podrazumevani PIN",
+    "l_default_puk_used": "Koristi se podrazumevani PUK",
+    "l_pin_complexity": "Zahteva se određena složenost za PIN",
+    "@_passwords": {},
+
+    "s_password": "Lozinka",
+    "s_manage_password": "Upravljaj lozinkom",
+    "s_set_password": "Postavi lozinku",
+    "s_password_set": "Lozinka je postavljena",
+    "s_show_password": "Prikaži lozinku",
+    "s_hide_password": "Sakrij lozinku",
+    "l_password_protection": "Zaštita naloga lozinkom",
+    "s_new_password": "Nova lozinka",
+    "s_current_password": "Trenutna lozinka",
+    "s_confirm_password": "Potvrdi lozinku",
+    "l_password_mismatch": "Lozinke se ne podudaraju",
+    "s_wrong_password": "Pogrešna lozinka",
+    "p_wrong_password": "Pogrešna lozinka. Ako ne znate svoju lozinku, moraćete da resetujete YubiKey.",
+    "s_remove_password": "Ukloni lozinku",
+    "s_password_removed": "Lozinka je uklonjena",
+    "s_remember_password": "Zapamti lozinku",
+    "s_clear_saved_password": "Obriši sačuvanu lozinku",
+    "s_password_forgotten": "Lozinka je zaboravljena",
+    "l_keystore_unavailable": "Nije dostupno OS skladište ključeva",
+    "l_remember_pw_failed": "Nije uspelo pamćenje lozinke",
+    "l_unlock_first": "Otključaj lozinkom",
+    "l_set_password_first": "Postavi lozinku",
+    "l_enter_oath_pw": "Unesite OATH lozinku za vaš YubiKey",
+    "p_new_password_requirements": "Lozinka može sadržati slova, cifre i specijalne karaktere.",
+    "@_management_key": {},
+
+    "s_management_key": "Ključ za upravljanje",
+    "s_current_management_key": "Trenutni ključ za upravljanje",
+    "s_new_management_key": "Novi ključ za upravljanje",
+    "l_change_management_key": "Promena ključa za upravljanje",
+    "l_management_key_changed": "Ključ za upravljanje je promenjen",
+    "l_default_key_used": "Koristi se podrazumevani ključ za upravljanje",
+    "s_generate_random": "Generiši nasumični",
+    "s_use_default": "Koristi podrazumevani",
+    "l_warning_default_key": "Upozorenje: Koristi se podrazumevani ključ",
+    "s_protect_key": "Zaštiti PIN-om",
+    "p_protect_key_desc": "Koristite PIN umesto ključa za upravljanje tokom operacija koje zahtevaju potvrdu identiteta ključem za upravljanje.",
+    "s_management_key_algorithm": "Algoritam ključa za upravljanje",
+    "p_management_key_algorithm_desc": "Algoritam koji se bira za ključ za upravljanje.",
+    "l_pin_protected_key": "Umesto njega se može koristiti PIN",
+    "l_wrong_key": "Pogrešan ključ",
+    "l_unlock_piv_management": "Otključaj PIV upravljanje",
+    "p_unlock_piv_management_desc": "Radnja koju nameravate da izvršite zahteva PIV ključ za upravljanje.",
+    "@_oath_accounts": {},
+
+    "l_account": "Nalog: {label}",
+    "@l_account": {
+        "placeholders": {
+            "label": {
+                "type": "String"
+            }
+        }
+    },
+    "s_accounts": "Nalozi",
+    "s_no_accounts": "Nema naloga",
+    "l_results_for": "Rezultati za „{query}“",
+    "@l_results_for": {
+        "placeholders": {
+            "query": {
+                "type": "String"
+            }
+        }
+    },
+    "l_authenticator_get_started": "Započnite rad sa OTP nalozima",
+    "l_no_accounts_desc": "Dodajte naloge na svoj YubiKey sa bilo kog servisa koji podržava OATH TOTP/HOTP",
+    "s_add_account": "Dodaj nalog",
+    "p_add_account_desc": "Skenirajte QR kôd ili ručno unesite detalje pristupnih podataka.",
+    "s_add_accounts": "Dodaj nalog(e)",
+    "l_drop_qr_description": "Prevucite QR kôd da dodate nalog(e)",
+    "p_add_account_three_ways": "Postoje tri načina za dodavanje naloga.",
+    "s_scanning": "Skeniranje (preporučeno)",
+    "p_scanning_desc": "Pre skeniranja QR kôda, uverite se da je ceo kod vidljiv na ekranu.",
+    "s_drag_and_drop": "Prevlačenje i ispuštanje",
+    "p_drag_and_drop_desc": "Slika koja sadrži QR kôd se može se ispustiti bilo gde u prikazu naloga.",
+    "s_manually": "Ručno",
+    "p_manually_desc": "Detalji pristupnih podataka naloga se mogu uneti ručno u obrazac.",
+    "s_account_added": "Nalog je dodat",
+    "l_account_add_failed": "Nije uspelo dodavanje naloga: {message}",
+    "@l_account_add_failed": {
+        "placeholders": {
+            "message": {
+                "type": "String"
+            }
+        }
+    },
+    "l_add_account_password_required": "Potrebna je lozinka",
+    "l_add_account_unlock_required": "Potrebno je otključavanje",
+    "l_add_account_func_missing": "Nedostaje funkcionalnost ili je onemogućena",
+    "l_account_name_required": "Vaš nalog mora imati naziv",
+    "l_field_required": "Ovo polje je obavezno",
+    "l_name_already_exists": "Ovo ime već postoji za izdavaoca",
+    "l_account_already_exists": "Ovaj nalog već postoji na YubiKey ključu",
+    "l_invalid_character_issuer": "Neispravan karakter: ’:’ nije dozvoljeno u izdavaocu",
+    "l_select_accounts": "Izaberite nalog(e) za dodavanje na YubiKey",
+    "s_pin_account": "Zakači nalog",
+    "s_unpin_account": "Otkači nalog",
+    "s_no_pinned_accounts": "Nema zakačenih naloga",
+    "s_pinned": "Zakačeno",
+    "l_pin_account_desc": "Grupišite svoje važne naloge",
+    "s_rename_account": "Promeni ime naloga",
+    "l_rename_account_desc": "Uredite izdavača/naziv naloga",
+    "s_account_renamed": "Promeno je ime naloga",
+    "l_rename_account_failed": "Nije uspela promena imena naloga: {message}",
+    "@l_rename_account_failed": {
+        "placeholders": {
+            "message": {
+                "type": "String"
+            }
+        }
+    },
+    "p_rename_will_change_account_displayed": "Ovo će promeniti način na koji se nalog prikazuje na listi.",
+    "s_delete_account": "Obriši nalog",
+    "q_delete_account": "Obriši nalog?",
+    "l_delete_account_desc": "Uklonite nalog sa vašeg YubiKey ključa",
+    "s_account_deleted": "Nalog je obrisan",
+    "p_warning_delete_account": "Upozorenje! Ova radnja će obrisati nalog sa vašeg YubiKey ključa.",
+    "p_warning_disable_credential": "Obavezno deaktivirajte ovaj nalog sa usluge na kojoj je registrovan, jer tako sprečavate mogućnost da vam se zaključa pristup.",
+    "s_account_name": "Naziv naloga",
+    "s_search_accounts": "Pretražite naloge",
+    "s_clear_search": "Obriši pretragu",
+    "l_accounts_used": "{used} od {capacity} iskorišćenih naloga",
+    "@l_accounts_used": {
+        "placeholders": {
+            "used": {
+                "type": "int"
+            },
+            "capacity": {
+                "type": "int"
+            }
+        }
+    },
+    "s_num_digits": "{num} cifara",
+    "@s_num_digits": {
+        "placeholders": {
+            "num": {
+                "type": "int"
+            }
+        }
+    },
+    "s_num_sec": "{num} sek",
+    "@s_num_sec": {
+        "placeholders": {
+            "num": {
+                "type": "int"
+            }
+        }
+    },
+    "s_counter_based": "Na osnovu brojača",
+    "s_time_based": "Na osnovu vremena",
+    "l_copy_code_desc": "Nalepite kôd u drugu aplikaciju",
+    "l_calculate_code_desc": "Preuzmite novi kôd sa vašeg YubiKey ključa",
+    "s_account_type": "Tip naloga",
+    "s_period": "Period",
+    "s_digits": "Cifara",
+    "@_fido_credentials": {},
+
+    "s_rp_id": "RP ID",
+    "s_user_id": "ID korisnika",
+    "s_credential_id": "ID akreditiva",
+    "s_display_name": "Prikazano ime",
+    "s_user_name": "Korisničko ime",
+    "s_passkeys": "Pristupni ključevi",
+    "s_no_passkeys": "Nema pristupnih ključeva",
+    "l_ready_to_use": "Spremno za upotrebu",
+    "l_register_sk_on_websites": "Registrujte kao sigurnosni ključ na veb sajtovima",
+    "l_no_discoverable_accounts": "Nema sačuvanih pristupnih ključeva",
+    "p_non_passkeys_note": "Možda postoje pristupni podaci koji nisu pristupni ključevi, ali se ne mogu prikazati.",
+    "s_delete_passkey": "Obriši pristupni ključ",
+    "q_delete_passkey": "Obrisati pristupni ključ?",
+    "l_delete_passkey_desc": "Uklonite pristupni ključ sa YubiKey uređaja",
+    "s_passkey_deleted": "Pristupni ključ za je obrisan",
+    "p_warning_delete_passkey": "Upozorenje! Ova radnja će obrisati pristupni ključ sa vašeg YubiKey uređaja.",
+    "p_warning_delete_passkey_desc": "Više nećete moći da koristite ovaj ključ za prijavu na uslugu na kojoj je registrovan.",
+    "l_do_not_remove_yk_delete": "Ne uklanjajte YubiKey uređaj tokom brisanja",
+    "s_search_passkeys": "Pretraži pristupne ključeve",
+    "p_passkeys_used": "Iskorišćeno je {used} od {max} pristupnih ključeva.",
+    "@p_passkeys_used": {
+        "placeholders": {
+            "used": {
+                "type": "int"
+            },
+            "max": {
+                "type": "int"
+            }
+        }
+    },
+    "@_fingerprints": {},
+    "s_biometrics": "Biometrija",
+    "l_fingerprint": "Otisak prsta: {label}",
+    "@l_fingerprint": {
+        "placeholders": {
+            "label": {
+                "type": "String"
+            }
+        }
+    },
+    "s_fingerprints": "Otisci prstiju",
+    "l_fingerprint_captured": "Otisak prsta je uspešno snimljen!",
+    "s_fingerprint_added": "Otisak prsta je dodat",
+    "l_adding_fingerprint_failed": "Greška prilikom dodavanja otiska prsta: {message}",
+    "@l_adding_fingerprint_failed": {
+        "placeholders": {
+            "message": {
+                "type": "String"
+            }
+        }
+    },
+    "l_setting_name_failed": "Greška prilikom postavljanja imena: {message}",
+    "@l_setting_name_failed": {
+        "placeholders": {
+            "message": {
+                "type": "String"
+            }
+        }
+    },
+    "s_setup_fingerprints": "Podesi otiske prstiju",
+    "p_setup_fingerprints_desc": "Da biste mogli da koristite ključ, potrebno je da podesite otiske prstiju.",
+    "s_add_fingerprint": "Dodaj otisak prsta",
+    "s_delete_fingerprint": "Obriši otisak prsta",
+    "q_delete_fingerprint": "Obrisati otisak prsta?",
+    "l_delete_fingerprint_desc": "Uklonite otisak prsta sa YubiKey ključa",
+    "s_fingerprint_deleted": "Otisak prsta je obrisan",
+    "p_warning_delete_fingerprint": "Ova radnja će obrisati otisak prsta sa vašeg YubiKey uređaja.",
+    "s_fingerprints_get_started": "Započnite rad sa otiscima prstiju",
+    "p_set_fingerprints_desc": "Pre nego što je budete mogli da registrujete otiske prstiju, potrebno je da postavite PIN.",
+    "l_no_fps_added": "Nema dodatih otisaka prstiju",
+    "s_rename_fp": "Promeni naziv otiska prsta",
+    "l_rename_fp_desc": "Promeni ime",
+    "s_fingerprint_renamed": "Promenjen je naziv otiska prsta",
+    "l_rename_fp_failed": "Greška prilikom preimenovanja: {message}",
+    "@l_rename_fp_failed": {
+        "placeholders": {
+            "message": {
+                "type": "String"
+            }
+        }
+    },
+    "l_add_one_or_more_fps": "Dodajte jedan ili više (do pet) otisaka prstiju",
+    "l_fingerprints_used": "{used}/5 registrovanih otisaka prstiju",
+    "@l_fingerprints_used": {
+        "placeholders": {
+            "used": {
+                "type": "int"
+            }
+        }
+    },
+    "p_press_fingerprint_begin": "Pritisnite prst na YubiKey da biste počeli.",
+    "l_name_fingerprint": "Dajte naziv ovom otisku prsta",
+    "@_fido_errors": {},
+
+    "l_user_action_timeout_error": "Nije uspelo zbog neaktivnosti korisnika",
+    "l_wrong_inserted_yk_error": "Ponovo umetnuti YubiKey se ne podudara sa početnim uređajem",
+    "l_failed_connecting_to_fido": "Povezivanje sa FIDO interfejsom nije uspelo",
+    "@_certificates": {},
+
+    "l_self_signed_certificate": "Samopotpisani sertifikat",
+    "l_certificate_signing_request": "Zahtev za potpisivanje sertifikata (CSR)",
+    "s_certificate": "Sertifikat",
+    "s_subject": "Predmet",
+    "l_export_csr_file": "Sačuvaj CSR u fajl",
+    "l_export_public_key": "Izvezi javni ključ",
+    "l_export_public_key_file": "Sačuvaj javni ključ u fajl",
+    "l_export_public_key_desc": "Izvezi javni ključ u fajl",
+    "l_public_key_exported": "Javni ključ je izvezen",
+    "l_export_certificate": "Izvezi sertifikat",
+    "l_export_certificate_file": "Izvezi sertifikat u fajl",
+    "l_export_certificate_desc": "Izvoz sertifikata u fajl",
+    "l_certificate_exported": "Sertifikat je izvezen",
+    "l_select_import_file": "Izaberite fajl za uvoz",
+    "l_import_file": "Uvezi fajl",
+    "l_import_desc": "Uvoz ključa i/ili sertifikata",
+    "l_import_nothing": "Nema ničega za uvoz",
+    "l_importing_file": "Fajl se uvozi\u2026",
+    "s_file_imported": "Fajl je uvezen",
+    "l_unsupported_key_type": "Nepodržani tip ključa",
+    "l_delete_certificate": "Obriši sertifikat",
+    "q_delete_certificate": "Obrisati sertifikat?",
+    "l_delete_certificate_desc": "Uklanja sertifikat sa vašeg YubiKey ključa",
+    "l_delete_key": "Obriši ključ",
+    "q_delete_key": "Obrisati ključ?",
+    "l_delete_key_desc": "Uklanja ključ sa vašeg YubiKey uređaja",
+    "l_delete_certificate_or_key": "Obriši sertifikat/ključ",
+    "q_delete_certificate_or_key": "Obrisati sertifikat/ključ?",
+    "l_delete_certificate_or_key_desc": "Uklanja sertifikat ili ključ sa vašeg YubiKey uređaja",
+    "l_move_key": "Premesti ključ",
+    "l_move_key_desc": "Premešta ključ iz jednog PIV mesta u drugo",
+    "l_change_defaults": "Promeni podrazumevane pristupne kodove",
+    "s_issuer": "Izdavač",
+    "s_serial": "Serijski broj",
+    "s_certificate_fingerprint": "Otisak ključa",
+    "s_valid_from": "Važi od",
+    "s_valid_to": "Važi do",
+    "l_no_certificate": "Nije učitan nijedan sertifikat",
+    "l_key_no_certificate": "Učitan je ključ bez sertifikata",
+    "s_generate_key": "Generiši ključ",
+    "l_generate_desc": "Generišite novi sertifikat ili CSR",
+    "p_generate_desc": "Ovo će generisati novi ključ na YubiKey uređaju u PIV mesto {slot}.",
+    "@p_generate_desc": {
+        "placeholders": {
+            "slot": {
+                "type": "String"
+            }
+        }
+    },
+    "s_private_key_generated": "Generisan je privatni ključ",
+    "p_select_what_to_delete": "Odaberite šta da se obriše iz mesta.",
+    "p_warning_delete_certificate": "Upozorenje! Ova radnja će obrisati sertifikat sa vašeg YubiKey ključa.",
+    "p_warning_delete_key": "Upozorenje! Ova radnja će obrisati privatni ključ sa vašeg YubiKey uređaja.",
+    "p_warning_delete_certificate_and_key": "Upozorenje! Ova radnja će obrisati sertifikat i privatni ključ sa vašeg YubiKey uređaja.",
+    "p_warning_usb_preferred": "Za RSA ključeve je bolje koristiti USB. NFC može izazvati greške.",
+    "p_delete_certificate_desc": "Ovo će obrisati sertifikat u PIV mestu {slot}.",
+    "@p_delete_certificate_desc": {
+        "placeholders": {
+            "slot": {
+                "type": "String"
+            }
+        }
+    },
+    "p_delete_key_desc": "Ovo će obrisati privatni ključ u PIV mestu {slot}.",
+    "@p_delete_key_desc": {
+        "placeholders": {
+            "slot": {
+                "type": "String"
+            }
+        }
+    },
+    "p_delete_certificate_and_key_desc": "Ovo će obrisati sertifikat i privatni ključ u PIV mestu {slot}.",
+    "@p_delete_certificate_and_key_desc": {
+        "placeholders": {
+            "slot": {
+                "type": "String"
+            }
+        }
+    },
+    "l_certificate_deleted": "Sertifikat je obrisan",
+    "l_key_deleted": "Ključ je obrisan",
+    "l_certificate_and_key_deleted": "Sertifikat i ključ su obrisani",
+    "l_include_certificate": "Uključi sertifikat",
+    "s_destination_slot": "Odredišno mesto",
+    "l_select_destination_slot": "Izaberite odredišno mesto",
+    "q_move_key_confirm": "Premestiti privatni ključ iz PIV mesta {from_slot}?",
+    "@q_move_key_confirm": {
+        "placeholders": {
+            "from_slot": {
+                "type": "String"
+            }
+        }
+    },
+    "q_move_key_to_slot_confirm": "Premestiti privatni ključ iz PIV mesta {from_slot} u mesto {to_slot}?",
+    "@q_move_key_to_slot_confirm": {
+        "placeholders": {
+            "from_slot": {
+                "type": "String"
+            },
+            "to_slot": {
+                "type": "String"
+            }
+        }
+    },
+    "q_move_key_and_certificate_to_slot_confirm": "Premestiti privatni ključ i sertifikat iz PIV mesta {from_slot} u mesto {to_slot}?",
+    "@q_move_key_and_certificate_to_slot_confirm": {
+        "placeholders": {
+            "from_slot": {
+                "type": "String"
+            },
+            "to_slot": {
+                "type": "String"
+            }
+        }
+    },
+    "p_password_protected_file": "Izabrani fajl je zaštićen lozinkom.",
+    "p_import_items_desc": "Sledeća stavka (ili više njih) će biti uvezene u PIV mesto {slot}.",
+    "@p_import_items_desc": {
+        "placeholders": {
+            "slot": {
+                "type": "String"
+            }
+        }
+    },
+    "l_warning_public_key_mismatch": "Javni ključ sertifikata se ne poklapa sa privatnim ključem u mestu",
+    "l_key_moved": "Ključ je premešten",
+    "l_key_and_certificate_moved": "Ključ i sertifikat su premešteni",
+    "p_subject_desc": "Istaknuto ime (DN) formatirano u skladu sa specifikacijom RFC 4514.",
+    "l_rfc4514_invalid": "Neispravan RFC 4514 format",
+    "rfc4514_examples": "Primeri:\nCN=Primer Imena\nCN=ppetrović,DC=primer,DC=net",
+    "s_allow_fingerprint": "Dozvoli otisak ključa",
+    "s_pin_policy": "Pravila za PIN",
+    "s_output_format": "Format izlaza",
+    "s_expiration_date": "Datum isteka",
+    "p_algorithm_desc": "Algoritam ključa koji se koristi.",
+    "p_expiration_date_desc": "Datum isteka sertifikata, podrazumevano 1 godina (samo sertifikat).",
+    "p_key_options_bio_desc": "Dozvoli korišćenje biometrije umesto PIN-a.",
+    "q_overwrite_slot": "Prepisati mesto?",
+    "p_overwrite_slot_desc": "Ovo će trajno prepisati postojeći sadržaj u mestu {slot}.",
+    "@p_overwrite_slot_desc": {
+        "placeholders": {
+            "slot": {
+                "type": "String"
+            }
+        }
+    },
+    "l_overwrite_cert": "Sertifikat će biti prepisan",
+    "l_overwrite_key": "Privatni ključ će biti prepisan",
+    "l_overwrite_key_maybe": "Bilo koji postojeći privatni ključ u mestu će biti prepisan",
+    "@_piv_slots": {},
+
+    "s_slot_display_name": "{name} ({hexid})",
+    "@s_slot_display_name": {
+        "placeholders": {
+            "name": {
+                "type": "String"
+            },
+            "hexid": {
+                "type": "String"
+            }
+        }
+    },
+    "s_slot_9a": "Potvrda identiteta",
+    "s_slot_9c": "Digitalni potpis",
+    "s_slot_9d": "Upravljanje ključevima",
+    "s_slot_9e": "Potvrda identiteta karticom",
+    "s_retired_slot": "Upravljanje penzionisanim ključevima",
+    "@_otp_slots": {},
+
+    "s_otp_slot_one": "Kratak dodir",
+    "s_otp_slot_two": "Dugi dodir",
+    "l_otp_slot_empty": "Mesto je prazno",
+    "l_otp_slot_configured": "Mesto je konfigurisano",
+    "@_otp_slot_configurations": {},
+
+    "l_yubiotp_desc": "Programirajte Yubico OTP pristupne informacije",
+    "s_challenge_response": "Izazov-odgovor",
+    "l_challenge_response_desc": "Programirajte pristupni podatak izazov-odgovor",
+    "s_static_password": "Statička lozinka",
+    "l_static_password_desc": "Konfigurišite statičku lozinku",
+    "s_hotp": "OATH-HOTP",
+    "l_hotp_desc": "Programirajte pristupnu informaciju zasnovanu na HMAC-SHA1",
+    "s_public_id": "Javni ID",
+    "s_private_id": "Privatni ID",
+    "s_use_serial": "Koristi serijski broj",
+    "l_select_file": "Izaberite fajl",
+    "l_create_export_file": "Kreiraj novi fajl za izvoz",
+    "l_no_export_file": "Nema fajla za izvoz",
+    "s_no_export": "Nema izvoza",
+    "s_export": "Izvezi",
+    "l_export_configuration_file": "Izvezite konfiguraciju u fajl",
+    "l_exported_can_be_uploaded_at": "Izvezeni pristupni podaci se mogu otpremiti na {url}",
+    "@l_exported_can_be_uploaded_at": {
+        "placeholders": {
+            "url": {
+                "type": "String"
+            }
+        }
+    },
+    "s_keyboard_layout": "Raspored tastature",
+    "s_keyboard_variant": "Varijanta",
+    "s_keyboard_variant_default": "Podrazumevano",
+    "l_keyboard_layout": "Tastatura {layout}",
+    "@l_keyboard_layout": {
+        "placeholders": {
+            "layout": {
+                "type": "Object"
+            }
+        }
+    },
+    "@_otp_slot_actions": {},
+
+    "s_delete_slot": "Obriši pristupni podatak",
+    "q_delete_slot": "Obrisati pristupni podatak?",
+    "l_delete_slot_desc": "Uklonite pristupni podatak u mestu",
+    "p_warning_delete_slot_configuration": "Upozorenje! Ova radnja će trajno ukloniti pristupni podatak iz mesta {slot_id}.",
+    "@p_warning_delete_slot_configuration": {
+        "placeholders": {
+            "slot_id": {
+                "type": "int"
+            }
+        }
+    },
+    "l_slot_deleted": "Pristupni podatak je obrisan",
+    "s_swap": "Zameni",
+    "s_swap_slots": "Zameni mesta",
+    "q_swap_slots": "Zameniti mesta?",
+    "l_swap_slots_desc": "Zamenite kratki/dugi dodir",
+    "p_swap_slots_desc": "Ovo će zameniti konfiguracije u ova dva mesta.",
+    "l_slots_swapped": "Konfiguracije mesta su zamenjene",
+    "l_slot_credential_configured": "Konfigurisan je {type} pristupni podatak",
+    "@l_slot_credential_configured": {
+        "placeholders": {
+            "type": {
+                "type": "String"
+            }
+        }
+    },
+    "l_slot_credential_configured_and_exported": "Konfigurisan je {type} pristupni podatak i izvezen u {file}",
+    "@l_slot_credential_configured_and_exported": {
+        "placeholders": {
+            "type": {
+                "type": "String"
+            },
+            "file": {
+                "type": "String"
+            }
+        }
+    },
+    "s_append_enter": "Dodaj ⏎",
+    "l_append_enter_desc": "Dodajte pritisak na taster Enter nakon emitovanja OTP koda",
+    "@_otp_errors": {},
+
+    "p_otp_swap_error": "Nije uspela zamena mesta! Obezbedite da YubiKey nema ograničen pristup.",
+    "l_wrong_access_code": "Pogrešan pristupni kôd",
+    "@_otp_access_code": {},
+
+    "s_access_code": "Pristupni kôd",
+    "s_show_access_code": "Prikaži pristupni kôd",
+    "s_hide_access_code": "Sakrij pristupni kôd",
+    "p_enter_access_code": "Unesite pristupni kod za mesto {slot}.",
+    "@p_enter_access_code": {
+        "placeholders": {
+            "slot": {
+                "type": "String"
+            }
+        }
+    },
+    "@_permissions": {},
+
+
+    "s_enable_nfc": "Omogući NFC",
+    "s_request_access": "Zatraži pristup",
+    "s_permission_denied": "Pristup odbijen",
+    "l_elevating_permissions": "Podizanje privilegija\u2026",
+    "s_review_permissions": "Pregledajte dozvole",
+    "s_open_windows_settings": "Otvori Windows podešavanja",
+    "l_admin_privileges_required": "Potrebne su administratorske privilegije",
+    "p_elevated_permissions_required": "Upravljanje ovim uređajem zahteva povišene privilegije. Drugi način je da za upravljanje FIDO konfiguracijom iskoristite Windows podešavanja.",
+    "p_webauthn_elevated_permissions_required": "Upravljanje WebAuthn-om zahteva povišene privilegije. Drugi način je da za upravljanje FIDO konfiguracijom iskoristite Windows podešavanja.",
+    "p_ms_store_permission_note": "Microsoft Store verzija aplikacije uglavnom ne može da podigne privilegije zbog ograničenja Windows sistema izolacije – sandboxing. Preporučujemo da Yubico Authenticator instalirate našim zvaničnim .msi instalerom.",
+    "p_need_camera_permission": "Za skeniranje QR kodova Yubico Authenticator zahteva dozvole za Kameru.",
+    "@_qr_codes": {},
+
+    "s_qr_scan": "Skeniraj QR kôd",
+    "l_invalid_qr": "Neispravan QR kôd",
+    "l_qr_not_found": "QR kôd nije pronađen",
+    "l_qr_scanned": "Skeniran je QR kôd",
+    "l_qr_file_too_large": "Fajl je preveliki (maks. {max})",
+    "@l_qr_file_too_large": {
+        "placeholders": {
+            "max": {
+                "type": "String"
+            }
+        }
+    },
+    "l_qr_invalid_image_file": "Neispravan fajl slike",
+    "l_qr_select_file": "Izaberite fajl sa QR kodom",
+    "l_qr_not_read": "Nije uspelo čitanje QR koda: {message}",
+    "@l_qr_not_read": {
+        "placeholders": {
+            "message": {
+                "type": "String"
+            }
+        }
+    },
+    "l_point_camera_scan": "Uperite kameru ka QR kodu da ga skenirate",
+    "q_want_to_scan": "Želite li da skenirate?",
+    "q_no_qr": "Nema QR koda?",
+    "s_enter_manually": "Unesite ručno",
+    "s_read_from_file": "Čitaj iz fajla",
+    "@_factory_reset": {},
+
+    "s_reset": "Resetuj",
+    "s_factory_reset": "Fabričko resetovanje",
+    "l_factory_reset_desc": "Vraćanje YubiKey ključa na fabrička podešavanja",
+    "l_factory_reset_required": "Potreban je fabrički reset",
+    "l_oath_application_reset": "Resetovanje OATH aplikacije",
+    "l_fido_app_reset": "Resetovanje FIDO aplikacije",
+    "l_reset_failed": "Greška prilikom resetovanja: {message}",
+    "@l_reset_failed": {
+        "placeholders": {
+            "message": {
+                "type": "String"
+            }
+        }
+    },
+    "l_piv_app_reset": "Resetovanje PIV aplikacije",
+    "p_factory_reset_an_app": "Vratite aplikaciju na vašem YubiKey uređaju na fabrička podešavanja.",
+    "p_factory_reset_desc": "Podaci su sačuvani u više aplikacija na YubiKey uređaju, od kojih se neke mogu vratiti na fabrička podešavanja nezavisno jedna od druge.\n\nIzaberite aplikaciju iznad za resetovanje.",
+    "p_warning_factory_reset": "Upozorenje! Ovo će neopozivo obrisati sve OATH TOTP/HOTP naloge sa vašeg YubiKey uređaja.",
+    "p_warning_disable_credentials": "Vaši OATH pristupni podaci, kao i sve postavljene lozinke, biće uklonjeni sa ovog YubiKey ključa. Obavezno ih onemogućite na njihovim odgovarajućim veb sajtovima da sprečite zaključavanje pristupa vašim nalozima.",
+    "p_warning_deletes_accounts": "Upozorenje! Ovo će neopozivo obrisati sve U2F i FIDO2 naloge, uključujući i pristupne ključeve, sa vašeg YubiKey uređaja.",
+    "p_warning_disable_accounts": "Vaši pristupni podaci, kao i svi postavljeni PIN-ovi, biće uklonjeni sa ovog YubiKey ključa. Obavezno ih onemogućite na njihovim odgovarajućim veb sajtovima da sprečite zaključavanje pristupa vašim nalozima.",
+    "l_reset_not_allowed_over": "FIDO resetovanje je onemogućeno preko {transport}",
+    "@l_reset_not_allowed_over": {
+        "placeholders": {
+            "transport": {
+                "type": "String"
+            }
+        }
+    },
+    "p_warning_piv_reset": "Upozorenje! Svi uskladišteni podaci za PIV će bit nepovratno izbrisani sa vašeg YubiKey ključa.",
+    "p_warning_piv_reset_desc": "Ovo uključuje privatne ključeve i sertifikate. Vaš PIN, PUK i ključ za upravljanje će se vratiti na fabričke podrazumevane vrednosti.",
+    "p_warning_global_reset": "Upozorenje! Ovo će sa vašeg YubiKey uređaja neopozivo obrisati sve sačuvane podatke, uključujući i pristupne podatke.",
+    "p_warning_global_reset_desc": "Vratite aplikacije u vašem YubiKey ključu na fabrička podešavanja. PIN će biti vraćen na fabričku podrazumevanu vrednost, a registrovani otisci prstiju će biti uklonjeni. Svi ključevi, sertifikati ili drugi pristupni podaci će biti trajno uklonjeni.",
+    "@_copy_to_clipboard": {},
+
+    "l_copy_to_clipboard": "Kopiraj u ostavu",
+    "s_code_copied": "Kôd je kopiran",
+    "l_code_copied_clipboard": "Kôd je kopiran u ostavu",
+    "s_copy_log": "Kopiraj dnevnik",
+    "l_copy_log_clipboard": "Kopiraj dnevnik u ostavu",
+    "l_log_copied": "Dnevnik je kopiran u ostavu",
+    "l_diagnostics_copied": "Dijagnostički podaci su kopirani u ostavu",
+    "p_target_copied_clipboard": "{label} je kopirano u ostavu.",
+    "@p_target_copied_clipboard": {
+        "placeholders": {
+            "label": {
+                "type": "String"
+            }
+        }
+    },
+    "@_custom_icons": {},
+
+    "s_custom_icons": "Proizvoljne ikone",
+    "l_set_icons_for_accounts": "Postavite ikone za naloge",
+    "p_custom_icons_description": "Paketi ikona mogu učiniti vaše naloge lakše prepoznatljivim uz poznate logotipe i boje.",
+    "p_custom_icons_format_desc": "Paketi ikona koriste {aegis_icon_pack} format. Možete preuzeti gotov paket ikona ili ga možete sami kreirati.",
+    "@p_custom_icons_format_desc": {
+        "placeholders": {
+            "aegis_icon_pack": {
+                "type": "String"
+            }
+        }
+    },
+    "s_replace_icon_pack": "Zameni paket ikona",
+    "l_loading_icon_pack": "Paket ikona se učitava\u2026",
+    "s_load_icon_pack": "Učitaj paket ikona",
+    "l_load_icon_pack_desc": "Učitajte paket ikona iz fajla",
+    "s_remove_icon_pack": "Ukloni paket ikona",
+    "l_remove_icon_pack_desc": "Obrišite aktivni paket ikona",
+    "l_icon_pack_removed": "Paket ikona je uklonjen",
+    "l_remove_icon_pack_failed": "Greška pri uklanjanju paketa ikona",
+    "s_choose_icon_pack": "Izaberite paket ikona",
+    "l_icon_pack_imported": "Paket ikona je uvezen",
+    "l_import_icon_pack_failed": "Greška prilikom uvoza paketa ikona: {message}",
+    "@l_import_icon_pack_failed": {
+        "placeholders": {
+            "message": {
+                "type": "String"
+            }
+        }
+    },
+    "l_invalid_icon_pack": "Neispravni paket ikona",
+    "l_icon_pack_copy_failed": "Nije uspelo kopiranje fajlova paketa ikona",
+    "@_android_settings": {},
+
+    "s_nfc_and_usb_options": "NFC & USB opcije",
+    "l_nfc_and_usb_options_desc": "Podesi akciju za YubiKey",
+    "l_on_yk_nfc_tap": "Pri NFC dodiru",
+    "l_on_yk_usb_insert": "Pri umetanju u USB port",
+    "l_do_nothing": "Ne radi ništa",
+    "l_launch_ya": "Pokreni Yubico Authenticator",
+    "l_copy_otp_clipboard": "Kopiraj OTP u ostavu",
+    "l_launch_and_copy_otp": "Pokreni aplikaciju i kopiraj OTP",
+    "l_kbd_layout_for_static": "Raspored tastature (za statičku lozinku)",
+    "s_choose_kbd_layout": "Odaberite raspored tastature",
+    "l_bypass_touch_requirement": "Zaobiđi zahtev za dodir",
+    "l_bypass_touch_requirement_on": "Nalozi koji zahtevaju dodir automatski se prikazuju preko NFC interfejsa",
+    "l_bypass_touch_requirement_off": "Nalozima koji zahtevaju dodir je potreban dodatni dodir preko NFC interfejsa",
+    "s_silence_nfc_sounds": "Utišaj NFC zvukove",
+    "l_silence_nfc_sounds_on": "Zvukovi se neće reprodukovati prilikom NFC dodira",
+    "l_silence_nfc_sounds_off": "Zvuk će se reprodukovati pri NFC dodiru",
+    "l_launch_app_on_usb_on": "Ovo sprečava druge aplikacije da koriste YubiKey preko USB interfejsa",
+    "l_launch_app_on_usb_off": "Druge aplikacije mogu koristiti YubiKey preko USB intefejsa",
+    "s_allow_screenshots": "Dozvoli snimke ekrana",
+    "l_allow_screenshots_desc": "Dozvoli da ostale aplikacije prave snimke ekrana",
+    "l_nfc_tap_not_active": "Nije aktivno",
+    "l_nfc_tap_not_active_desc": "Dodajte my.yubico.com da aktivirate",
+    "@_nfc": {},
+
+    "s_nfc_ready_to_scan": "Spremno za skeniranje",
+    "s_nfc_hold_still": "Držite mirno\u2026",
+    "s_nfc_tap_your_yubikey": "Dodirnite svoj YubiKey",
+    "s_nfc_remove_key": "Uklonite YubiKey",
+    "l_nfc_failed_to_scan": "Nije uspelo skeniranje, pokušajte ponovo",
+    "@_usb": {},
+
+    "s_usb_processing": "Podaci se čitaju sa YubiKey ključa",
+    "s_usb_dont_remove": "Ne uklanjajte ključ\u2026",
+    "l_usb_read_error": "Nije uspelo čitanje podataka sa YubiKey ključa",
+    "@_ndef": {},
+
+    "p_ndef_set_otp": "OTP kôd je uspešno kopiran sa YubiKey ključa u ostavu.",
+    "p_ndef_set_password": "Lozinka je uspešno kopirana sa YubiKey ključa u ostavu.",
+    "p_ndef_parse_failure": "Nije uspelo parsiranje OTP koda sa YubiKey ključa.",
+    "p_ndef_set_clip_failure": "Prilikom pokušaja kopiranja OTP koda sa YubiKey ključa nije moglo da se pristupi ostavi.",
+    "@_key_customization": {},
+
+    "s_set_label": "Postavi oznaku",
+    "s_set_color": "Postavi boju",
+    "s_color_teal": "Tirkizna",
+    "s_color_cyan": "Cijan",
+    "s_color_blue": "Plava",
+    "s_color_purple": "Ljubičasta",
+    "s_color_red": "Crvena",
+    "s_color_orange": "Narandžasta",
+    "s_color_yellow": "Žuta",
+    "s_color_green": "Zelena",
+    "s_change_label": "Promeni oznaku",
+    "p_set_will_add_custom_name": "Ovo će vašem YubiKey ključu dati proizvoljno ime.",
+    "p_rename_will_change_custom_name": "Ovo će promeniti oznaku vašeg YubiKey ključa.",
+    "@_shortcuts": {},
+
+    "s_keyboard_shortcuts": "Prečice na tastaturi",
+    "s_global_shortcuts": "Globalne prečice",
+    "s_application_shortcuts": "Prečice aplikacije",
+    "@s_quit_app": {
+        "placeholders": {
+            "app": {
+                "type": "String"
+            }
+        }
+    },
+    "s_quit_app": "Izađi iz {app}",
+    "@s_hide_app": {
+        "placeholders": {
+            "app": {
+                "type": "String"
+            }
+        }
+    },
+    "s_hide_app": "Sakrij {app}",
+    "s_search": "Pretraga",
+    "s_next_device": "Naredni uređaj",
+    "s_previous_device": "Prethodni uređaj",
+    "s_open_settings": "Otvori podešavanja",
+    "s_open_item": "Otvori stavku",
+    "s_edit_item": "Uredi stavku",
+    "s_delete_item": "Obriši stavku",
+    "s_calculate_oath_code": "Izračunaj OATH kôd",
+    "s_open_keyboard_shortcuts": "Otvori prečice na tastaturi",
+    "@_eof": {}
+
+}

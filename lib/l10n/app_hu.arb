@@ -581,7 +581,7 @@
     "l_ready_to_use": "Használatra kész",
     "l_register_sk_on_websites": "Regisztráljon biztonsági kulcsként a webhelyeken",
     "l_no_discoverable_accounts": "Nincsenek azonosítókulcsok tárolva",
-    "p_non_passkeys_note": "Nem azonosítókulcsos hitelesítő adatok létezhetnek, de nem listázhatóak.",
+    "p_non_passkeys_note": null,
     "s_delete_passkey": "Azonosítókulcs törlése",
     "q_delete_passkey": "Törli az azonosítókulcsot?",
     "l_delete_passkey_desc": "Az azonosítókulcs eltávolítása a YubiKey-ból",

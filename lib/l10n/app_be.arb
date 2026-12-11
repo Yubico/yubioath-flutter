@@ -1,0 +1,1158 @@
+{
+    "@@locale": "be",
+
+    "app_name": "Yubico Authenticator",
+    "native_language_name": "Беларуская",
+    "@native_language_name": {
+        "description": "IMPORTANT: This is the name of YOUR language written in YOUR language. For example: 'Deutsch' for German, 'Français' for French. DO NOT translate the word 'English'."
+    },
+    "s_translated": "Перакладзена: {percentage}%",
+    "@s_translated": {
+        "placeholders": {
+            "percentage": {
+                "type": "int"
+            }
+        }
+    },
+    "s_proofread": "Вычытана: {percentage}%",
+    "@s_proofread": {
+        "placeholders": {
+            "percentage": {
+                "type": "int"
+            }
+        }
+    },
+    "l_incomplete_translation": "Няпоўны пераклад",
+    "p_translation_progress_desc": "Індыкатары выканання адлюстроўваюць ступень гатоўнасці перакладу.",
+    "s_community": "Супольнасць",
+    "l_localization_project": "Праект лакалізацыі",
+
+    "s_save": "Захаваць",
+    "s_cancel": "Скасаваць",
+    "s_close": "Закрыць",
+    "s_delete": "Выдаліць",
+    "s_move": "Перамясціць",
+    "s_quit": "Выйсці",
+    "s_enable": "Уключыць",
+    "s_enabled": "Уключана",
+    "s_disabled": "Адключана",
+    "s_status": "Статус",
+    "s_unlock": "Разблакіраваць",
+    "s_calculate": "Вылічыць",
+    "s_import": "Імпартаваць",
+    "s_overwrite": "Перазапісаць",
+    "s_done": "Гатова",
+    "s_success": "Паспяхова",
+    "s_loading": "Загрузка\u2026",
+    "s_more": "Больш",
+    "s_label": "Метка",
+    "s_name": "Назва",
+    "s_usb": "USB",
+    "s_nfc": "NFC",
+    "s_options": "Параметры",
+    "s_details": "Падрабязнасці",
+    "s_required": "Абавязкова",
+    "s_show_window": "Паказаць акно",
+    "s_hide_window": "Схаваць акно",
+    "s_show_navigation": "Паказаць навігацыю",
+    "s_expand_navigation": "Разгарнуць панэль навігацыі",
+    "s_collapse_navigation": "Згарнуць панэль навігацыі",
+    "s_expand_collapse_navigation": "Разгарнуць/згарнуць панэль навігацыі",
+    "s_expanded": "Разгорнута",
+    "s_collapsed": "Згорнута",
+    "s_show_menu": "Паказаць меню",
+    "s_menu": "Меню",
+    "s_expand_menu_bar": "Разгарнуць панэль меню",
+    "s_collapse_menu_bar": "Згарнуць панэль меню",
+    "s_toggle_menu_bar": "Пераключыць панэль меню",
+    "s_more_info": "Больш інфармацыі",
+    "l_bullet": "• {item}",
+    "@l_bullet": {
+        "placeholders": {
+            "item": {
+                "type": "String"
+            }
+        }
+    },
+    "s_none": "<none>",
+
+    "s_about": "Аб праграме",
+    "s_algorithm": "Алгарытм",
+    "s_appearance": "Вонкавы выгляд",
+    "s_actions": "Дзеянні",
+    "s_manage": "Кіраванне",
+    "s_setup": "Наладка",
+    "s_device": "Прылада",
+    "s_application": "Праграма",
+    "s_settings": "Налады",
+    "s_reset_settings": "Скінуць налады",
+    "l_reset_settings_desc": "Аднавіць прадвызначаныя налады",
+    "q_reset_settings": "Скінуць налады?",
+    "p_reset_settings_confirmation_desc": "Гэта дзеянне адновіць усе налады да іх прадвызначаных значэнняў.",
+    "s_support": "Падтрымка",
+    "s_certificates": "Сертыфікаты",
+    "s_security_key": "Ключ бяспекі",
+    "s_slots": "Гнёзды",
+    "s_help_and_about": "Даведка і звесткі аб праграме",
+    "s_help": "Даведка",
+    "s_app_information": "Інфармацыя аб праграме",
+    "s_home": "Галоўная",
+    "s_user_guide": "Даведнік карыстальніка",
+    "s_i_need_help": "Мне неабходна дапамога",
+    "s_terms_of_use": "Умовы выкарыстання",
+    "s_privacy_policy": "Палітыка прыватнасці",
+    "s_open_src_licenses": "Ліцэнзіі з адкрытым зыходным кодам",
+    "s_please_wait": "Пачакайце\u2026",
+    "s_secret_key": "Сакрэтны ключ",
+    "s_show_secret_key": "Паказаць сакрэтны ключ",
+    "s_hide_secret_key": "Схаваць сакрэтны ключ",
+    "s_private_key": "Закрыты ключ",
+    "s_public_key": "Адкрыты ключ",
+    "s_invalid_length": "Памылковая даўжыня",
+    "l_invalid_format_allowed_chars": "Памылковы фармат. Дазволеныя сімвалы: {characters}",
+    "@l_invalid_format_allowed_chars": {
+        "placeholders": {
+            "characters": {
+                "type": "String"
+            }
+        }
+    },
+    "l_invalid_keyboard_character": "Памылковыя сімвалы для выбранай клавіятуры",
+    "s_require_touch": "Патрабаваць дотык",
+    "q_have_account_info": "Ёсць інфармацыя аб уліковым запісе?",
+    "s_debugging_tools": "Інструменты адладкі",
+    "s_run_diagnostics": "Выканаць дыягностыку",
+    "l_run_diagnostics_desc": "Выканаць дыягностыку для выпраўлення непаладак",
+    "s_logging_level": "Узровень журнала",
+    "s_current_log_level": "Узровень журнала: {level}",
+    "@s_current_log_level": {
+        "placeholders": {
+            "level": {
+                "type": "String"
+            }
+        }
+    },
+    "s_character_count": "Колькасць сімвалаў",
+    "l_characters_used": "Выкарыстана сімвалаў: {used} з {max}",
+    "@l_characters_used": {
+        "placeholders": {
+            "used": {
+                "type": "int"
+            },
+            "max": {
+                "type": "int"
+            }
+        }
+    },
+    "@_language": {},
+
+    "s_language": "Мова",
+    "@_theme": {},
+
+    "s_app_theme": "Тэма праграмы",
+    "s_system_default": "Прадвызначана сістэмай",
+    "s_light_mode": "Светлы рэжым",
+    "s_dark_mode": "Цёмны рэжым",
+    "@_layout": {},
+
+    "s_list_layout": "Макет спіса",
+    "s_grid_layout": "Макет сеткі",
+    "s_mixed_layout": "Змешанае планаванне",
+    "s_select_layout": "Выберыце макет",
+    "@_yubikey_selection": {},
+
+    "s_select_to_scan": "Выберыце для сканіравання",
+    "s_sn_serial": "S/N: {serial}",
+    "@s_sn_serial": {
+        "placeholders": {
+            "serial": {
+                "type": "int"
+            }
+        }
+    },
+    "s_fw_version": "F/W: {version}",
+    "@s_fw_version": {
+        "placeholders": {
+            "version": {
+                "type": "Object"
+            }
+        }
+    },
+    "l_serial_number": "Серыйны нумар: {serial}",
+    "@l_serial_number": {
+        "placeholders": {
+            "serial": {
+                "type": "int"
+            }
+        }
+    },
+    "l_firmware_version": "Версія ўбудаванай праграмы: {version}",
+    "@l_firmware_version": {
+        "placeholders": {
+            "version": {
+                "type": "Object"
+            }
+        }
+    },
+    "l_fips_capable": "Сумяшчальны з FIPS",
+    "l_fips_approved": "Зацверджана FIPS",
+    "@_yubikey_interactions": {},
+
+    "l_insert_yk": "Устаўце свой YubiKey",
+    "l_insert_or_tap_yk": "Устаўце або датыкніцеся YubiKey",
+    "l_unplug_yk": "Дастаньце свой YubiKey",
+    "l_reinsert_yk": "Зноў устаўце свой YubiKey",
+    "l_place_on_nfc_reader": "Прыкладзіце свой YubiKey да чытальніка NFC",
+    "l_replace_yk_on_reader": "Прыкладзіце свой YubiKey да чытальніка",
+    "l_remove_yk_from_reader": "Прыміце свой YubiKey з чытальніка NFC",
+    "p_try_reinsert_yk": "Паспрабуйце выняць і зноў уставіць ваш YubiKey.",
+    "l_reinsert_yk_nfc_required": "YubiKey неабходна зноў прыкласці да чытальніка",
+    "p_reinsert_yk_nfc_required": "Ваш YubiKey не змог выканаць запыт. Прыбярыце яго з чытальніка NFC, а потым зноў вярніце, каб працягнуць.",
+    "s_touch_required": "Патрабуецца дотык",
+    "l_touch_button_now": "Дакраніцеся да кнопкі на вашым YubiKey",
+    "l_long_touch_button_now": "Націсніце і ўтрымлівайце кнопку на вашым YubiKey на працягу 5 секунд",
+    "l_keep_touching_yk": "Працягвайце пастаянна дакранацца да вашага YubiKey\u2026",
+    "@_capabilities": {},
+
+    "s_capability_otp": "Yubico OTP",
+    "s_capability_u2f": "FIDO U2F",
+    "s_capability_fido2": "FIDO2",
+    "s_capability_oath": "OATH",
+    "s_capability_piv": "PIV",
+    "s_capability_openpgp": "OpenPGP",
+    "s_capability_hsmauth": "YubiHSM Auth",
+    "@_app_configuration": {},
+
+    "s_toggle_applications": "Пераключэнне праграм",
+    "s_toggle_interfaces": "Пераключэнне інтэрфейсаў",
+    "p_toggle_applications_desc": "Уключыць або адключыць праграмы праз даступныя транспартныя сродкі.",
+    "p_toggle_interfaces_desc": "Уключыць або адключыць інтэрфейсы USB.",
+    "l_toggle_applications_desc": "Уключыць/адключыць праграмы",
+    "l_toggle_interfaces_desc": "Уключыць/адключыць інтэрфейсы",
+    "s_reconfiguring_yk": "Пераканфігурацыя YubiKey\u2026",
+    "s_config_updated": "Канфігурацыя абноўлена",
+    "l_config_updated_reinsert": "Канфігурацыя абноўлена. Дастаньце і зноў устаўце YubiKey",
+    "s_fido_disabled": "FIDO2 адключаны",
+    "l_webauthn_req_fido2": "WebAuthn патрабуе ўключыць праграму FIDO2 на вашым YubiKey",
+    "s_lock_code": "Код блакіроўкі",
+    "l_wrong_lock_code": "Няправільны код блакіроўкі",
+    "s_show_lock_code": "Паказаць код блакіроўкі",
+    "s_hide_lock_code": "Схаваць код блакіроўкі",
+    "p_lock_code_required_desc": "Дзеянне, якое вы збіраецеся выканаць, патрабуе ўводу кода блакіроўкі канфігурацыі.",
+    "@_connectivity_issues": {},
+
+    "l_helper_not_responding": "Дапаможны працэс не адказвае",
+    "l_yk_no_access": "Гэты YubiKey недаступны",
+    "s_yk_inaccessible": "Прылада недаступна",
+    "l_open_connection_failed": "Не ўдалося адкрыць падключэнне",
+    "l_ccid_connection_failed": "Не ўдалося адкрыць падключэнне да смарт-карты",
+    "p_ccid_service_unavailable": "Пераканайцеся, што ваш сэрвіс смарт-карт працуе.",
+    "p_pcscd_unavailable": "Пераканайцеся, што pcscd усталяваны і выконваецца.",
+    "l_no_yk_present": "YubiKey адсутнічае",
+    "s_unknown_type": "Невядомы тып",
+    "s_unknown_device": "Нераспазнаная прылада",
+    "s_restricted_nfc": "Актывацыя NFC",
+    "l_deactivate_restricted_nfc": "Як актываваць NFC",
+    "p_deactivate_restricted_nfc_desc": "Падключыце свой YubiKey да любой крыніцы сілкавання USB (напрыклад, камп'ютар) не менш чым на 3 секунды.\n\nПасля падачы сілкавання NFC будзе актываваны і гатовы да выкарыстання.",
+    "p_deactivate_restricted_nfc_footer": "Ваш YubiKey абсталяваны функцыяй NFC з абмежаваным доступам, які распрацаваны для абароны ад бесправадных маніпуляцый падчас дастаўкі. Гэта азначае, што аперацыі NFC часова адключаны да таго моманту, пакуль вы іх не актывуеце.",
+    "s_unsupported_yk": "Такі YubiKey не падтрымліваецца",
+    "p_operation_failed_try_again": "Збой выканання аперацыі. Паўтарыце спробу.",
+    "l_configuration_unsupported": "Канфігурацыя не падтрымліваецца",
+    "p_scp_unsupported": "Для сувязі праз NFC, YubiKey патрабуе тэхналогію, якая не падтрымліваецца гэтай прыладай. Падключыце YubiKey да парта USB у тэлефоне.",
+    "@_general_errors": {},
+
+    "l_error_occurred": "Адбылася памылка",
+    "s_application_error": "Памылка праграмы",
+    "l_import_error": "Памылка імпарту",
+    "l_file_not_found": "Файл не знойдзены",
+    "l_file_too_big": "Памер файла занадта вялікі",
+    "l_filesystem_error": "Памылка аперацыі файлавай сістэмы",
+    "@_pins": {},
+
+    "s_pin": "PIN-код",
+    "s_puk": "PUK-код",
+    "s_set_pin": "Задаць PIN-код",
+    "s_change_pin": "Змяніць PIN-код",
+    "s_change_puk": "Змяніць PUK-код",
+    "s_show_pin": "Паказаць PIN-код",
+    "s_hide_pin": "Схаваць PIN-код",
+    "s_show_puk": "Паказаць PUK-код",
+    "s_hide_puk": "Схаваць PUK-код",
+    "s_current_pin": "Бягучы PIN-код",
+    "s_current_puk": "Бягучы PUK-код",
+    "s_new_pin": "Новы PIN-код",
+    "s_new_puk": "Новы PUK-код",
+    "s_confirm_pin": "Пацвердзіце PIN-код",
+    "s_confirm_puk": "Пацвердзіце PUK-код",
+    "s_unblock_pin": "Скінуць PIN-код",
+    "l_pin_mismatch": "PIN-коды не супадаюць",
+    "l_puk_mismatch": "PUK-коды не супадаюць",
+    "s_pin_set": "PIN-код зададзены",
+    "s_puk_set": "PUK-код зададзены",
+    "l_set_pin_failed": "Не ўдалося задаць PIN-код: {message}",
+    "@l_set_pin_failed": {
+        "placeholders": {
+            "message": {
+                "type": "String"
+            }
+        }
+    },
+    "l_attempts_remaining": "{retries, plural, =1{Засталася {retries} спроба} one{Засталася {retries} спроба} few{Засталося {retries} спробы} many{Засталося {retries} спроб} other{Засталася {retries} спроба}}",
+    "@l_attempts_remaining": {
+        "placeholders": {
+            "retries": {
+                "type": "int"
+            }
+        }
+    },
+    "l_wrong_pin_attempts_remaining": "Няправільны PIN-код, {retries, plural, =1{засталася {retries} спроба} one{засталася {retries} спроба} few{засталося {retries} спробы} many{засталося {retries} спроб} other{засталася {retries} спроба}}",
+    "@l_wrong_pin_attempts_remaining": {
+        "placeholders": {
+            "retries": {
+                "type": "int"
+            }
+        }
+    },
+    "l_wrong_puk_attempts_remaining": "Няправільны PUK-код, {retries, plural, =1{засталася {retries} спроба} one{засталася {retries} спроба} few{засталося {retries} спробы} many{засталося {retries} спроб} other{засталася {retries} спроба}}",
+    "@l_wrong_puk_attempts_remaining": {
+        "placeholders": {
+            "retries": {
+                "type": "int"
+            }
+        }
+    },
+    "s_fido_pin_protection": "Абарона PIN-кода FIDO",
+    "s_pin_change_required": "Патрэбная змена PIN-кода",
+    "l_enter_fido2_pin": "Увядзіце PIN-код FIDO2 для вашага YubiKey",
+    "p_fido2_pin_required": "Дзеянне, якое вы збіраецеся выканаць, патрабуе ўводу PIN-кода FIDO2.",
+    "l_pin_blocked_reset": "PIN-код заблакіраваны; скіньце налады праграмы FIDO да заводскіх значэнняў",
+    "l_pin_blocked": "PIN-код заблакіраваны",
+    "l_set_pin_first": "Патрабуецца PIN-код",
+    "l_unlock_pin_first": "Разблакіраваць PIN-кодам",
+    "l_pin_soft_locked": "PIN-код заблакіраваны, пакуль вы не вымеце YubiKey з прылады і зноў не ўставіце яго",
+    "l_pin_change_required_desc": "Новы PIN-код павінен быць зададзены перад тым, як вы зможаце выкарыстоўваць гэту праграму",
+    "p_new_fido2_pin_requirements": "PIN-код павінен быць даўжынёй ад {min_length} да {max_length} сімвалаў і можа змяшчаць літары, лічбы і спецыяльныя сімвалы.",
+    "@p_new_fido2_pin_requirements": {
+        "placeholders": {
+            "min_length": {
+                "type": "int"
+            },
+            "max_length": {
+                "type": "int"
+            }
+        }
+    },
+    "p_new_fido2_pin_complexity_active_requirements": "PIN-код павінен быць даўжынёй ад {min_length} да {max_length} сімвалаў, змяшчаць не менш за {unique_characters} унікальных сімвалаў і не павінен быць агульнавядомым PIN-кодам, напрыклад, «{common_pin}». Ён можа змяшчаць літары, лічбы і спецыяльныя сімвалы.",
+    "@p_new_fido2_pin_complexity_active_requirements": {
+        "placeholders": {
+            "min_length": {
+                "type": "int"
+            },
+            "max_length": {
+                "type": "int"
+            },
+            "unique_characters": {
+                "type": "int"
+            },
+            "common_pin": {
+                "type": "String"
+            }
+        }
+    },
+    "s_persist_read_only_access": "Захоўваць доступ толькі для чытання",
+    "s_ep_attestation": "Атэстацыя прадпрыемства",
+    "s_ep_attestation_enabled": "Атэстацыя прадпрыемства ўключана",
+    "q_enable_ep_attestation": "Уключыць атэстацыю прадпрыемства?",
+    "p_enable_ep_attestation_desc": "Гэта дзеянне прывядзе да атэстацыі прадпрыемства, што дазволіць аўтарызаваным даменам адназначна ідэнтыфікаваць ваш YubiKey.",
+    "p_enable_ep_attestation_disable_with_factory_reset": "Пасля ўключэння атэстацыю прадпрыемства можна будзе адключыць толькі шляхам скідання налад FIDO да заводскіх значэнняў.",
+    "s_pin_required": "Патрабуецца PIN-код",
+    "p_pin_required_desc": "Дзеянне, якое вы збіраецеся выканаць, патрабуе ўводу PIN-кода PIV.",
+    "l_piv_pin_blocked": "Заблакіравана, скарыстайцеся PUK, каб скінуць",
+    "p_piv_pin_blocked_desc": "PIN-код заблакіраваны. Выкарыстоўвайце PUK-код, каб скінуць яго.",
+    "p_piv_pin_blocked_bio_desc": "PIN-код заблакіраваны. Патрабуецца скід да заводскіх значэнняў.",
+    "l_piv_pin_puk_blocked": "Заблакіравана, патрабуецца скід да заводскіх налад",
+    "p_piv_pin_puk_blocked_desc": "PIN-код і PUK-код заблакіраваны. Патрабуецца скід наладаў праграмы PIV да заводскіх значэнняў.",
+    "p_new_piv_pin_puk_requirements": "{name} павінен змяшчаць не менш за {length} сімвалаў.",
+    "@p_new_piv_pin_puk_requirements": {
+        "placeholders": {
+            "name": {
+                "type": "String"
+            },
+            "length": {
+                "type": "int"
+            }
+        }
+    },
+    "p_new_piv_pin_puk_complexity_active_requirements": "{name} павінен быць не менш за {length} сімвалаў, а таксама змяшчаць не менш за 2 унікальныя сімвалы і не павінен быць агульнаўжывальным {name}, напрыклад, «{common}».",
+    "@p_new_piv_pin_puk_complexity_active_requirements": {
+        "placeholders": {
+            "name": {
+                "type": "String"
+            },
+            "length": {
+                "type": "int"
+            },
+            "common": {
+                "type": "String"
+            }
+        }
+    },
+    "p_pin_puk_complexity_failure": "Новы {name} не адпавядае патрабаванням складанасці.",
+    "@p_pin_puk_complexity_failure": {
+        "placeholders": {
+            "name": {
+                "type": "String"
+            }
+        }
+    },
+    "s_dismiss": "Адхіліць",
+    "p_default_pin_puk_key_desc": "Рэкамендуецца змяніць PIN-код, PUK-код і прадвызначаны ключ кіравання.",
+    "p_default_pin_puk_key_fips_desc": "Для адпаведнасці патрабаванням FIPS неабходна змяніць PIN-код, PUK-код і прадвызначаны ключ кіравання.",
+    "l_warning_default_pin": "Увага: выкарыстаны прадвызначаны PIN-код",
+    "l_warning_default_puk": "Увага: выкарыстаны прадвызначаны PUK-код",
+    "l_default_pin_used": "Выкарыстаны прадвызначаны PIN-код",
+    "l_default_puk_used": "Выкарыстаны прадвызначаны PUK-код",
+    "l_pin_complexity": "Прымусовая складанасць PIN-кода",
+    "@_passwords": {},
+
+    "s_password": "Пароль",
+    "s_manage_password": "Кіраванне паролем",
+    "s_set_password": "Задаць пароль",
+    "s_password_set": "Пароль зададзены",
+    "s_show_password": "Паказаць пароль",
+    "s_hide_password": "Схаваць пароль",
+    "l_password_protection": "Абарона ўліковых запісаў паролем",
+    "s_new_password": "Новы пароль",
+    "s_current_password": "Бягучы пароль",
+    "s_confirm_password": "Пацвердзіце пароль",
+    "l_password_mismatch": "Паролі не супадаюць",
+    "s_wrong_password": "Няправільны пароль",
+    "p_wrong_password": "Няправільны пароль. Калі вы не ведаеце свой пароль, вам трэба будзе скінуць налады вашага YubiKey.",
+    "s_remove_password": "Выдаліць пароль",
+    "s_password_removed": "Пароль выдалены",
+    "s_remember_password": "Памятаць пароль",
+    "s_clear_saved_password": "Ачысціць захаваны пароль",
+    "s_password_forgotten": "Забылі пароль",
+    "l_keystore_unavailable": "Сховішча ключоў АС недаступна",
+    "l_remember_pw_failed": "Не ўдалося запомніць пароль",
+    "l_unlock_first": "Разблакіраваць паролем",
+    "l_set_password_first": "Задаць пароль",
+    "l_enter_oath_pw": "Увядзіце пароль OATH для вашага YubiKey",
+    "p_new_password_requirements": "Пароль можа змяшчаць літары, лічбы і спецыяльныя сімвалы.",
+    "@_management_key": {},
+
+    "s_management_key": "Ключ кіравання",
+    "s_current_management_key": "Бягучы ключ кіравання",
+    "s_new_management_key": "Новы ключ кіравання",
+    "l_change_management_key": "Змяніць ключ кіравання",
+    "l_management_key_changed": "Ключ кіравання зменены",
+    "l_default_key_used": "Выкарыстаны прадвызначаны ключ кіравання",
+    "s_generate_random": "Згенерыраваць выпадкова",
+    "s_use_default": "Выкарыстоўваць прадвызначана",
+    "l_warning_default_key": "Увага: выкарыстаны прадвызначаны ключ",
+    "s_protect_key": "Абараніць PIN-кодам",
+    "p_protect_key_desc": "Выкарыстоўвайце PIN-код замест ключа кіравання падчас аперацый, якія патрабуюць аўтэнтыфікацыі ключом кіравання.",
+    "s_management_key_algorithm": "Алгарытм ключа кіравання",
+    "p_management_key_algorithm_desc": "Алгарытм выбару для ключа кіравання.",
+    "l_pin_protected_key": "Замест гэтага можна выкарыстоўваць PIN-код",
+    "l_wrong_key": "Няправільны ключ",
+    "l_unlock_piv_management": "Разблакіраваць кіраванне PIV",
+    "p_unlock_piv_management_desc": "Дзеянне, якое вы збіраецеся выканаць, патрабуе ключ кіравання PIV.",
+    "@_oath_accounts": {},
+
+    "l_account": "Уліковы запіс: {label}",
+    "@l_account": {
+        "placeholders": {
+            "label": {
+                "type": "String"
+            }
+        }
+    },
+    "s_accounts": "Уліковыя запісы",
+    "s_no_accounts": "Няма ўліковых запісаў",
+    "l_results_for": "Вынікі для «{query}»",
+    "@l_results_for": {
+        "placeholders": {
+            "query": {
+                "type": "String"
+            }
+        }
+    },
+    "l_authenticator_get_started": "Пачніце працу з уліковымі запісамі OTP",
+    "l_no_accounts_desc": "Дадайце ўліковыя запісы да свайго YubiKey ад любога пастаўшчыка паслуг, які падтрымлівае OATH TOTP/HOTP",
+    "s_add_account": "Дадаць уліковы запіс",
+    "p_add_account_desc": "Адсканіруйце QR-код або ўвядзіце даныя ўліковага запісу ўручную.",
+    "s_add_accounts": "Дадаць уліковы(я) запіс(ы)",
+    "l_drop_qr_description": "Перамясціце QR-код, каб дадаць уліковы(я) запіс(ы)",
+    "p_add_account_three_ways": "Ёсць тры спосабы дадавання ўліковых запісаў.",
+    "s_scanning": "Сканіраванне (рэкамендавана)",
+    "p_scanning_desc": "Перад сканіраваннем QR-кода пераканайцеся, што ўвесь код бачны на экране.",
+    "s_drag_and_drop": "Перацягванне",
+    "p_drag_and_drop_desc": "Відарыс, які змяшчае QR-код, можна перацягнуць у любое месца ў вобласці прагляду ўліковых запісаў.",
+    "s_manually": "Уручную",
+    "p_manually_desc": "Даныя ўліковага запісу можна ўвесці ў форму ўручную.",
+    "s_account_added": "Уліковы запіс дададзены",
+    "l_account_add_failed": "Збой дадавання ўліковага запісу: {message}",
+    "@l_account_add_failed": {
+        "placeholders": {
+            "message": {
+                "type": "String"
+            }
+        }
+    },
+    "l_add_account_password_required": "Патрабуецца пароль",
+    "l_add_account_unlock_required": "Патрабуецца разблакіроўка",
+    "l_add_account_func_missing": "Функцыянальнасць адсутнічае або адключана",
+    "l_account_name_required": "У вашага ўліковага запісу павінна быць назва",
+    "l_field_required": "Гэта поле з'яўляецца абавязковым",
+    "l_name_already_exists": "Такая назва ўжо існуе для гэтага выдаўца",
+    "l_account_already_exists": "Гэты ўліковы запіс ужо існуе на YubiKey",
+    "l_invalid_character_issuer": "Памылковы сімвал: ':' забаронены ў выдаўца",
+    "l_select_accounts": "Выберыце ўліковы(я) запіс(ы), каб дадаць у YubiKey",
+    "s_pin_account": "Замацаваць уліковы запіс",
+    "s_unpin_account": "Адмацаваць уліковы запіс",
+    "s_no_pinned_accounts": "Без замацаваных уліковых запісаў",
+    "s_pinned": "Замацавана",
+    "l_pin_account_desc": "Трымайце важныя ўліковыя запісы разам",
+    "s_rename_account": "Перайменаваць уліковы запіс",
+    "l_rename_account_desc": "Рэдагаваць выдаўца/назву ўліковага запісу",
+    "s_account_renamed": "Уліковы запіс перайменаваны",
+    "l_rename_account_failed": "Не ўдалося перайменаваць уліковы запіс: {message}",
+    "@l_rename_account_failed": {
+        "placeholders": {
+            "message": {
+                "type": "String"
+            }
+        }
+    },
+    "p_rename_will_change_account_displayed": "Гэта дзеянне прывядзе да змены спосабу адлюстравання ўліковага запісу ў спісе.",
+    "s_delete_account": "Выдаліць уліковы запіс",
+    "q_delete_account": "Выдаліць уліковы запіс?",
+    "l_delete_account_desc": "Выдаліць уліковы запіс з вашага YubiKey",
+    "s_account_deleted": "Уліковы запіс выдалены",
+    "p_warning_delete_account": "Увага! Гэта дзеянне прывядзе да выдалення ўліковага запісу з вашага YubiKey.",
+    "p_warning_disable_credential": "Адключыце гэты ўліковы запіс у сэрвісе, дзе ён зарэгістраваны. Гэта дазволіць пазбегнуць блакіроўкі.",
+    "s_account_name": "Назва ўліковага запісу",
+    "s_search_accounts": "Пошук уліковых запісаў",
+    "s_clear_search": "Ачысціць пошук",
+    "l_accounts_used": "Выкарыстана ўліковых запісаў: {used} з {capacity}",
+    "@l_accounts_used": {
+        "placeholders": {
+            "used": {
+                "type": "int"
+            },
+            "capacity": {
+                "type": "int"
+            }
+        }
+    },
+    "s_num_digits": "{num} лічбаў",
+    "@s_num_digits": {
+        "placeholders": {
+            "num": {
+                "type": "int"
+            }
+        }
+    },
+    "s_num_sec": "{num} сек",
+    "@s_num_sec": {
+        "placeholders": {
+            "num": {
+                "type": "int"
+            }
+        }
+    },
+    "s_counter_based": "На аснове лічыльніка",
+    "s_time_based": "На аснове часу",
+    "l_copy_code_desc": "Устаўляе код у іншую праграму",
+    "l_calculate_code_desc": "Атрымаць новы код з вашага YubiKey",
+    "s_account_type": "Тып уліковага запісу",
+    "s_period": "Перыяд",
+    "s_digits": "Лічбы",
+    "@_fido_credentials": {},
+
+    "s_rp_id": "Ідэнтыфікатар RP",
+    "s_user_id": "Ідэнтыфікатар карыстальніка",
+    "s_credential_id": "Ідэнтыфікатар уліковых даных",
+    "s_display_name": "Бачнае імя",
+    "s_user_name": "Імя карыстальніка",
+    "s_passkeys": "Ключы доступу",
+    "s_no_passkeys": "Без ключоў доступу",
+    "l_ready_to_use": "Гатова да выкарыстання",
+    "l_register_sk_on_websites": "Зарэгістраваць як ключ бяспекі на вэб-сайтах",
+    "l_no_discoverable_accounts": "Ключы доступу не захаваны",
+    "p_non_passkeys_note": "Могуць існаваць уліковыя даныя без ключа доступу, але іх немагчыма адлюстраваць.",
+    "s_delete_passkey": "Выдаліць ключ доступу",
+    "q_delete_passkey": "Выдаліць ключ доступу?",
+    "l_delete_passkey_desc": "Выдаліць ключ доступу з YubiKey",
+    "s_passkey_deleted": "Ключ доступу выдалены",
+    "p_warning_delete_passkey": "Увага! Гэта дзеянне прывядзе да выдалення ключа доступу з вашага YubiKey.",
+    "p_warning_delete_passkey_desc": "Вы больш не зможаце выкарыстоўваць гэты ключ доступу для сэрвісу, дзе ён быў зарэгістраваны.",
+    "l_do_not_remove_yk_delete": "Не даставайце YubiKey падчас выдалення",
+    "s_search_passkeys": "Пошук ключоў доступу",
+    "p_passkeys_used": "Выкарыстана ключоў доступу: {used} з {max}",
+    "@p_passkeys_used": {
+        "placeholders": {
+            "used": {
+                "type": "int"
+            },
+            "max": {
+                "type": "int"
+            }
+        }
+    },
+    "@_fingerprints": {},
+    "s_biometrics": "Біяметрыя",
+    "l_fingerprint": "Адбітак пальца: {label}",
+    "@l_fingerprint": {
+        "placeholders": {
+            "label": {
+                "type": "String"
+            }
+        }
+    },
+    "s_fingerprints": "Адбіткі пальцаў",
+    "l_fingerprint_captured": "Адбітак пальца паспяхова счытаны!",
+    "s_fingerprint_added": "Адбітак пальца дададзены",
+    "l_adding_fingerprint_failed": "Памылка дадавання адбітка пальца: {message}",
+    "@l_adding_fingerprint_failed": {
+        "placeholders": {
+            "message": {
+                "type": "String"
+            }
+        }
+    },
+    "l_setting_name_failed": "Памылка прысваення назвы: {message}",
+    "@l_setting_name_failed": {
+        "placeholders": {
+            "message": {
+                "type": "String"
+            }
+        }
+    },
+    "s_setup_fingerprints": "Наладжванне адбіткаў пальцаў",
+    "p_setup_fingerprints_desc": "Для выкарыстання ключа неабходна наладзіць адбіткі пальцаў.",
+    "s_add_fingerprint": "Дадаць адбітак пальца",
+    "s_delete_fingerprint": "Выдаліць адбітак пальца",
+    "q_delete_fingerprint": "Выдаліць адбітак пальца?",
+    "l_delete_fingerprint_desc": "Выдаліць адбітак пальца з YubiKey",
+    "s_fingerprint_deleted": "Адбітак пальца выдалены",
+    "p_warning_delete_fingerprint": "Гэта дзеянне прывядзе да выдалення адбітку пальца з вашага YubiKey.",
+    "s_fingerprints_get_started": "Пачніце працу з адбіткамі пальцаў",
+    "p_set_fingerprints_desc": "Перад тым, як можна будзе зарэгістраваць адбіткі пальцаў, неабходна задаць PIN-код.",
+    "l_no_fps_added": "Адбіткі пальцаў не дададзены",
+    "s_rename_fp": "Перайменаваць адбітак пальца",
+    "l_rename_fp_desc": "Змяніць назву",
+    "s_fingerprint_renamed": "Адбітак пальца перайменаваны",
+    "l_rename_fp_failed": "Памылка перайменавання: {message}",
+    "@l_rename_fp_failed": {
+        "placeholders": {
+            "message": {
+                "type": "String"
+            }
+        }
+    },
+    "l_add_one_or_more_fps": "Дадайце адзін або некалькі (да пяці) адбіткаў пальцаў",
+    "l_fingerprints_used": "Зарэгістравана адбіткаў пальцаў: {used}/5",
+    "@l_fingerprints_used": {
+        "placeholders": {
+            "used": {
+                "type": "int"
+            }
+        }
+    },
+    "p_press_fingerprint_begin": "Націсніце пальцам на YubiKey, каб пачаць.",
+    "l_name_fingerprint": "Назавіце гэты адбітак пальца",
+    "@_fido_errors": {},
+
+    "l_user_action_timeout_error": "Не ўдалося з прычыны бяздзейнасці карыстальніка",
+    "l_wrong_inserted_yk_error": "Паўторна ўстаўлены YubiKey не супадае з першапачатковай прыладай",
+    "l_failed_connecting_to_fido": "Не ўдалося падключыцца да інтэрфейсу FIDO",
+    "@_certificates": {},
+
+    "l_self_signed_certificate": "Самападпісаны сертыфікат",
+    "l_certificate_signing_request": "Запыт на подпіс сертыфіката (CSR)",
+    "s_certificate": "Сертыфікат",
+    "s_subject": "Тэма",
+    "l_export_csr_file": "Захаваць CSR у файл",
+    "l_export_public_key": "Экспартаваць адкрыты ключ",
+    "l_export_public_key_file": "Захаваць адкрыты ключ у файл",
+    "l_export_public_key_desc": "Экспартаваць адкрыты ключ у файл",
+    "l_public_key_exported": "Адкрыты ключ экспартаваны",
+    "l_export_certificate": "Экспартаваць сертыфікат",
+    "l_export_certificate_file": "Экспартаваць сертыфікат у файл",
+    "l_export_certificate_desc": "Экспартаваць сертыфікат у файл",
+    "l_certificate_exported": "Сертыфікат экспартаваны",
+    "l_select_import_file": "Выберыце файл, які хочаце імпартаваць",
+    "l_import_file": "Імпартаваць файл",
+    "l_import_desc": "Імпартаваць ключ і/або сертыфікат",
+    "l_import_nothing": "Элементы для імпартавання адсутнічаюць",
+    "l_importing_file": "Імпартаванне файла\u2026",
+    "s_file_imported": "Файл імпартаваны",
+    "l_unsupported_key_type": "Тып ключа не падтрымліваецца",
+    "l_delete_certificate": "Выдаліць сертыфікат",
+    "q_delete_certificate": "Выдаліць сертыфікат?",
+    "l_delete_certificate_desc": "Выдаліць сертыфікат з вашага YubiKey",
+    "l_delete_key": "Выдаліць ключ",
+    "q_delete_key": "Выдаліць ключ?",
+    "l_delete_key_desc": "Выдаліць ключ са свайго YubiKey",
+    "l_delete_certificate_or_key": "Выдаліць сертыфікат/ключ",
+    "q_delete_certificate_or_key": "Выдаліць сертыфікат/ключ?",
+    "l_delete_certificate_or_key_desc": "Выдаліць сертыфікат або ключ з вашага YubiKey",
+    "l_move_key": "Перамясціць ключ",
+    "l_move_key_desc": "Перамясціць ключ з аднаго гнязда PIV у іншае",
+    "l_change_defaults": "Змяніць прадвызначаныя коды доступу",
+    "s_issuer": "Выдавец",
+    "s_serial": "Серыйны нумар",
+    "s_certificate_fingerprint": "Адбітак пальца",
+    "s_valid_from": "Дзейнічае з",
+    "s_valid_to": "Дзейнічае да",
+    "l_no_certificate": "Сертыфікат не загружаны",
+    "l_key_no_certificate": "Ключ без загружанага сертыфіката",
+    "s_generate_key": "Згенерыраваць ключ",
+    "l_generate_desc": "Згенерыраваць новы сертыфікат або CSR",
+    "p_generate_desc": "Гэта дзеянне прывядзе да генерацыі новага ключа на YubiKey у гняздзе PIV {slot}.",
+    "@p_generate_desc": {
+        "placeholders": {
+            "slot": {
+                "type": "String"
+            }
+        }
+    },
+    "s_private_key_generated": "Закрыты ключ згенерыраваны",
+    "p_select_what_to_delete": "Выберыце, што выдаліць з гнязда.",
+    "p_warning_delete_certificate": "Увага! Гэта дзеянне прывядзе да выдалення сертыфіката з вашага YubiKey.",
+    "p_warning_delete_key": "Увага! Гэта дзеянне прывядзе да выдалення закрытага ключа з вашага YubiKey.",
+    "p_warning_delete_certificate_and_key": "Увага! Гэта дзеянне прывядзе да выдалення сертыфіката і закрытага ключа з вашага YubiKey.",
+    "p_warning_usb_preferred": "Для ключоў RSA пажадана выкарыстоўваць USB. Выкарыстанне NFC можа прывесці да памылак.",
+    "p_delete_certificate_desc": "Гэта дзеянне прывядзе да выдалення сертыфіката ў гняздзе PIV {slot}.",
+    "@p_delete_certificate_desc": {
+        "placeholders": {
+            "slot": {
+                "type": "String"
+            }
+        }
+    },
+    "p_delete_key_desc": "Гэта дзеянне прывядзе да выдалення закрытага ключа ў гняздзе PIV {slot}.",
+    "@p_delete_key_desc": {
+        "placeholders": {
+            "slot": {
+                "type": "String"
+            }
+        }
+    },
+    "p_delete_certificate_and_key_desc": "Гэта дзеянне прывядзе да выдалення сертыфіката і закрытага ключа ў гняздзе PIV {slot}.",
+    "@p_delete_certificate_and_key_desc": {
+        "placeholders": {
+            "slot": {
+                "type": "String"
+            }
+        }
+    },
+    "l_certificate_deleted": "Сертыфікат выдалены",
+    "l_key_deleted": "Ключ выдалены",
+    "l_certificate_and_key_deleted": "Сертыфікат і ключ выдалены",
+    "l_include_certificate": "Уключыць сертыфікат",
+    "s_destination_slot": "Гняздо прызначэння",
+    "l_select_destination_slot": "Выберыце гняздо прызначэння",
+    "q_move_key_confirm": "Перамясціць закрыты ключ у гняздо PIV {from_slot}?",
+    "@q_move_key_confirm": {
+        "placeholders": {
+            "from_slot": {
+                "type": "String"
+            }
+        }
+    },
+    "q_move_key_to_slot_confirm": "Перамясціць закрыты ключ з гнязда PIV {from_slot} у гняздо {to_slot}?",
+    "@q_move_key_to_slot_confirm": {
+        "placeholders": {
+            "from_slot": {
+                "type": "String"
+            },
+            "to_slot": {
+                "type": "String"
+            }
+        }
+    },
+    "q_move_key_and_certificate_to_slot_confirm": "Перамясціць закрыты ключ і сертыфікат з гнязда PIV {from_slot} у гняздо {to_slot}?",
+    "@q_move_key_and_certificate_to_slot_confirm": {
+        "placeholders": {
+            "from_slot": {
+                "type": "String"
+            },
+            "to_slot": {
+                "type": "String"
+            }
+        }
+    },
+    "p_password_protected_file": "Выбраны файл абаронены паролем.",
+    "p_import_items_desc": "Наступны(я) элемент(ы) будуць імпартаваны ў гняздо PIV {slot}.",
+    "@p_import_items_desc": {
+        "placeholders": {
+            "slot": {
+                "type": "String"
+            }
+        }
+    },
+    "l_warning_public_key_mismatch": "Адкрыты ключ сертыфіката не адпавядае закрытаму ключу ў гняздзе",
+    "l_key_moved": "Ключ перамешчаны",
+    "l_key_and_certificate_moved": "Ключ і сертыфікат перамешчаны",
+    "p_subject_desc": "Адрозная назва (DN), адфарматавана ў адпаведнасці са спецыфікацыяй RFC 4514.",
+    "l_rfc4514_invalid": "Памылковы фармат RFC 4514",
+    "rfc4514_examples": "Прыклады:\nCN=Example Name\nCN=jsmith,DC=example,DC=net",
+    "s_allow_fingerprint": "Дазволіць адбітак пальца",
+    "s_pin_policy": "Палітыка PIN-кодаў",
+    "s_output_format": "Фармат вываду",
+    "s_expiration_date": "Тэрмін дзеянні",
+    "p_algorithm_desc": "Алгарытм ключа для выкарыстання.",
+    "p_expiration_date_desc": "Дата заканчэння тэрміну дзеяння сертыфіката. Прадвызначана на 1 год (толькі сертыфікат).",
+    "p_key_options_bio_desc": "Дазволіць выкарыстоўваць біяметрыю замест PIN-кода.",
+    "q_overwrite_slot": "Перазапісаць гняздо?",
+    "p_overwrite_slot_desc": "Гэта дзеянне прывядзе да незваротнага перазапісу існуючага змесціва ў гняздзе {slot}.",
+    "@p_overwrite_slot_desc": {
+        "placeholders": {
+            "slot": {
+                "type": "String"
+            }
+        }
+    },
+    "l_overwrite_cert": "Сертыфікат будзе перазапісаны",
+    "l_overwrite_key": "Закрыты ключ будзе перазапісаны",
+    "l_overwrite_key_maybe": "Любы існуючы закрыты ключ у гняздзе будзе перазапісаны",
+    "@_piv_slots": {},
+
+    "s_slot_display_name": "{name} ({hexid})",
+    "@s_slot_display_name": {
+        "placeholders": {
+            "name": {
+                "type": "String"
+            },
+            "hexid": {
+                "type": "String"
+            }
+        }
+    },
+    "s_slot_9a": "Аўтэнтыфікацыя",
+    "s_slot_9c": "Лічбавы подпіс",
+    "s_slot_9d": "Кіраванне ключамі",
+    "s_slot_9e": "Аўтэнтыфікацыя карткі",
+    "s_retired_slot": "Кіраванне ключамі, якія выведзены з эксплуатацыі",
+    "@_otp_slots": {},
+
+    "s_otp_slot_one": "Кароткі дотык",
+    "s_otp_slot_two": "Доўгі дотык",
+    "l_otp_slot_empty": "Гняздо нічога не змяшчае",
+    "l_otp_slot_configured": "Гняздо сканфігурыравана",
+    "@_otp_slot_configurations": {},
+
+    "l_yubiotp_desc": "Запраграмуйце ўліковыя даныя Yubico OTP",
+    "s_challenge_response": "Challenge-response",
+    "l_challenge_response_desc": "Запраграмуйце ўліковы даныя challenge-response",
+    "s_static_password": "Статычны пароль",
+    "l_static_password_desc": "Наладзьце статычны пароль",
+    "s_hotp": "OATH-HOTP",
+    "l_hotp_desc": "Запраграмуйце ўліковыя даныя на аснове HMAC-SHA1",
+    "s_public_id": "Публічны ідэнтыфікатар",
+    "s_private_id": "Прыватны ідэнтыфікатар",
+    "s_use_serial": "Выкарыстаць серыйны нумар",
+    "l_select_file": "Выбраць файл",
+    "l_create_export_file": "Стварыць новы файл экспарту",
+    "l_no_export_file": "Без файла экспарту",
+    "s_no_export": "Без экспарту",
+    "s_export": "Экспарт",
+    "l_export_configuration_file": "Экспартаваць канфігурацыю ў файл",
+    "l_exported_can_be_uploaded_at": "Экспартаваныя ўліковыя даныя можна запампаваць на вэб-сайт {url}",
+    "@l_exported_can_be_uploaded_at": {
+        "placeholders": {
+            "url": {
+                "type": "String"
+            }
+        }
+    },
+    "s_keyboard_layout": "Раскладка клавіятуры",
+    "s_keyboard_variant": "Варыянт",
+    "s_keyboard_variant_default": "Перадвызначана",
+    "l_keyboard_layout": "Клавіятура {layout}",
+    "@l_keyboard_layout": {
+        "placeholders": {
+            "layout": {
+                "type": "Object"
+            }
+        }
+    },
+    "@_otp_slot_actions": {},
+
+    "s_delete_slot": "Выдаліць уліковыя даныя",
+    "q_delete_slot": "Выдаліць уліковыя даныя?",
+    "l_delete_slot_desc": "Выдаліць уліковыя даныя ў гняздзе",
+    "p_warning_delete_slot_configuration": "Увага! Гэта дзеянне незваротна выдаліць уліковыя даныя з гнязда {slot_id}.",
+    "@p_warning_delete_slot_configuration": {
+        "placeholders": {
+            "slot_id": {
+                "type": "int"
+            }
+        }
+    },
+    "l_slot_deleted": "Уліковыя даныя выдалены",
+    "s_swap": "Абмен",
+    "s_swap_slots": "Памяняць гнёзды",
+    "q_swap_slots": "Памяняць гнёзды?",
+    "l_swap_slots_desc": "Памяняць месцамі кароткі/доўгі дотык",
+    "p_swap_slots_desc": "Гэта памяняе месцамі канфігурацыю двух гнёзд.",
+    "l_slots_swapped": "Канфігурацыі гнёзд заменены месцамі",
+    "l_slot_credential_configured": "Сканфігурыраваныя ўліковыя даныя {type}",
+    "@l_slot_credential_configured": {
+        "placeholders": {
+            "type": {
+                "type": "String"
+            }
+        }
+    },
+    "l_slot_credential_configured_and_exported": "Сканфігурыраваныя ўліковыя даныя {type} і экспартаваны ў {file}",
+    "@l_slot_credential_configured_and_exported": {
+        "placeholders": {
+            "type": {
+                "type": "String"
+            },
+            "file": {
+                "type": "String"
+            }
+        }
+    },
+    "s_append_enter": "Дадаць ⏎",
+    "l_append_enter_desc": "Дадаць націск клавішы Enter пасля ўводу OTP",
+    "@_otp_errors": {},
+
+    "p_otp_swap_error": "Не ўдалося памяняць гнёзды месцамі! Пераканайцеся, што YubiKey мае адпаведныя правы доступу.",
+    "l_wrong_access_code": "Няправільны код доступу",
+    "@_otp_access_code": {},
+
+    "s_access_code": "Код доступу",
+    "s_show_access_code": "Паказаць код доступу",
+    "s_hide_access_code": "Схаваць код доступу",
+    "p_enter_access_code": "Увядзіце код доступу для гнязда {slot}.",
+    "@p_enter_access_code": {
+        "placeholders": {
+            "slot": {
+                "type": "String"
+            }
+        }
+    },
+    "@_permissions": {},
+
+
+    "s_enable_nfc": "Уключыць NFC",
+    "s_request_access": "Запытаць доступ",
+    "s_permission_denied": "Доступ забаронены",
+    "l_elevating_permissions": "Павышэнне дазволаў\u2026",
+    "s_review_permissions": "Праглядзець дазволы",
+    "s_open_windows_settings": "Адкрыць налады Windows",
+    "l_admin_privileges_required": "Патрабуюцца правы адміністратара",
+    "p_elevated_permissions_required": "Кіраванне гэтай прыладай патрабуе павышаных правоў доступу. У якасці альтэрнатывы вы можаце выкарыстоўваць налады Windows для кіравання канфігурацыяй FIDO.",
+    "p_webauthn_elevated_permissions_required": "Кіраванне WebAuthn патрабуе павышаных правоў. У якасці альтэрнатывы вы можаце выкарыстоўваць налады Windows для кіравання канфігурацыяй FIDO.",
+    "p_ms_store_permission_note": "Версія праграмы Microsoft Store звычайна не можа павышаць правы з прычыны абмежавання ізаляванага праграмнага асяроддзя Windows. Рэкамендуецца ўсталяваць Yubico Authenticator з афіцыйнага інсталятара .msi.",
+    "p_need_camera_permission": "Yubico Authenticator патрабуе дазвол на выкарыстанне камеры для сканіравання QR-кодаў.",
+    "@_qr_codes": {},
+
+    "s_qr_scan": "Сканіраваць QR-код",
+    "l_invalid_qr": "Памылковы QR-код",
+    "l_qr_not_found": "QR-код не знойдзены",
+    "l_qr_scanned": "Адсканіраваны QR-код",
+    "l_qr_file_too_large": "Файл занадта вялікі (максімальна {max})",
+    "@l_qr_file_too_large": {
+        "placeholders": {
+            "max": {
+                "type": "String"
+            }
+        }
+    },
+    "l_qr_invalid_image_file": "Памылковы файл відарыса",
+    "l_qr_select_file": "Выберыце файл з QR-кодам",
+    "l_qr_not_read": "Не ўдалося прачытаць QR-код: {message}",
+    "@l_qr_not_read": {
+        "placeholders": {
+            "message": {
+                "type": "String"
+            }
+        }
+    },
+    "l_point_camera_scan": "Навядзіце сваю камеру на QR-код, каб адсканіраваць яго",
+    "q_want_to_scan": "Хочаце адсканіраваць?",
+    "q_no_qr": "Адсутнічае QR-код?",
+    "s_enter_manually": "Увесці ўручную",
+    "s_read_from_file": "Прачытаць з файла",
+    "@_factory_reset": {},
+
+    "s_reset": "Скінуць",
+    "s_factory_reset": "Скід да заводскіх налад",
+    "l_factory_reset_desc": "Аднавіць прадвызначаныя налады YubiKey",
+    "l_factory_reset_required": "Патрабуецца скід да заводскіх налад",
+    "l_oath_application_reset": "Скід праграмы OATH",
+    "l_fido_app_reset": "Скід праграмы FIDO",
+    "l_reset_failed": "Памылка пры выкананні скіду налад: {message}",
+    "@l_reset_failed": {
+        "placeholders": {
+            "message": {
+                "type": "String"
+            }
+        }
+    },
+    "l_piv_app_reset": "Скід праграмы PIV",
+    "p_factory_reset_an_app": "Скід налад праграмы на вашым YubiKey да заводскіх значэнняў.",
+    "p_factory_reset_desc": "Даныя захоўваюцца ў некалькіх праграмах на YubiKey, некаторыя з якіх можна скінуць да заводскіх налад незалежна адна ад адной.\n\nВыберыце праграму вышэй, каб скінуць налады.",
+    "p_warning_factory_reset": "Увага! Гэта дзеянне незваротна выдаліць усе ўліковыя запісы OATH TOTP/HOTP з вашага YubiKey.",
+    "p_warning_disable_credentials": "Вашы ўліковыя даныя OATH, а таксама любы зададзены пароль, будуць выдалены з гэтага YubiKey. Пераканайцеся, што вы адключылі іх на адпаведных вэб-сайтах, каб пазбегнуць блакіроўкі вашых уліковых запісаў.",
+    "p_warning_deletes_accounts": "Увага! Гэта дзеянне незваротна выдаліць усе ўліковыя запісы U2F і FIDO2, уключаючы ключы доступу, з вашага YubiKey.",
+    "p_warning_disable_accounts": "Вашы ўліковыя даныя, а таксама любы зададзены PIN-код, будуць выдалены з гэтага YubiKey. Пераканайцеся, што вы адключылі іх на адпаведных вэб-сайтах, каб пазбегнуць блакіроўкі вашых уліковых запісаў.",
+    "l_reset_not_allowed_over": "Скід FIDO адключаны праз {transport}",
+    "@l_reset_not_allowed_over": {
+        "placeholders": {
+            "transport": {
+                "type": "String"
+            }
+        }
+    },
+    "p_warning_piv_reset": "Увага! Усе даныя, якія захаваны для PIV, будуць незваротна выдалены з вашага YubiKey.",
+    "p_warning_piv_reset_desc": "Гэта дзеянне ўключае закрытыя ключы і сертыфікаты. Ваш PIN-код, PUK-код і ключ кіравання будуць скінуты да іх заводскіх значэнняў.",
+    "p_warning_global_reset": "Увага! Гэта дзеянне незваротна выдаліць усе захаваныя даныя, уключаючы ўліковыя даныя, з вашага YubiKey.",
+    "p_warning_global_reset_desc": "Скіньце налады праграмы на вашым YubiKey да заводскіх. PIN-код будзе скінуты да заводскіх значэнняў, а зарэгістраваныя адбіткі пальцаў будуць выдалены. Любыя ключы, сертыфікаты або іншыя ўліковыя даныя будуць незваротна выдалены.",
+    "@_copy_to_clipboard": {},
+
+    "l_copy_to_clipboard": "Капіяваць у буфер абмену",
+    "s_code_copied": "Код скапіяваны",
+    "l_code_copied_clipboard": "Код скапіяваны ў буфер абмену",
+    "s_copy_log": "Капіяваць журнал",
+    "l_copy_log_clipboard": "Капіяваць журнал у буфер абмену",
+    "l_log_copied": "Журнал скапіяваны ў буфер абмену",
+    "l_diagnostics_copied": "Дыягнастычныя даныя скапіяваны ў буфер абмену",
+    "p_target_copied_clipboard": "{label} скапіявана ў буфер абмену.",
+    "@p_target_copied_clipboard": {
+        "placeholders": {
+            "label": {
+                "type": "String"
+            }
+        }
+    },
+    "@_custom_icons": {},
+
+    "s_custom_icons": "Карыстальніцкія значкі",
+    "l_set_icons_for_accounts": "Задаць значкі для ўліковых запісаў",
+    "p_custom_icons_description": "Пакеты значкоў змогуць дапамагчы адрозніваць вашы ўліковыя запісы дзякуючы знаёмым лагатыпам і колерам.",
+    "p_custom_icons_format_desc": "Наборы значкоў выкарыстоўваюць фармат {aegis_icon_pack}. Вы можаце спампаваць гатовы пакет са значкамі або стварыць свой уласны.",
+    "@p_custom_icons_format_desc": {
+        "placeholders": {
+            "aegis_icon_pack": {
+                "type": "String"
+            }
+        }
+    },
+    "s_replace_icon_pack": "Замяніць пакет значкоў",
+    "l_loading_icon_pack": "Загрузка пакета са значкамі\u2026",
+    "s_load_icon_pack": "Загрузіць пакет значкоў",
+    "l_load_icon_pack_desc": "Загрузіць пакет значкоў з файла",
+    "s_remove_icon_pack": "Выдаліць пакет значкоў",
+    "l_remove_icon_pack_desc": "Выдаліць актыўны пакет значкоў",
+    "l_icon_pack_removed": "Пакет значкоў выдалены",
+    "l_remove_icon_pack_failed": "Памылка выдалення пакета значкоў",
+    "s_choose_icon_pack": "Выбраць пакет значкоў",
+    "l_icon_pack_imported": "Пакет значкоў імпартаваны",
+    "l_import_icon_pack_failed": "Памылка імпарту пакета значкоў: {message}",
+    "@l_import_icon_pack_failed": {
+        "placeholders": {
+            "message": {
+                "type": "String"
+            }
+        }
+    },
+    "l_invalid_icon_pack": "Памылковы пакет значкоў",
+    "l_icon_pack_copy_failed": "Не ўдалося скапіяваць файлы пакета значкоў",
+    "@_android_settings": {},
+
+    "s_nfc_and_usb_options": "Параметры NFC і USB",
+    "l_nfc_and_usb_options_desc": "Сканфігурыраваць дзеянне для YubiKey",
+    "l_on_yk_nfc_tap": "Пры дотыку NFC",
+    "l_on_yk_usb_insert": "Пры падключэнні да парта USB",
+    "l_do_nothing": "Нічога не рабіць",
+    "l_launch_ya": "Запусціць Yubico Authenticator",
+    "l_copy_otp_clipboard": "Капіяваць OTP у буфер абмену",
+    "l_launch_and_copy_otp": "Запусціць праграму і скапіяваць OTP",
+    "l_kbd_layout_for_static": "Раскладка клавіятуры (для статычнага пароля)",
+    "s_choose_kbd_layout": "Выберыце раскладку клавіятуры",
+    "l_bypass_touch_requirement": "Абыход патрабавання да дотыку",
+    "l_bypass_touch_requirement_on": "Уліковыя запісы, якія патрабуюць дотыку, аўтаматычна адлюстроўваюцца праз NFC",
+    "l_bypass_touch_requirement_off": "Уліковыя запісы, якія патрабуюць дотыку, неабходны дадатковы дотык праз NFC",
+    "s_silence_nfc_sounds": "Адключыць гукі NFC",
+    "l_silence_nfc_sounds_on": "Гукі не будуць прайгравацца пры дотыку NFC",
+    "l_silence_nfc_sounds_off": "Гук будзе прайгравацца пры дотыку да NFC",
+    "l_launch_app_on_usb_on": "Гэта дзеянне забараняе іншым праграмам выкарыстоўваць YubiKey праз USB",
+    "l_launch_app_on_usb_off": "Іншыя праграмы могуць выкарыстоўваць YubiKey праз USB",
+    "s_allow_screenshots": "Дазволіць здымкі экрана",
+    "l_allow_screenshots_desc": "Дазволіць іншым праграмам рабіць здымкі экрана",
+    "l_nfc_tap_not_active": "Неактыўна",
+    "l_nfc_tap_not_active_desc": "Дадаць my.yubico.com для актывацыі",
+    "@_nfc": {},
+
+    "s_nfc_ready_to_scan": "Гатовы для сканіравання",
+    "s_nfc_hold_still": "Трымайце нерухома\u2026",
+    "s_nfc_tap_your_yubikey": "Даткніцеся да свайго YubiKey",
+    "s_nfc_remove_key": "Прыміце YubiKey",
+    "l_nfc_failed_to_scan": "Не ўдалося адсканіраваць. Паўтарыце спробу",
+    "@_usb": {},
+
+    "s_usb_processing": "Чытанне даных з YubiKey",
+    "s_usb_dont_remove": "Не даставайце ключ\u2026",
+    "l_usb_read_error": "Не ўдалося прачытаць даныя з YubiKey",
+    "@_ndef": {},
+
+    "p_ndef_set_otp": "Код OTP паспяхова скапіяваны з YubiKey у буфер абмену.",
+    "p_ndef_set_password": "Пароль паспяхова скапіраваны з YubiKey у буфер абмену.",
+    "p_ndef_parse_failure": "Не ўдалося прааналізаваць код OTP з YubiKey.",
+    "p_ndef_set_clip_failure": "Не ўдалося атрымаць доступ да буфера абмену пры спробе скапіяваць OTP-код з YubiKey.",
+    "@_key_customization": {},
+
+    "s_set_label": "Задаць метку",
+    "s_set_color": "Задаць колер",
+    "s_color_teal": "Сіне-зялёны",
+    "s_color_cyan": "Блакітны",
+    "s_color_blue": "Сіні",
+    "s_color_purple": "Фіялетавы",
+    "s_color_red": "Чырвоны",
+    "s_color_orange": "Аранжавы",
+    "s_color_yellow": "Жоўты",
+    "s_color_green": "Зялёны",
+    "s_change_label": "Змяніць метку",
+    "p_set_will_add_custom_name": "Гэта дзеянне прысвоіць вашаму YubiKey карыстальніцкае імя.",
+    "p_rename_will_change_custom_name": "Гэта дзеянне прывядзе да змены меткі на вашым YubiKey.",
+    "@_shortcuts": {},
+
+    "s_keyboard_shortcuts": "Спалучэнні клавіш",
+    "s_global_shortcuts": "Глабальныя спалучэнні клавіш",
+    "s_application_shortcuts": "Спалучэнні клавіш праграмы",
+    "@s_quit_app": {
+        "placeholders": {
+            "app": {
+                "type": "String"
+            }
+        }
+    },
+    "s_quit_app": "Выйсці з {app}",
+    "@s_hide_app": {
+        "placeholders": {
+            "app": {
+                "type": "String"
+            }
+        }
+    },
+    "s_hide_app": "Схаваць {app}",
+    "s_search": "Пошук",
+    "s_next_device": "Наступная прылада",
+    "s_previous_device": "Папярэдняя прылада",
+    "s_open_settings": "Адкрыць налады",
+    "s_open_item": "Адкрыць элемент",
+    "s_edit_item": "Рэдагаваць элемент",
+    "s_delete_item": "Выдаліць элемент",
+    "s_calculate_oath_code": "Разлічыць код OATH",
+    "s_open_keyboard_shortcuts": "Адкрыць спалучэнні клавіш",
+    "@_eof": {}
+
+}

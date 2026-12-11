@@ -581,7 +581,7 @@
     "l_ready_to_use": "מוכן לשימוש",
     "l_register_sk_on_websites": "רישום כמפתח אבטחה באתרים",
     "l_no_discoverable_accounts": "לא מאוחסנים מפתחות גישה",
-    "p_non_passkeys_note": "יכול להיות שיש פרטי גישה שאינם מפתחות גישה, אך לא ניתן להציג אותם.",
+    "p_non_passkeys_note": null,
     "s_delete_passkey": "מחיקת מפתח גישה",
     "q_delete_passkey": "למחוק מפתח גישה?",
     "l_delete_passkey_desc": "הסרת מפתח הגישה מה־YubiKey",

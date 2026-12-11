@@ -581,7 +581,7 @@
     "l_ready_to_use": "Klar att använda",
     "l_register_sk_on_websites": "Registrera som säkerhetsnyckel på webbplatser",
     "l_no_discoverable_accounts": "Inga passkeys lagrade",
-    "p_non_passkeys_note": "Autentiseringsuppgifter som inte är passkeys kan finnas, men kan inte visas.",
+    "p_non_passkeys_note": null,
     "s_delete_passkey": "Radera passkey",
     "q_delete_passkey": "Radera passkey?",
     "l_delete_passkey_desc": "Ta bort passkey från YubiKey",

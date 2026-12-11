@@ -581,7 +581,7 @@
     "l_ready_to_use": "Kullanıma hazır",
     "l_register_sk_on_websites": "Web sitelerine Güvenlik Anahtarı olarak kaydolun",
     "l_no_discoverable_accounts": "Kayıtlı geçiş anahtarı yok",
-    "p_non_passkeys_note": "Geçiş anahtarı olmayan kimlik bilgileri mevcut olabilir, ancak bunlar listenemez.",
+    "p_non_passkeys_note": null,
     "s_delete_passkey": "Geçiş anahtarını sil",
     "q_delete_passkey": "Geçiş anahtarını sil?",
     "l_delete_passkey_desc": "Geçiş anahtarını YubiKey'den kaldır",
