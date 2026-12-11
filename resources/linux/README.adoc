@@ -10,9 +10,19 @@ On Ubuntu:
 
   sudo apt install pcscd
 
-Note that the QR scanning feature requires gnome-screenshot when using Wayland.
+Note that the QR scanning feature captures the screen. On Wayland it tries
+`grim`, `gnome-screenshot`, or `spectacle` first and falls back to the
+xdg-desktop-portal Screenshot portal, which on GNOME 49 and later requires
+a one-time screenshot permission per app identity. If a scan fails with a
+portal denial, the helper log names the systemd unit of the requesting app;
+grant the permission for that app id with:
 
-  sudo apt install gnome-screenshot
+  dbus-send --session --print-reply \
+    --dest=org.freedesktop.impl.portal.PermissionStore \
+    /org/freedesktop/impl/portal/PermissionStore \
+    org.freedesktop.impl.portal.PermissionStore.SetPermission \
+    string:'screenshot' boolean:true string:'screenshot' \
+    string:'<app-id>' array:string:'yes'
 
 === Integration with desktop environments
 Execute following command to integrate Yubico Authenticator to your environment:

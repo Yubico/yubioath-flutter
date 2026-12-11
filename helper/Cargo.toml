@@ -43,3 +43,7 @@ windows-sys = { version = "0.101", features = ["Win32_Foundation", "Win32_Securi
 
 [target.'cfg(target_os = "linux")'.dependencies]
 x11rb = { version = "0.14.0", default-features = false }
+# xdg-desktop-portal screenshot fallback. zbus 6 dropped its blocking API, so
+# the portal calls run under zbus::block_on on a dedicated worker thread.
+zbus = { version = "6.6", default-features = false, features = ["default-rt"] }
+futures-util = { version = "0.3", default-features = false }

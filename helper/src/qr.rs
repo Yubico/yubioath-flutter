@@ -68,15 +68,25 @@ fn capture_screen() -> Result<RgbaImage, String> {
     for (tool, args) in tools {
         match screenshot_command(tool).args(args).status() {
             Ok(status) if status.success() => {
-                return image::open(&path)
-                    .map(|img| img.into_rgba8())
-                    .map_err(|e| format!("Failed to open screenshot: {e}"));
+                // Tools can exit successfully without producing a usable
+                // file (GNOME 49+ blocks gnome-screenshot); try the next one.
+                match image::open(&path) {
+                    Ok(img) => return Ok(img.into_rgba8()),
+                    Err(e) => log::debug!("{tool} produced no usable image: {e}"),
+                }
             }
             Ok(status) => log::debug!("{tool} failed: {status}"),
             Err(e) => log::debug!("{tool} failed: {e}"),
         }
     }
-    Err("Unable to capture screenshot".to_string())
+
+    // The portal is the last resort; its failure reason is the decisive one.
+    let portal_err = match capture_portal() {
+        Ok(img) => return Ok(img),
+        Err(e) => e,
+    };
+    log::warn!("portal screen capture failed: {portal_err}");
+    Err(format!("Unable to capture screenshot ({portal_err})"))
 }
 
 #[cfg(target_os = "linux")]
@@ -167,6 +177,256 @@ fn capture_grim() -> Result<RgbaImage, String> {
     image::load_from_memory(&output.stdout)
         .map(|img| img.into_rgba8())
         .map_err(|e| e.to_string())
+}
+
+/// Stages reported by the portal capture worker thread.
+#[cfg(target_os = "linux")]
+enum PortalStage {
+    /// The portal accepted the request; carries its object path so a timed-out
+    /// request can be cancelled.
+    Requested(zbus::OwnedObjectPath),
+    Finished(Result<RgbaImage, String>),
+}
+
+/// Capture the screen through the xdg-desktop-portal Screenshot portal.
+///
+/// Last-resort fallback for Wayland sessions where no direct or tool-based
+/// method works; GNOME 49+ revoked third-party access to the private Shell
+/// screenshot API, making the portal the only sanctioned route there.
+///
+/// The call runs on a worker thread so an unresponsive portal cannot block
+/// the RPC handler; on timeout the pending request is cancelled.
+#[cfg(target_os = "linux")]
+fn capture_portal() -> Result<RgbaImage, String> {
+    use std::sync::mpsc;
+    use std::time::Duration;
+
+    const REQUEST_TIMEOUT: Duration = Duration::from_secs(10);
+    const RESPONSE_TIMEOUT: Duration = Duration::from_secs(30);
+
+    let (tx, rx) = mpsc::channel();
+    std::thread::Builder::new()
+        .name("portal-screenshot".to_string())
+        .spawn(move || portal_screenshot_worker(tx, REQUEST_TIMEOUT))
+        .map_err(|e| format!("Failed to start portal capture: {e}"))?;
+
+    let request = match rx.recv_timeout(REQUEST_TIMEOUT) {
+        Ok(PortalStage::Requested(path)) => path,
+        Ok(PortalStage::Finished(result)) => return result,
+        Err(mpsc::RecvTimeoutError::Timeout) => {
+            return Err("Portal did not accept the screenshot request".to_string());
+        }
+        Err(mpsc::RecvTimeoutError::Disconnected) => {
+            return Err("Portal capture failed".to_string());
+        }
+    };
+
+    match rx.recv_timeout(RESPONSE_TIMEOUT) {
+        Ok(PortalStage::Finished(result)) => result,
+        Ok(PortalStage::Requested(_)) => unreachable!("portal sent two requests"),
+        Err(mpsc::RecvTimeoutError::Timeout) => {
+            // Cancel the pending request so the worker thread can finish.
+            cancel_portal_request(&request);
+            Err("Portal screenshot timed out".to_string())
+        }
+        Err(mpsc::RecvTimeoutError::Disconnected) => Err("Portal capture thread died".to_string()),
+    }
+}
+
+/// Best-effort cancellation of a pending portal request. Bounded by a short
+/// method timeout so a wedged portal cannot stall the caller (which is itself
+/// already on a timeout path).
+#[cfg(target_os = "linux")]
+fn cancel_portal_request(request: &zbus::OwnedObjectPath) {
+    use std::time::Duration;
+    use zbus::connection::Builder;
+
+    // A second, short-lived connection: the worker's may be the wedged one.
+    zbus::block_on(async {
+        let Ok(conn) = Builder::session()
+            .method_timeout(Duration::from_secs(5))
+            .build()
+            .await
+        else {
+            return;
+        };
+        let _ = conn
+            .call_method(
+                Some("org.freedesktop.portal.Desktop"),
+                "/org/freedesktop/portal/desktop",
+                Some("org.freedesktop.portal.Request"),
+                "Close",
+                &(request.clone(),),
+            )
+            .await;
+    });
+}
+
+/// Best-effort explanation for a portal denial. GNOME 49+ requires a
+/// one-time screenshot permission per systemd-unit identity, and the
+/// consent prompt cannot be shown for background processes, so naming
+/// the unit tells the log reader which identity needs granting.
+#[cfg(target_os = "linux")]
+fn portal_denial_hint() -> Option<String> {
+    let cgroup = std::fs::read_to_string("/proc/self/cgroup").ok()?;
+    let unit = app_unit_from_cgroup(&cgroup)?;
+    Some(format!(
+        "; this process runs in systemd unit '{unit}', which the portal uses \
+         as the app identity; GNOME 49+ requires a one-time screenshot \
+         permission per identity that cannot be prompted for background \
+         processes"
+    ))
+}
+
+/// Extract the `app-*` systemd unit name from /proc/self/cgroup content, if
+/// any. Handles both cgroup v1 (one line per controller) and v2 (a single
+/// `0::<path>` line).
+#[cfg(target_os = "linux")]
+fn app_unit_from_cgroup(cgroup: &str) -> Option<String> {
+    cgroup.lines().find_map(|line| {
+        let path = line.rsplit_once(':')?.1;
+        path.split('/')
+            .find(|component| component.starts_with("app-"))
+            .map(str::to_string)
+    })
+}
+
+/// Runs the portal interaction: subscribe, request, wait for the response.
+/// `method_timeout` bounds each D-Bus call's reply; the screenshot result is
+/// awaited by the caller via the channel instead.
+#[cfg(target_os = "linux")]
+fn portal_screenshot_worker(
+    tx: std::sync::mpsc::Sender<PortalStage>,
+    method_timeout: std::time::Duration,
+) {
+    use futures_util::StreamExt;
+    use std::collections::HashMap;
+    use std::num::NonZeroUsize;
+    use zbus::connection::Builder;
+    use zbus::match_rule::MatchRule;
+    use zbus::message::Type;
+    use zbus::{OwnedObjectPath, OwnedVariant, Variant};
+
+    // zbus 6 has no blocking API; this dedicated thread drives the async one.
+    let result = zbus::block_on(async {
+        let conn = Builder::session()
+            .method_timeout(method_timeout)
+            .build()
+            .await
+            .map_err(|e| format!("Failed to connect to session bus: {e}"))?;
+
+        // Subscribe before requesting, so a fast response cannot be missed.
+        let rule = MatchRule::builder()
+            .msg_type(Type::Signal)
+            .interface("org.freedesktop.portal.Request")
+            .member("Response")
+            .path_namespace("/org/freedesktop/portal/desktop/request")
+            .build()
+            .map_err(|e| e.to_string())?;
+        let mut responses = zbus::MessageStream::for_match_rule(
+            rule,
+            &conn,
+            Some(NonZeroUsize::new(8).expect("non-zero")),
+        )
+        .await
+        .map_err(|e| format!("Failed to watch portal responses: {e}"))?;
+
+        let options: HashMap<&str, Variant> = [("interactive", Variant::from(false))]
+            .into_iter()
+            .collect();
+        // Empty parent window: the helper has no window handle. D-Bus
+        // strings carry no wire-level NULL, so the GNOME backend logs a
+        // harmless warning interpreting "" as a window identifier.
+        let reply = conn
+            .call_method(
+                Some("org.freedesktop.portal.Desktop"),
+                "/org/freedesktop/portal/desktop",
+                Some("org.freedesktop.portal.Screenshot"),
+                "Screenshot",
+                &("", options),
+            )
+            .await
+            .map_err(|e| format!("Screenshot portal unavailable: {e}"))?;
+        let request: (OwnedObjectPath,) = reply
+            .body()
+            .deserialize()
+            .map_err(|e| format!("Unexpected portal reply: {e}"))?;
+        let _ = tx.send(PortalStage::Requested(request.0.clone()));
+
+        while let Some(message) = responses.next().await {
+            let message = message.map_err(|e| format!("Portal signal error: {e}"))?;
+            if message.header().path().map(|p| p.as_str()) != Some(request.0.as_str()) {
+                continue;
+            }
+            let (code, results): (u32, HashMap<String, OwnedVariant>) = message
+                .body()
+                .deserialize()
+                .map_err(|e| format!("Unexpected portal response: {e}"))?;
+            if code != 0 {
+                let msg = match code {
+                    1 => "Portal screenshot cancelled".to_string(),
+                    // OTHER: on GNOME this is typically the per-app screenshot
+                    // permission being missing or denied.
+                    2 => {
+                        let mut m = "Portal screenshot denied".to_string();
+                        if let Some(hint) = portal_denial_hint() {
+                            m.push_str(&hint);
+                        }
+                        m
+                    }
+                    _ => format!("Portal screenshot failed (response {code})"),
+                };
+                return Err(msg);
+            }
+            let uri = results
+                .get("uri")
+                .and_then(|v| <&str>::try_from(v).ok())
+                .ok_or("Portal response missing uri")?;
+            let path = file_uri_to_path(uri)?;
+            log::debug!("portal screenshot written to {}", path.display());
+            // The portal picks the capture's location and it may contain
+            // secrets, so remove it whether or not it could be read.
+            let result = image::open(&path).map(|img| img.into_rgba8());
+            let _ = std::fs::remove_file(&path);
+            return result.map_err(|e| format!("Failed to open portal screenshot: {e}"));
+        }
+        Err("Portal closed without responding".to_string())
+    });
+    let _ = tx.send(PortalStage::Finished(result));
+}
+
+/// Convert a `file://` URI to a local path, percent-decoding as needed.
+#[cfg(target_os = "linux")]
+fn file_uri_to_path(uri: &str) -> Result<std::path::PathBuf, String> {
+    let rest = uri
+        .strip_prefix("file://")
+        .ok_or_else(|| format!("Not a file URI: {uri}"))?;
+    let (authority, path) = match rest.find('/') {
+        Some(i) => (&rest[..i], &rest[i..]),
+        None => ("", ""),
+    };
+    if (!authority.is_empty() && authority != "localhost") || path.is_empty() {
+        return Err(format!("Unsupported file URI: {uri}"));
+    }
+    let bytes = path.as_bytes();
+    let mut decoded = Vec::with_capacity(bytes.len());
+    let mut i = 0;
+    while i < bytes.len() {
+        if bytes[i] == b'%' && i + 2 < bytes.len() {
+            let hex = std::str::from_utf8(&bytes[i + 1..i + 3]).map_err(|_| uri)?;
+            decoded.push(
+                u8::from_str_radix(hex, 16)
+                    .map_err(|_| format!("Invalid escape in file URI: {uri}"))?,
+            );
+            i += 3;
+        } else {
+            decoded.push(bytes[i]);
+            i += 1;
+        }
+    }
+    String::from_utf8(decoded)
+        .map(std::path::PathBuf::from)
+        .map_err(|_| format!("Invalid UTF-8 in file URI: {uri}"))
 }
 
 /// Prepare a screenshot tool command that cannot read or write the RPC stream.
@@ -336,6 +596,60 @@ mod tests {
         assert_eq!(mode & 0o077, 0);
         drop(dir);
         assert!(!path.exists());
+    }
+
+    #[cfg(target_os = "linux")]
+    #[test]
+    fn parses_file_uris() {
+        use std::path::PathBuf;
+
+        assert_eq!(
+            file_uri_to_path("file:///home/user/Pictures/Screenshot.png").unwrap(),
+            PathBuf::from("/home/user/Pictures/Screenshot.png")
+        );
+        assert_eq!(
+            file_uri_to_path("file:///tmp/a%20b%C3%A9.png").unwrap(),
+            PathBuf::from("/tmp/a b\u{e9}.png")
+        );
+        assert_eq!(
+            file_uri_to_path("file://localhost/tmp/x.png").unwrap(),
+            PathBuf::from("/tmp/x.png")
+        );
+        assert!(file_uri_to_path("http://example.com/x.png").is_err());
+        assert!(file_uri_to_path("file://otherhost/tmp/x.png").is_err());
+        assert!(file_uri_to_path("file://").is_err());
+        assert!(file_uri_to_path("file:///tmp/%zz.png").is_err());
+    }
+
+    #[cfg(target_os = "linux")]
+    #[test]
+    fn extracts_app_unit_from_cgroup() {
+        // cgroup v2, app launched by GNOME Shell (escaped dashes in unit name).
+        assert_eq!(
+            app_unit_from_cgroup(
+                "0::/user.slice/user-1000.slice/user@1000.service/app.slice/\
+                 app-gnome-jetbrains\\x2dstudio-796813.scope\n"
+            ),
+            Some("app-gnome-jetbrains\\x2dstudio-796813.scope".to_string())
+        );
+        // cgroup v2, plain session slice: no app identity.
+        assert_eq!(
+            app_unit_from_cgroup("0::/user.slice/user-1000.slice/user@1000.service\n"),
+            None
+        );
+        // cgroup v1 style line among others.
+        assert_eq!(
+            app_unit_from_cgroup(
+                "11:name=systemd:/user.slice/user-1000.slice/app-com.example.App-1.scope\n\
+                 0::/\n"
+            ),
+            Some("app-com.example.App-1.scope".to_string())
+        );
+        // The app.slice container itself must not be mistaken for an app unit.
+        assert_eq!(
+            app_unit_from_cgroup("0::/user.slice/user-1000.slice/user@1000.service/app.slice\n"),
+            None
+        );
     }
 
     #[test]
