@@ -206,8 +206,8 @@
     "l_replace_yk_on_reader": "Поставете отново вашия YubiKey на четеца",
     "l_remove_yk_from_reader": "Извадете вашия YubiKey от NFC четеца",
     "p_try_reinsert_yk": "Опитайте се да извадите и да поставите отново своя YubiKey.",
-    "l_reinsert_yk_nfc_required": null,
-    "p_reinsert_yk_nfc_required": null,
+    "l_reinsert_yk_nfc_required": "YubiKey трябва да се постави отново в четеца",
+    "p_reinsert_yk_nfc_required": "Вашият YubiKey не успя да изпълни заявката. Извадете го от NFC-четеца, след което го поставете отново, за да продължите.",
     "s_touch_required": "Изисква се докосване",
     "l_touch_button_now": "Докоснете бутона на вашата YubiKey сега",
     "l_long_touch_button_now": "Натиснете и задръжте бутона на вашия YubiKey за 5 секунди сега",
@@ -856,7 +856,7 @@
     "s_private_id": "Частен идентификатор",
     "s_use_serial": "Използвай сериен номер",
     "l_select_file": "Изберете файл",
-    "l_create_export_file": null,
+    "l_create_export_file": "Създаване на нов файл за експортиране",
     "l_no_export_file": "Няма експортен файл",
     "s_no_export": "Няма експорт",
     "s_export": "Експорт",
@@ -870,8 +870,8 @@
         }
     },
     "s_keyboard_layout": "Клавиатурна подредба",
-    "s_keyboard_variant": null,
-    "s_keyboard_variant_default": null,
+    "s_keyboard_variant": "Вариант",
+    "s_keyboard_variant_default": "По подразбиране",
     "l_keyboard_layout": "Клавиатура {layout}",
     "@l_keyboard_layout": {
         "placeholders": {
@@ -1088,8 +1088,8 @@
     "l_launch_app_on_usb_off": "Други приложения могат да използват YubiKey през USB",
     "s_allow_screenshots": "Разрешаване на екранни снимки",
     "l_allow_screenshots_desc": "Разрешаване на други приложения да правят екранни снимки",
-    "l_nfc_tap_not_active": null,
-    "l_nfc_tap_not_active_desc": null,
+    "l_nfc_tap_not_active": "Неактивен",
+    "l_nfc_tap_not_active_desc": "Добавете my.yubico.com, за да активирате",
     "@_nfc": {},
 
     "s_nfc_ready_to_scan": "Готово за сканиране",

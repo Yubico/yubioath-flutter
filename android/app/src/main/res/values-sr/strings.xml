@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="p_ndef_set_otp">OTP kôd je uspešno kopiran sa YubiKey ključa u ostavu.</string>
+    <string name="p_ndef_set_password">Lozinka je uspešno kopirana sa YubiKey ključa u ostavu.</string>
+    <string name="p_ndef_parse_failure">Nije uspelo parsiranje OTP koda sa YubiKey ključa.</string>
+    <string name="p_ndef_set_clip_failure">Prilikom pokušaja kopiranja OTP koda sa YubiKey ključa nije moglo da se pristupi ostavi.</string>
+</resources>

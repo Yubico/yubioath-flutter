@@ -581,7 +581,7 @@
     "l_ready_to_use": "Sẵn sàng sử dụng",
     "l_register_sk_on_websites": "Đăng ký làm Security Key trên các trang web",
     "l_no_discoverable_accounts": "Không có mã bảo mật đã lưu",
-    "p_non_passkeys_note": "Có thể có thông tin đăng nhập không phải là mã bảo mật, nhưng không thể được liệt kê.",
+    "p_non_passkeys_note": null,
     "s_delete_passkey": "Xóa mã bảo mật",
     "q_delete_passkey": null,
     "l_delete_passkey_desc": "Xóa mã bảo mật khỏi YubiKey",

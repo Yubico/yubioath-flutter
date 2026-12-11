@@ -581,7 +581,7 @@
     "l_ready_to_use": "使用可能",
     "l_register_sk_on_websites": "ウェブサイトサイトでセキュリティキーとして登録してください",
     "l_no_discoverable_accounts": "パスキーは保存されていません",
-    "p_non_passkeys_note": "パスキー以外の資格情報が存在する可能性がありますが、一覧には表示されません。",
+    "p_non_passkeys_note": null,
     "s_delete_passkey": "パスキーを削除",
     "q_delete_passkey": "パスキーを削除しますか？",
     "l_delete_passkey_desc": "YubiKey からパスキーを削除します",

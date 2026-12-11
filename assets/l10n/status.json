@@ -3,6 +3,10 @@
     "translated": 100,
     "proofread": 100
   },
+  "be": {
+    "translated": 100,
+    "proofread": 0
+  },
   "bg": {
     "translated": 100,
     "proofread": 0
@@ -13,26 +17,26 @@
   },
   "de": {
     "translated": 100,
-    "proofread": 98
+    "proofread": 96
   },
   "el": {
-    "translated": 98,
+    "translated": 97,
     "proofread": 0
   },
   "es": {
-    "translated": 92,
-    "proofread": 92
+    "translated": 91,
+    "proofread": 91
   },
   "fr": {
-    "translated": 98,
-    "proofread": 87
+    "translated": 97,
+    "proofread": 85
   },
   "he": {
-    "translated": 100,
+    "translated": 98,
     "proofread": 0
   },
   "hu": {
-    "translated": 100,
+    "translated": 98,
     "proofread": 0
   },
   "it": {
@@ -40,31 +44,39 @@
     "proofread": 100
   },
   "ja": {
-    "translated": 98,
-    "proofread": 63
+    "translated": 97,
+    "proofread": 62
+  },
+  "ko": {
+    "translated": 100,
+    "proofread": 0
   },
   "nl": {
     "translated": 100,
     "proofread": 0
   },
   "pl": {
-    "translated": 100,
-    "proofread": 99
+    "translated": 99,
+    "proofread": 98
   },
   "pt": {
-    "translated": 99,
+    "translated": 100,
     "proofread": 0
   },
   "ru": {
-    "translated": 99,
-    "proofread": 52
+    "translated": 98,
+    "proofread": 51
   },
   "sk": {
     "translated": 100,
     "proofread": 100
   },
+  "sr": {
+    "translated": 100,
+    "proofread": 0
+  },
   "sv": {
-    "translated": 98,
+    "translated": 97,
     "proofread": 12
   },
   "th": {
@@ -72,23 +84,23 @@
     "proofread": 0
   },
   "tr": {
-    "translated": 98,
+    "translated": 97,
     "proofread": 0
   },
   "uk": {
-    "translated": 98,
+    "translated": 97,
     "proofread": 0
   },
   "vi": {
-    "translated": 79,
+    "translated": 78,
     "proofread": 0
   },
   "zh": {
-    "translated": 98,
+    "translated": 100,
     "proofread": 0
   },
   "zh_TW": {
-    "translated": 98,
+    "translated": 100,
     "proofread": 0
   }
 }

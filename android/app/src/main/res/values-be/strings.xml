@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="p_ndef_set_otp">Код OTP паспяхова скапіяваны з YubiKey у буфер абмену.</string>
+    <string name="p_ndef_set_password">Пароль паспяхова скапіраваны з YubiKey у буфер абмену.</string>
+    <string name="p_ndef_parse_failure">Не ўдалося прааналізаваць код OTP з YubiKey.</string>
+    <string name="p_ndef_set_clip_failure">Не ўдалося атрымаць доступ да буфера абмену пры спробе скапіяваць OTP-код з YubiKey.</string>
+</resources>

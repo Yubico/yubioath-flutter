@@ -581,7 +581,7 @@
     "l_ready_to_use": "Prête à l'emploi",
     "l_register_sk_on_websites": "Enregistrer comme clé de sécurité sur le Web",
     "l_no_discoverable_accounts": "Pas de passkeys enregistrées",
-    "p_non_passkeys_note": "Des identifiants non-passkey peuvent exister, mais ne peuvent pas être listés.",
+    "p_non_passkeys_note": null,
     "s_delete_passkey": "Supprimer passkey",
     "q_delete_passkey": "Supprimer la clé d'accès ?",
     "l_delete_passkey_desc": "Supprimer passkey de la YubiKey",

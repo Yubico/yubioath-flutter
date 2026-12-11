@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="p_ndef_set_otp">YubiKey에서 클립보드에 OTP 코드를 성공적으로 복사했습니다.</string>
+    <string name="p_ndef_set_password">YubiKey에서 클립보드에 비밀번호를 성공적으로 복사했습니다.</string>
+    <string name="p_ndef_parse_failure">YubiKey에서 OTP 코드를 해석하지 못했습니다.</string>
+    <string name="p_ndef_set_clip_failure">YubiKey에서 OTP 코드를 복사하려고 시도했지만 클립보드에 접근하지 못했습니다.</string>
+</resources>

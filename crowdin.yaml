@@ -59,7 +59,10 @@ files: [
         "pt-BR": "pt",
         "hu": "hu",
         "bg": "bg",
-        "he": "he"
+        "he": "he",
+        "be": "be",
+        "ko": "ko",
+        "sr-CS": "sr"
       }
     }
 
