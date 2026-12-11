@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 
-#  Copyright (C) 2023-2026 Yubico.
+#  Copyright (C) 2023 Yubico.
 #
 #  Licensed under the Apache License, Version 2.0 (the "License");
 #  you may not use this file except in compliance with the License.
@@ -44,10 +44,6 @@ def get_lang_file_dir(lang, region):
     """Return path of Android resource directory for lang."""
     if lang == "en" and region is None:
         return "android/app/src/main/res/values"
-
-    if region and len(region) == 4:
-        # A script subtag, such as sr_Latn, needs the BCP 47 qualifier form.
-        return f"android/app/src/main/res/values-b+{lang}+{region}"
 
     suffix = f"-{lang}"
     if region:
