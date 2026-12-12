@@ -121,7 +121,9 @@ class _RenameAccountDialogState extends ConsumerState<RenameAccountDialog> {
     final name = _nameController.text.trim();
 
     final didChange = (widget.issuer ?? '') != issuer || widget.name != name;
-    final isUnique = !widget.existing.contains((issuer, name)) || !didChange;
+    final isUnique =
+        !widget.existing.any((e) => (e.$1 ?? '') == issuer && e.$2 == name) ||
+        !didChange;
     final nameNotEmpty = name.isNotEmpty;
     final issuerNoColon = !_issuerController.text.contains(':');
 
