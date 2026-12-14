@@ -77,10 +77,9 @@ jobs:
           cargo build --locked --release --manifest-path yubikey-manager\Cargo.toml -p ykman-svc
           Copy-Item yubikey-manager\target\release\ykman-svc.exe build\windows\ykman-svc.exe
 
-      # Some windows-11-arm images lack unzip in Git Bash, which flutter-action
+      # Some windows-11 images lack unzip in Git Bash, which flutter-action
       # needs to extract the SDK on a cache miss. Use Windows' bsdtar instead.
       - name: Provide unzip for flutter-action
-        if: matrix.arch == 'arm64'
         shell: bash
         run: |
           if command -v unzip >/dev/null 2>&1; then
