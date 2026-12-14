@@ -1,4 +1,4 @@
-* Version 7.5.2
+* Version 7.5.2 (2026-12-14)
  ** Add Belarusian, Korean and Serbian translations.
  ** OATH: Fix a locked YubiKey still showing as unlocked after the app was idle, with no way to enter the password.
  ** OATH: Show the unlock form when adding one or more accounts to a locked YubiKey, and hide Save until it is unlocked.
