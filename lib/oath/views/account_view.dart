@@ -94,6 +94,11 @@ class _AccountViewState extends ConsumerState<AccountView> {
     );
 
     final openIntent = OpenIntent<OathCredential>(widget.credential);
+    // Clicking the code chip copies the code (calculating it first if needed),
+    // falling back to opening the account when clipboard access is disabled.
+    final Intent codeIntent = hasFeature(features.accountsClipboard)
+        ? CopyIntent<OathCredential>(credential)
+        : openIntent;
     final buttonStyle = FilledButton.styleFrom(
       backgroundColor: Theme.of(context).hoverColor,
       elevation: 0,
@@ -117,11 +122,11 @@ class _AccountViewState extends ConsumerState<AccountView> {
               icon: helper.buildCodeIcon(),
               label: helper.buildCodeLabel(),
               style: buttonStyle,
-              onPressed: Actions.handler(context, openIntent),
+              onPressed: Actions.handler(context, codeIntent),
             )
           : FilledButton.tonal(
               style: buttonStyle,
-              onPressed: Actions.handler(context, openIntent),
+              onPressed: Actions.handler(context, codeIntent),
               child: helper.buildCodeIcon(),
             ),
       tapIntent: isDesktop && !widget.expanded ? null : openIntent,
@@ -208,14 +213,14 @@ class _AccountViewState extends ConsumerState<AccountView> {
                                   style: buttonStyle,
                                   onPressed: Actions.handler(
                                     context,
-                                    openIntent,
+                                    codeIntent,
                                   ),
                                 )
                               : FilledButton.tonal(
                                   style: buttonStyle,
                                   onPressed: Actions.handler(
                                     context,
-                                    openIntent,
+                                    codeIntent,
                                   ),
                                   child: helper.buildCodeIcon(),
                                 ),
