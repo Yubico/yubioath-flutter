@@ -149,7 +149,7 @@ dependencies {
     // Lifecycle
     implementation 'androidx.lifecycle:lifecycle-viewmodel-ktx:2.11.1'
 
-    implementation "androidx.core:core-ktx:1.19.1"
+    implementation "androidx.core:core-ktx:1.20.0"
     implementation 'androidx.fragment:fragment-ktx:1.9.1'
     implementation 'androidx.preference:preference-ktx:1.2.1'
 
