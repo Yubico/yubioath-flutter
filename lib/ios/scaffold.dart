@@ -18,7 +18,9 @@ import '../home/views/home_screen.dart';
 import '../management/models.dart';
 import '../oath/state.dart';
 import '../oath/views/oath_screen.dart';
+import '../piv/views/piv_screen.dart';
 import 'oath/state.dart';
+import 'piv/state.dart';
 import 'state.dart';
 
 final _log = Logger('ios.scaffold');
@@ -57,15 +59,19 @@ class IOSScaffoldPage extends ConsumerWidget {
       }
     }
 
-    if (section == Section.home || section == Section.accounts) {
+    if (section == Section.home ||
+        section == Section.accounts ||
+        section == Section.certificates) {
       final node = ref.watch(currentDeviceProvider);
       if (node != null) {
         return ref
             .watch(currentDeviceDataProvider)
             .when(
-              data: (data) => section == Section.home
-                  ? HomeScreen(data, onRefresh: scanNfc)
-                  : _IosAccountsScreen(data),
+              data: (data) => switch (section) {
+                Section.home => HomeScreen(data, onRefresh: scanNfc),
+                Section.certificates => _IosCertificatesScreen(data),
+                _ => _IosAccountsScreen(data),
+              },
               loading: () => DeviceErrorScreen(node),
               error: (error, _) => DeviceErrorScreen(node, error: error),
             );
@@ -178,5 +184,73 @@ class _IosAccountsScreen extends ConsumerWidget {
     }
 
     return OathScreen(devicePath, onRefresh: refresh);
+  }
+}
+
+/// Certificates for the displayed YubiKey. Over NFC, PIV is only read when the
+/// user pulls to scan.
+class _IosCertificatesScreen extends ConsumerWidget {
+  final YubiKeyData data;
+
+  const _IosCertificatesScreen(this.data);
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final devicePath = data.node.path;
+    final status = ref.watch(iosPivSessionStatusProvider(devicePath));
+    final isNfc = data.node.transport == Transport.nfc;
+
+    Future<void> refresh() async {
+      try {
+        await refreshIosPiv(ref, devicePath);
+      } on CancellationException {
+        // Closing the NFC sheet keeps the current certificates.
+      } on Exception catch (error, stack) {
+        _log.warning('PIV refresh failed', error, stack);
+        if (context.mounted) {
+          showExceptionMessage(context, error);
+        }
+      }
+    }
+
+    if (isNfc && !ref.watch(iosPivNfcReadRequestedProvider(devicePath))) {
+      return MessagePage(
+        onRefresh: refresh,
+        title: l10n.s_certificates,
+        capabilities: const [Capability.piv],
+        centered: true,
+        delayedContent: false,
+        graphic: Image.asset(
+          'assets/graphics/no-key.png',
+          filterQuality: .medium,
+          scale: 2,
+          color: Theme.of(context).colorScheme.primary,
+        ),
+        header: l10n.s_nfc_tap_your_yubikey,
+      );
+    }
+
+    final error = status.asError?.error;
+    if (error != null && !status.hasValue) {
+      return MessagePage(
+        onRefresh: refresh,
+        title: l10n.s_certificates,
+        capabilities: const [Capability.piv],
+        centered: true,
+        delayedContent: false,
+        graphic: Icon(
+          Symbols.error,
+          size: 96,
+          color: Theme.of(context).colorScheme.error,
+        ),
+        header: l10n.l_error_occurred,
+        message: error is PlatformException
+            ? error.message ?? error.code
+            : error.toString(),
+      );
+    }
+
+    return PivScreen(data);
   }
 }

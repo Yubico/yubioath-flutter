@@ -352,11 +352,21 @@ class _ResetDialogState extends ConsumerState<ResetDialog> {
                       setState(() {
                         _resetting = true;
                       });
-                      await ref
-                          .read(
-                            pivStateProvider(widget.data.node.path).notifier,
-                          )
-                          .reset();
+                      try {
+                        await ref
+                            .read(
+                              pivStateProvider(widget.data.node.path).notifier,
+                            )
+                            .reset();
+                      } on Exception catch (error) {
+                        if (!isIOS) rethrow;
+                        if (!context.mounted) return;
+                        setState(() => _resetting = false);
+                        if (error is! CancellationException) {
+                          showExceptionMessage(context, error);
+                        }
+                        return;
+                      }
 
                       // Show dismissed banner upon reset
                       ref

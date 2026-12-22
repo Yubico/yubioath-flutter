@@ -182,12 +182,12 @@ class PivActions extends ConsumerWidget {
                       fileName: fileName,
                       allowedExtensions: [fileExt],
                       type: FileType.custom,
-                      bytes: isAndroid
+                      bytes: isAndroid || isIOS
                           ? Uint8List.fromList(utf8.encode(data!))
                           : null,
                       lockParentWindow: true,
                     );
-                    if (!isAndroid && filePath != null) {
+                    if (!isAndroid && !isIOS && filePath != null) {
                       // Windows only: Append extension if missing
                       if (Platform.isWindows &&
                           !filePath.toLowerCase().endsWith('.$fileExt')) {
@@ -289,7 +289,7 @@ class PivActions extends ConsumerWidget {
                   fileName: '$typeName-${intent.slot.slot.hexId}.$fileExt',
                   allowedExtensions: [fileExt],
                   type: FileType.custom,
-                  bytes: isAndroid
+                  bytes: isAndroid || isIOS
                       ? Uint8List.fromList(utf8.encode(data))
                       : null,
                   lockParentWindow: true,
@@ -300,7 +300,7 @@ class PivActions extends ConsumerWidget {
                 return false;
               }
 
-              if (!isAndroid) {
+              if (!isAndroid && !isIOS) {
                 // Windows only: Append extension if missing
                 if (Platform.isWindows &&
                     !filePath.toLowerCase().endsWith('.$fileExt')) {

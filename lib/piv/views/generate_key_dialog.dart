@@ -392,10 +392,14 @@ class _GenerateKeyDialogState extends ConsumerState<GenerateKeyDialog> {
                                   ),
                                 ),
                               ),
-                              if (Platform.isAndroid &&
-                                  ref
-                                          .watch(attachedDevicesProvider)
-                                          .firstOrNull
+                              if ((Platform.isAndroid || Platform.isIOS) &&
+                                  (Platform.isIOS
+                                              ? ref.watch(currentDeviceProvider)
+                                              : ref
+                                                    .watch(
+                                                      attachedDevicesProvider,
+                                                    )
+                                                    .firstOrNull)
                                           ?.transport !=
                                       Transport.usb &&
                                   [
