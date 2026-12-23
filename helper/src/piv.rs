@@ -547,23 +547,9 @@ fn handle_pin_error(e: PivError) -> RpcError {
 
 /// Generate and write a new CHUID to the device.
 fn generate_chuid(session: &mut PivSession<impl SmartCardConnection>) -> Result<(), RpcError> {
-    let mut chuid = Vec::new();
-    chuid.extend_from_slice(&[0x30, 0x19]);
-    chuid.extend_from_slice(&[0x9E; 25]);
-    chuid.push(0x34);
-    chuid.push(0x10);
-    let mut guid = [0u8; 16];
-    getrandom::fill(&mut guid).map_err(|e| RpcError::new("rng-error", format!("{e}")))?;
-    guid[6] = (guid[6] & 0x0f) | 0x40;
-    guid[8] = (guid[8] & 0x3f) | 0x80;
-    chuid.extend_from_slice(&guid);
-    chuid.push(0x35);
-    chuid.push(0x08);
-    chuid.extend_from_slice(b"20301231");
-    chuid.push(0x3E);
-    chuid.push(0x00);
-    chuid.push(0xFE);
-    chuid.push(0x00);
+    let chuid = yubikit::piv_util::generate_chuid()
+        .map_err(|e| RpcError::new("rng-error", format!("{e}")))?
+        .to_bytes();
 
     session
         .put_object(ObjectId::Chuid, Some(&chuid))
@@ -2026,6 +2012,43 @@ mod tests {
         node._call_action("verify_pin", &json!({"pin": "123456"}))
             .unwrap();
         assert_eq!(node.get_data()["pin_attempts"], 3);
+    }
+
+    #[test]
+    fn certificate_changes_write_a_non_federal_fasc_n() {
+        let (node, state) = node(3);
+        let mut slot = SlotNode::new(
+            node.session.clone(),
+            node.pin_attempts.clone(),
+            Slot::Authentication,
+        );
+        slot.call_action(
+            "delete",
+            &json!({"delete_cert": true}),
+            &|_, _| {},
+            &AtomicBool::new(false),
+        )
+        .unwrap();
+
+        let state = state.lock().unwrap();
+        let apdu = state
+            .sent
+            .iter()
+            .find(|apdu| {
+                apdu[1] == 0xdb
+                    && apdu
+                        .windows(5)
+                        .any(|id| id == [0x5c, 0x03, 0x5f, 0xc1, 0x02])
+            })
+            .expect("CHUID must be written");
+        let start = apdu
+            .windows(2)
+            .position(|tag| tag == [0x30, 0x19])
+            .expect("CHUID must contain a FASC-N");
+        assert_eq!(
+            hex::encode(&apdu[start + 2..start + 27]),
+            "d4e739da739ced39ce739d836858210842108421c84210c3eb"
+        );
     }
 
     #[test]
