@@ -72,7 +72,7 @@ jobs:
 
     - name: Install Rust toolchain
       if: steps.cache-helper.outputs.cache-hit != 'true'
-      uses: actions-rust-lang/setup-rust-toolchain@a188e68d0fd2bd36ad51dccb2b07ba6e75105f30 # v2.0.1
+      uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
       with:
         toolchain: stable
         build-warnings: ""
@@ -83,7 +83,7 @@ jobs:
 
     - name: Install cargo-about
       if: steps.cache-helper.outputs.cache-hit != 'true'
-      uses: taiki-e/install-action@073e1fd0bc889c9aee68dbaaa927cde1b5653a83 # v2.90.11
+      uses: taiki-e/install-action@501bf3595e5fdb7b77ce4ef5d2296dfecfe6602c # v2.91.3
       with:
         tool: cargo-about@0.9.2
         fallback: none
@@ -98,7 +98,7 @@ jobs:
       run: |
         ${{ matrix.sudo }} apt-get install -qq unzip clang cmake ninja-build pkg-config libgtk-3-dev libx11-dev libxi-dev jq lld
 
-    - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
+    - uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
       with:
         channel: ${{ matrix.channel }}
         flutter-version: ${{ env.FLUTTER }}
@@ -150,7 +150,7 @@ jobs:
         sudo apt-get install -qq libpcsclite-dev libudev-dev libdbus-1-dev build-essential cmake pkg-config libssl-dev
 
     - name: Install Rust toolchain
-      uses: actions-rust-lang/setup-rust-toolchain@a188e68d0fd2bd36ad51dccb2b07ba6e75105f30 # v2.0.1
+      uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
       with:
         toolchain: stable
         components: clippy,rustfmt
