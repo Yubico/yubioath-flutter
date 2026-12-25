@@ -17,8 +17,10 @@
 import 'package:flutter/material.dart';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:logging/logging.dart';
 import 'package:material_symbols_icons/symbols.dart';
 
+import '../../app/logging.dart';
 import '../../app/message.dart';
 import '../../app/models.dart';
 import '../../app/state.dart';
@@ -32,6 +34,8 @@ import '../../widgets/visibility_toggle_button.dart';
 import '../keys.dart' as keys;
 import '../models.dart';
 import '../state.dart';
+
+final _log = Logger('oath.view.manage_password_dialog');
 
 class ManagePasswordDialog extends ConsumerStatefulWidget {
   final DevicePath path;
@@ -137,7 +141,18 @@ class _ManagePasswordDialogState extends ConsumerState<ManagePasswordDialog> {
       }
     } on CancellationException catch (_) {
       // ignored
+    } catch (e) {
+      _showFailure('Failed to set OATH password', e);
     }
+  }
+
+  void _showFailure(String logMessage, Object error) {
+    _log.error(logMessage, error);
+    if (!mounted) return;
+    showMessage(
+      context,
+      AppLocalizations.of(context).p_operation_failed_try_again,
+    );
   }
 
   @override
@@ -227,39 +242,49 @@ class _ManagePasswordDialogState extends ConsumerState<ManagePasswordDialog> {
                                   }
                                   _removeFocus();
 
-                                  final result = await ref
-                                      .read(
-                                        oathStateProvider(widget.path).notifier,
-                                      )
-                                      .unsetPassword(
-                                        _currentPasswordController.text,
-                                      );
-                                  if (result) {
-                                    if (mounted) {
-                                      await ref.read(withContextProvider)((
-                                        context,
-                                      ) async {
-                                        Navigator.of(context).pop();
-                                        showMessage(
-                                          context,
-                                          l10n.s_password_removed,
+                                  try {
+                                    final result = await ref
+                                        .read(
+                                          oathStateProvider(widget.path)
+                                              .notifier,
+                                        )
+                                        .unsetPassword(
+                                          _currentPasswordController.text,
                                         );
+                                    if (result) {
+                                      if (mounted) {
+                                        await ref.read(withContextProvider)((
+                                          context,
+                                        ) async {
+                                          Navigator.of(context).pop();
+                                          showMessage(
+                                            context,
+                                            l10n.s_password_removed,
+                                          );
+                                        });
+                                      }
+                                    } else {
+                                      _currentPasswordController
+                                          .selection = TextSelection(
+                                        baseOffset: 0,
+                                        extentOffset: _currentPasswordController
+                                            .text
+                                            .length,
+                                      );
+                                      _currentPasswordFocus.requestFocus();
+                                      setState(() {
+                                        _currentIsWrong = true;
+                                        _currentPasswordError =
+                                            l10n.p_wrong_password;
                                       });
                                     }
-                                  } else {
-                                    _currentPasswordController
-                                        .selection = TextSelection(
-                                      baseOffset: 0,
-                                      extentOffset: _currentPasswordController
-                                          .text
-                                          .length,
+                                  } on CancellationException catch (_) {
+                                    // ignored
+                                  } catch (e) {
+                                    _showFailure(
+                                      'Failed to remove OATH password',
+                                      e,
                                     );
-                                    _currentPasswordFocus.requestFocus();
-                                    setState(() {
-                                      _currentIsWrong = true;
-                                      _currentPasswordError =
-                                          l10n.p_wrong_password;
-                                    });
                                   }
                                 },
                                 child: Text(l10n.s_remove_password),
