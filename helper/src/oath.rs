@@ -4,10 +4,12 @@ use std::sync::atomic::AtomicBool;
 use serde_json::{Value, json};
 
 use yubikit::oath::{
-    Code, Credential, CredentialData, HashAlgorithm, OathAccessKey, OathSession, OathType,
+    Code, Credential, CredentialData, HashAlgorithm, OathAccessKey, OathError, OathSession,
+    OathType,
 };
 use yubikit::smartcard::ScpKeyParams;
 use yubikit::smartcard::SmartCardConnection;
+use yubikit::smartcard::{SmartCardError, Sw};
 
 use crate::appdata::AppData;
 use crate::connection::SharedConn;
@@ -47,6 +49,15 @@ impl OathGlobalState {
         }
         self.keystore_state == SecretStore::Allowed
     }
+}
+
+/// Whether the YubiKey rejected the access key, as opposed to any other failure.
+fn is_wrong_key(error: &OathError) -> bool {
+    matches!(
+        error,
+        OathError::Connection(SmartCardError::Apdu { sw, .. })
+            if *sw == Sw::IncorrectParameters as u16
+    )
 }
 
 pub struct OathNode {
@@ -114,7 +125,9 @@ impl OathNode {
                         }
                         Err(e) => {
                             log::warn!("Auto-unlock failed: {e}");
-                            let _ = state.keys.remove(&device_id);
+                            if is_wrong_key(&e) {
+                                let _ = state.keys.remove(&device_id);
+                            }
                         }
                     }
                 }
@@ -354,7 +367,8 @@ impl OathNode {
                             self.set_key_verifier(&access_key_bytes);
                             true
                         }
-                        Err(_) => false,
+                        Err(e) if is_wrong_key(&e) => false,
+                        Err(e) => return Err(RpcError::new("device-error", format!("{e}"))),
                     }
                 } else if let Some((salt, digest)) = &self.key_verifier {
                     use hmac::{Hmac, KeyInit, Mac};
@@ -1017,6 +1031,76 @@ mod tests {
             None,
         )
         .unwrap()
+    }
+
+    type ApduResult = Result<(Vec<u8>, u16), SmartCardError>;
+
+    struct LockedConnection {
+        validate: fn() -> ApduResult,
+    }
+
+    impl Connection for LockedConnection {
+        type Error = SmartCardError;
+
+        fn close(&mut self) {}
+    }
+
+    impl SmartCardConnection for LockedConnection {
+        fn transport(&self) -> Transport {
+            Transport::Usb
+        }
+
+        fn send_and_receive(&mut self, apdu: &[u8]) -> ApduResult {
+            match apdu[1] {
+                0xa4 => Ok((
+                    vec![
+                        0x79, 3, 5, 4, 3, 0x71, 1, 1, 0x74, 8, 1, 2, 3, 4, 5, 6, 7, 8,
+                    ],
+                    0x9000,
+                )),
+                0xa3 => (self.validate)(),
+                _ => panic!("Unexpected APDU: {apdu:x?}"),
+            }
+        }
+    }
+
+    fn validate_locked(validate: fn() -> ApduResult) -> Result<RpcResponse, RpcError> {
+        OathNode::new(
+            Box::new(LockedConnection { validate }),
+            Arc::new(Mutex::new(None)),
+            None,
+        )
+        .unwrap()
+        .call_action_inner(
+            "validate",
+            &json!({"key": hex::encode(b"0123456789abcdef")}),
+        )
+    }
+
+    fn card_reset() -> SmartCardError {
+        SmartCardError::Transport(Box::new(std::io::Error::other("card reset")))
+    }
+
+    #[test]
+    fn validate_reports_a_rejected_key_as_invalid() {
+        let response = validate_locked(|| Ok((vec![], 0x6a80))).unwrap();
+        assert_eq!(response.body, json!({"valid": false, "remembered": false}));
+    }
+
+    #[test]
+    fn validate_reports_other_failures_as_errors() {
+        for (validate, message) in [
+            ((|| Err(card_reset())) as fn() -> ApduResult, "card reset"),
+            (|| Ok((vec![], 0x6d00)), "6D00"),
+        ] {
+            match validate_locked(validate) {
+                Ok(response) => panic!("reported as {}", response.body),
+                Err(error) => {
+                    assert_eq!(error.status, "device-error");
+                    assert!(error.message.contains(message), "{}", error.message);
+                }
+            }
+        }
     }
 
     #[test]
