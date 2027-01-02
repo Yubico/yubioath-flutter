@@ -241,44 +241,48 @@ fn info_to_json(info: &Info) -> Value {
 macro_rules! with_ctap2 {
     ($fido_conn:expr, |$session:ident| $body:expr) => {
         match $fido_conn {
-            FidoConn::Hid { conn, shared } => {
-                match conn.take().or_else(|| shared.lock().unwrap().take()) {
+            FidoConn::Hid(conn) => {
+                let c = conn.lock().unwrap().take();
+                match c {
                     None => Err(RpcError::new("connection-error", "Connection in use")),
                     Some(c) => match CtapSession::new_fido(c) {
                         Err((e, c)) => {
-                            *conn = Some(c);
+                            *conn.lock().unwrap() = Some(c);
                             Err(RpcError::new("device-error", format!("{e}")))
                         }
                         Ok(ctap) => match Ctap2Session::new(ctap) {
                             Err((e, s)) => {
-                                *conn = Some(s.into_connection());
+                                *conn.lock().unwrap() = Some(s.into_connection());
                                 Err(RpcError::new("device-error", format!("{e}")))
                             }
-                            Ok($session) => {
+                            #[allow(unused_mut)]
+                            Ok(mut $session) => {
                                 let (result, returned_c) = { $body };
-                                *conn = Some(returned_c);
+                                *conn.lock().unwrap() = Some(returned_c);
                                 result
                             }
                         },
                     },
                 }
             }
-            FidoConn::SmartCard { conn, shared } => {
-                match conn.take().or_else(|| shared.lock().unwrap().take()) {
+            FidoConn::SmartCard(conn) => {
+                let c = conn.lock().unwrap().take();
+                match c {
                     None => Err(RpcError::new("connection-error", "Connection in use")),
                     Some(c) => match CtapSession::new(c) {
                         Err((e, c)) => {
-                            *conn = Some(c);
+                            *conn.lock().unwrap() = Some(c);
                             Err(RpcError::new("device-error", format!("{e}")))
                         }
                         Ok(ctap) => match Ctap2Session::new(ctap) {
                             Err((e, s)) => {
-                                *conn = Some(s.into_connection());
+                                *conn.lock().unwrap() = Some(s.into_connection());
                                 Err(RpcError::new("device-error", format!("{e}")))
                             }
-                            Ok($session) => {
+                            #[allow(unused_mut)]
+                            Ok(mut $session) => {
                                 let (result, returned_c) = { $body };
-                                *conn = Some(returned_c);
+                                *conn.lock().unwrap() = Some(returned_c);
                                 result
                             }
                         },
@@ -292,54 +296,7 @@ macro_rules! with_ctap2 {
 /// Same as `with_ctap2!` but for `FidoDeviceType`.
 macro_rules! with_ctap2_dev {
     ($device_type:expr, |$session:ident| $body:expr) => {
-        match $device_type {
-            FidoDeviceType::Hid { conn, shared } => {
-                match conn.take().or_else(|| shared.lock().unwrap().take()) {
-                    None => Err(RpcError::new("connection-error", "Connection in use")),
-                    Some(c) => match CtapSession::new_fido(c) {
-                        Err((e, c)) => {
-                            *conn = Some(c);
-                            Err(RpcError::new("device-error", format!("{e}")))
-                        }
-                        Ok(ctap) => match Ctap2Session::new(ctap) {
-                            Err((e, s)) => {
-                                *conn = Some(s.into_connection());
-                                Err(RpcError::new("device-error", format!("{e}")))
-                            }
-                            #[allow(unused_mut)]
-                            Ok(mut $session) => {
-                                let (result, returned_c) = { $body };
-                                *conn = Some(returned_c);
-                                result
-                            }
-                        },
-                    },
-                }
-            }
-            FidoDeviceType::SmartCard { conn, shared } => {
-                match conn.take().or_else(|| shared.lock().unwrap().take()) {
-                    None => Err(RpcError::new("connection-error", "Connection in use")),
-                    Some(c) => match CtapSession::new(c) {
-                        Err((e, c)) => {
-                            *conn = Some(c);
-                            Err(RpcError::new("device-error", format!("{e}")))
-                        }
-                        Ok(ctap) => match Ctap2Session::new(ctap) {
-                            Err((e, s)) => {
-                                *conn = Some(s.into_connection());
-                                Err(RpcError::new("device-error", format!("{e}")))
-                            }
-                            #[allow(unused_mut)]
-                            Ok(mut $session) => {
-                                let (result, returned_c) = { $body };
-                                *conn = Some(returned_c);
-                                result
-                            }
-                        },
-                    },
-                }
-            }
-        }
+        with_ctap2!($device_type.fido_conn(), |$session| $body)
     };
 }
 
@@ -359,13 +316,22 @@ pub struct Ctap2Node {
 
 enum FidoDeviceType {
     Hid {
-        conn: Option<Box<dyn FidoConnection + Send>>,
+        conn: SharedConn<Box<dyn FidoConnection + Send>>,
         shared: SharedConn<Box<dyn FidoConnection + Send>>,
     },
     SmartCard {
-        conn: Option<Box<dyn SmartCardConnection + Send>>,
+        conn: SharedConn<Box<dyn SmartCardConnection + Send>>,
         shared: SharedConn<Box<dyn SmartCardConnection + Send>>,
     },
+}
+
+impl FidoDeviceType {
+    fn fido_conn(&self) -> FidoConn {
+        match self {
+            Self::Hid { conn, .. } => FidoConn::Hid(conn.clone()),
+            Self::SmartCard { conn, .. } => FidoConn::SmartCard(conn.clone()),
+        }
+    }
 }
 
 impl Ctap2Node {
@@ -376,7 +342,7 @@ impl Ctap2Node {
     ) -> Result<Self, RpcError> {
         let mut node = Self {
             device_type: FidoDeviceType::Hid {
-                conn: Some(conn),
+                conn: Arc::new(StdMutex::new(Some(conn))),
                 shared,
             },
             device,
@@ -388,9 +354,12 @@ impl Ctap2Node {
             cached_data: json!({}),
             token_fresh: false,
         };
-        if let Err(e) = node.refresh_data() {
-            node.close();
-            return Err(e);
+        match node.refresh_data() {
+            Ok(info) => node.load_ppuat(&info),
+            Err(e) => {
+                node.close();
+                return Err(e);
+            }
         }
         Ok(node)
     }
@@ -406,7 +375,7 @@ impl Ctap2Node {
             .unwrap_or(Transport::Usb);
         let mut node = Self {
             device_type: FidoDeviceType::SmartCard {
-                conn: Some(conn),
+                conn: Arc::new(StdMutex::new(Some(conn))),
                 shared,
             },
             device,
@@ -418,9 +387,12 @@ impl Ctap2Node {
             cached_data: json!({}),
             token_fresh: false,
         };
-        if let Err(e) = node.refresh_data() {
-            node.close();
-            return Err(e);
+        match node.refresh_data() {
+            Ok(info) => node.load_ppuat(&info),
+            Err(e) => {
+                node.close();
+                return Err(e);
+            }
         }
         Ok(node)
     }
@@ -476,7 +448,7 @@ impl Ctap2Node {
         self.ident = None;
     }
 
-    fn refresh_data(&mut self) -> Result<(), RpcError> {
+    fn refresh_data(&mut self) -> Result<Info, RpcError> {
         let data: Result<(Value, Info), RpcError> =
             with_ctap2_dev!(&mut self.device_type, |ctap2| {
                 match ctap2.get_info() {
@@ -528,21 +500,17 @@ impl Ctap2Node {
             });
         let (d, info) = data?;
         self.cached_data = d;
-        // Try to load a stored PPUAT on first refresh (construction).
-        if self.ppuat.is_none() {
-            self.load_ppuat(&info);
-        }
-        Ok(())
+        Ok(info)
     }
 
     fn do_reset(&mut self, signal: SignalFn, cancel: &AtomicBool) -> Result<RpcResponse, RpcError> {
         // Drop existing connection
         match &mut self.device_type {
             FidoDeviceType::Hid { conn, .. } => {
-                let _ = conn.take();
+                let _ = conn.lock().unwrap().take();
             }
             FidoDeviceType::SmartCard { conn, .. } => {
-                let _ = conn.take();
+                let _ = conn.lock().unwrap().take();
             }
         }
 
@@ -600,7 +568,7 @@ impl Ctap2Node {
                         RpcError::new("device-error", format!("{e}"))
                     });
 
-                *conn = Some(ctap2.into_session().into_connection());
+                *conn.lock().unwrap() = Some(ctap2.into_session().into_connection());
                 result?;
             }
             FidoDeviceType::SmartCard { conn, .. } => {
@@ -627,7 +595,7 @@ impl Ctap2Node {
                         RpcError::new("device-error", format!("{e}"))
                     });
 
-                *conn = Some(ctap2.into_session().into_connection());
+                *conn.lock().unwrap() = Some(ctap2.into_session().into_connection());
                 result?;
             }
         }
@@ -660,6 +628,11 @@ impl Ctap2Node {
 }
 
 impl RpcNode for Ctap2Node {
+    fn prepare_get(&mut self) -> Result<(), RpcError> {
+        self.refresh_data()?;
+        Ok(())
+    }
+
     fn get_data(&self) -> Value {
         let mut data = self.cached_data.clone();
         let has_token = self.pin_token.is_some();
@@ -759,12 +732,12 @@ impl RpcNode for Ctap2Node {
     fn close(&mut self) {
         match &mut self.device_type {
             FidoDeviceType::Hid { conn, shared } => {
-                if let Some(c) = conn.take() {
+                if let Some(c) = conn.lock().unwrap().take() {
                     *shared.lock().unwrap() = Some(c);
                 }
             }
             FidoDeviceType::SmartCard { conn, shared } => {
-                if let Some(c) = conn.take() {
+                if let Some(c) = conn.lock().unwrap().take() {
                     *shared.lock().unwrap() = Some(c);
                 }
             }
@@ -1036,6 +1009,7 @@ impl Ctap2Node {
                         }
                     }
                 })?;
+                self.refresh_data()?;
                 Ok(RpcResponse::new(json!({})))
             }
             "reset" => {
@@ -1063,36 +1037,11 @@ impl Ctap2Node {
                     .clone();
                 let protocol = self.pin_protocol.ok_or_else(RpcError::auth_required)?;
 
-                match &mut self.device_type {
-                    FidoDeviceType::Hid { conn, shared } => {
-                        let c = conn
-                            .take()
-                            .or_else(|| shared.lock().unwrap().take())
-                            .ok_or_else(|| {
-                                RpcError::new("connection-error", "Connection in use")
-                            })?;
-                        Ok(Box::new(CredentialsRpsNode::new_hid(
-                            c,
-                            shared.clone(),
-                            token,
-                            protocol,
-                        )?))
-                    }
-                    FidoDeviceType::SmartCard { conn, shared } => {
-                        let c = conn
-                            .take()
-                            .or_else(|| shared.lock().unwrap().take())
-                            .ok_or_else(|| {
-                                RpcError::new("connection-error", "Connection in use")
-                            })?;
-                        Ok(Box::new(CredentialsRpsNode::new_smartcard(
-                            c,
-                            shared.clone(),
-                            token,
-                            protocol,
-                        )?))
-                    }
-                }
+                Ok(Box::new(CredentialsRpsNode::new(
+                    self.device_type.fido_conn(),
+                    token,
+                    protocol,
+                )?))
             }
             "fingerprints" => {
                 let token = self
@@ -1102,36 +1051,11 @@ impl Ctap2Node {
                     .clone();
                 let protocol = self.pin_protocol.ok_or_else(RpcError::auth_required)?;
 
-                match &mut self.device_type {
-                    FidoDeviceType::Hid { conn, shared } => {
-                        let c = conn
-                            .take()
-                            .or_else(|| shared.lock().unwrap().take())
-                            .ok_or_else(|| {
-                                RpcError::new("connection-error", "Connection in use")
-                            })?;
-                        Ok(Box::new(FingerprintsNode::new_hid(
-                            c,
-                            shared.clone(),
-                            token,
-                            protocol,
-                        )?))
-                    }
-                    FidoDeviceType::SmartCard { conn, shared } => {
-                        let c = conn
-                            .take()
-                            .or_else(|| shared.lock().unwrap().take())
-                            .ok_or_else(|| {
-                                RpcError::new("connection-error", "Connection in use")
-                            })?;
-                        Ok(Box::new(FingerprintsNode::new_smartcard(
-                            c,
-                            shared.clone(),
-                            token,
-                            protocol,
-                        )?))
-                    }
-                }
+                Ok(Box::new(FingerprintsNode::new(
+                    self.device_type.fido_conn(),
+                    token,
+                    protocol,
+                )?))
             }
             _ => Err(RpcError::no_such_node(name)),
         }
@@ -1140,60 +1064,10 @@ impl Ctap2Node {
 
 // --- FidoConn ---
 
+#[derive(Clone)]
 enum FidoConn {
-    Hid {
-        conn: Option<Box<dyn FidoConnection + Send>>,
-        shared: SharedConn<Box<dyn FidoConnection + Send>>,
-    },
-    SmartCard {
-        conn: Option<Box<dyn SmartCardConnection + Send>>,
-        shared: SharedConn<Box<dyn SmartCardConnection + Send>>,
-    },
-}
-
-impl FidoConn {
-    fn take_for_child(&mut self) -> Result<Self, RpcError> {
-        // Keep the parent's transport and return channel when lending to a child.
-        match self {
-            FidoConn::Hid { conn, shared } => Ok(Self::Hid {
-                conn: Some(
-                    conn.take()
-                        .or_else(|| shared.lock().unwrap().take())
-                        .ok_or_else(|| RpcError::new("connection-error", "Connection in use"))?,
-                ),
-                shared: shared.clone(),
-            }),
-            FidoConn::SmartCard { conn, shared } => Ok(Self::SmartCard {
-                conn: Some(
-                    conn.take()
-                        .or_else(|| shared.lock().unwrap().take())
-                        .ok_or_else(|| RpcError::new("connection-error", "Connection in use"))?,
-                ),
-                shared: shared.clone(),
-            }),
-        }
-    }
-
-    fn close(&mut self) {
-        match self {
-            FidoConn::Hid { conn, shared } => {
-                if let Some(c) = conn.take() {
-                    *shared.lock().unwrap() = Some(c);
-                }
-            }
-            FidoConn::SmartCard { conn, shared } => {
-                if let Some(c) = conn.take() {
-                    *shared.lock().unwrap() = Some(c);
-                }
-            }
-        }
-    }
-}
-
-impl Drop for FidoConn {
-    fn drop(&mut self) {
-        self.close();
-    }
+    Hid(SharedConn<Box<dyn FidoConnection + Send>>),
+    SmartCard(SharedConn<Box<dyn SmartCardConnection + Send>>),
 }
 
 // --- CredentialsRpsNode ---
@@ -1207,37 +1081,9 @@ struct CredentialsRpsNode {
 }
 
 impl CredentialsRpsNode {
-    fn new_hid(
-        conn: Box<dyn FidoConnection + Send>,
-        shared: SharedConn<Box<dyn FidoConnection + Send>>,
-        token: Vec<u8>,
-        protocol: PinProtocol,
-    ) -> Result<Self, RpcError> {
+    fn new(fido_conn: FidoConn, token: Vec<u8>, protocol: PinProtocol) -> Result<Self, RpcError> {
         let mut node = Self {
-            fido_conn: FidoConn::Hid {
-                conn: Some(conn),
-                shared,
-            },
-            token,
-            protocol,
-            rps: BTreeMap::new(),
-            rp_hashes: BTreeMap::new(),
-        };
-        node.refresh()?;
-        Ok(node)
-    }
-
-    fn new_smartcard(
-        conn: Box<dyn SmartCardConnection + Send>,
-        shared: SharedConn<Box<dyn SmartCardConnection + Send>>,
-        token: Vec<u8>,
-        protocol: PinProtocol,
-    ) -> Result<Self, RpcError> {
-        let mut node = Self {
-            fido_conn: FidoConn::SmartCard {
-                conn: Some(conn),
-                shared,
-            },
+            fido_conn,
             token,
             protocol,
             rps: BTreeMap::new(),
@@ -1358,18 +1204,12 @@ impl RpcNode for CredentialsRpsNode {
             }
         })?;
 
-        let fido_conn = self.fido_conn.take_for_child()?;
-
         Ok(Box::new(CredentialsRpNode {
-            fido_conn,
+            fido_conn: self.fido_conn.clone(),
             token: self.token.clone(),
             protocol: self.protocol,
             creds,
         }))
-    }
-
-    fn close(&mut self) {
-        self.fido_conn.close();
     }
 }
 
@@ -1405,19 +1245,13 @@ impl RpcNode for CredentialsRpNode {
         let cred_data = self.creds.get(name).unwrap().clone();
         let cred_id_hex = name.to_string();
 
-        let fido_conn = self.fido_conn.take_for_child()?;
-
         Ok(Box::new(CredentialNode {
-            fido_conn,
+            fido_conn: self.fido_conn.clone(),
             token: self.token.clone(),
             protocol: self.protocol,
             cred_id_hex,
             data: cred_data,
         }))
-    }
-
-    fn close(&mut self) {
-        self.fido_conn.close();
     }
 }
 
@@ -1479,10 +1313,6 @@ impl RpcNode for CredentialNode {
             _ => Err(RpcError::no_such_action(action)),
         }
     }
-
-    fn close(&mut self) {
-        self.fido_conn.close();
-    }
 }
 
 // --- FingerprintsNode ---
@@ -1497,36 +1327,9 @@ struct FingerprintsNode {
 }
 
 impl FingerprintsNode {
-    fn new_hid(
-        conn: Box<dyn FidoConnection + Send>,
-        shared: SharedConn<Box<dyn FidoConnection + Send>>,
-        token: Vec<u8>,
-        protocol: PinProtocol,
-    ) -> Result<Self, RpcError> {
+    fn new(fido_conn: FidoConn, token: Vec<u8>, protocol: PinProtocol) -> Result<Self, RpcError> {
         let mut node = Self {
-            fido_conn: FidoConn::Hid {
-                conn: Some(conn),
-                shared,
-            },
-            token,
-            protocol,
-            templates: Arc::new(std::sync::Mutex::new(BTreeMap::new())),
-        };
-        node.refresh()?;
-        Ok(node)
-    }
-
-    fn new_smartcard(
-        conn: Box<dyn SmartCardConnection + Send>,
-        shared: SharedConn<Box<dyn SmartCardConnection + Send>>,
-        token: Vec<u8>,
-        protocol: PinProtocol,
-    ) -> Result<Self, RpcError> {
-        let mut node = Self {
-            fido_conn: FidoConn::SmartCard {
-                conn: Some(conn),
-                shared,
-            },
+            fido_conn,
             token,
             protocol,
             templates: Arc::new(std::sync::Mutex::new(BTreeMap::new())),
@@ -1647,20 +1450,14 @@ impl RpcNode for FingerprintsNode {
         let fp_name = templates.get(name).unwrap().clone();
         drop(templates);
 
-        let fido_conn = self.fido_conn.take_for_child()?;
-
         Ok(Box::new(FingerprintNode {
-            fido_conn,
+            fido_conn: self.fido_conn.clone(),
             token: self.token.clone(),
             protocol: self.protocol,
             template_id_hex,
             name: fp_name,
             parent_templates: self.templates.clone(),
         }))
-    }
-
-    fn close(&mut self) {
-        self.fido_conn.close();
     }
 }
 
@@ -1759,10 +1556,6 @@ impl RpcNode for FingerprintNode {
             _ => Err(RpcError::no_such_action(action)),
         }
     }
-
-    fn close(&mut self) {
-        self.fido_conn.close();
-    }
 }
 
 // --- Bio enrollment helper ---
@@ -1838,6 +1631,8 @@ mod pin_tests {
         fail_delete: bool,
         deleted_credentials: Vec<u8>,
         fingerprints: BTreeMap<u8, String>,
+        report_remaining_disc_creds: bool,
+        ep_attestation: bool,
     }
 
     fn response(value: CborValue) -> Vec<u8> {
@@ -1850,30 +1645,47 @@ mod pin_tests {
         fn call(&mut self, data: &[u8]) -> Vec<u8> {
             match data[0] {
                 0x04 if self.fail_info => vec![CtapStatus::Other as u8],
-                0x04 => response(CborValue::Map(vec![
-                    (
-                        CborValue::Int(1),
-                        CborValue::Array(vec![CborValue::Text("FIDO_2_1".into())]),
-                    ),
-                    (CborValue::Int(3), CborValue::Bytes(vec![0; 16])),
-                    (
-                        CborValue::Int(4),
-                        CborValue::Map(vec![
-                            (CborValue::Text("clientPin".into()), CborValue::Bool(true)),
-                            (CborValue::Text("credMgmt".into()), CborValue::Bool(true)),
-                            (CborValue::Text("bioEnroll".into()), CborValue::Bool(true)),
-                            (
-                                CborValue::Text("pinUvAuthToken".into()),
-                                CborValue::Bool(true),
-                            ),
-                            (
-                                CborValue::Text("perCredMgmtRO".into()),
-                                CborValue::Bool(self.readonly),
-                            ),
-                        ]),
-                    ),
-                    (CborValue::Int(6), CborValue::Array(vec![CborValue::Int(1)])),
-                ])),
+                0x04 => {
+                    let mut info = vec![
+                        (
+                            CborValue::Int(1),
+                            CborValue::Array(vec![CborValue::Text("FIDO_2_1".into())]),
+                        ),
+                        (CborValue::Int(3), CborValue::Bytes(vec![0; 16])),
+                        (
+                            CborValue::Int(4),
+                            CborValue::Map(vec![
+                                (CborValue::Text("clientPin".into()), CborValue::Bool(true)),
+                                (CborValue::Text("credMgmt".into()), CborValue::Bool(true)),
+                                (
+                                    CborValue::Text("bioEnroll".into()),
+                                    CborValue::Bool(!self.fingerprints.is_empty()),
+                                ),
+                                (CborValue::Text("authnrCfg".into()), CborValue::Bool(true)),
+                                (
+                                    CborValue::Text("ep".into()),
+                                    CborValue::Bool(self.ep_attestation),
+                                ),
+                                (
+                                    CborValue::Text("pinUvAuthToken".into()),
+                                    CborValue::Bool(true),
+                                ),
+                                (
+                                    CborValue::Text("perCredMgmtRO".into()),
+                                    CborValue::Bool(self.readonly),
+                                ),
+                            ]),
+                        ),
+                        (CborValue::Int(6), CborValue::Array(vec![CborValue::Int(1)])),
+                    ];
+                    if self.report_remaining_disc_creds {
+                        info.push((
+                            CborValue::Int(0x14),
+                            CborValue::Int(98 + self.deleted_credentials.len() as i64),
+                        ));
+                    }
+                    response(CborValue::Map(info))
+                }
                 0x06 => {
                     let args = yubikit::cbor::decode(&data[1..]).unwrap();
                     let command = args.map_get_int(2).unwrap().as_int().unwrap();
@@ -1942,6 +1754,14 @@ mod pin_tests {
                     let args = yubikit::cbor::decode(&data[1..]).unwrap();
                     let command = args.map_get_int(2).unwrap().as_int().unwrap();
                     match command {
+                        1 => {
+                            self.fingerprints.insert(3, String::new());
+                            response(CborValue::Map(vec![
+                                (CborValue::Int(4), CborValue::Bytes(vec![3])),
+                                (CborValue::Int(5), CborValue::Int(0)),
+                                (CborValue::Int(6), CborValue::Int(0)),
+                            ]))
+                        }
                         4 => response(CborValue::Map(vec![(
                             CborValue::Int(7),
                             CborValue::Array(
@@ -1979,7 +1799,10 @@ mod pin_tests {
                                 CborValue::Int(1),
                                 CborValue::Int(2 - self.deleted_credentials.len() as i64),
                             ),
-                            (CborValue::Int(2), CborValue::Int(98)),
+                            (
+                                CborValue::Int(2),
+                                CborValue::Int(98 + self.deleted_credentials.len() as i64),
+                            ),
                         ])),
                         2 | 3 => {
                             let id = if command == 2 { 1 } else { 2 };
@@ -2039,6 +1862,17 @@ mod pin_tests {
                             vec![0]
                         }
                         _ => panic!("Unexpected credential management command: {command}"),
+                    }
+                }
+                0x0d => {
+                    let args = yubikit::cbor::decode(&data[1..]).unwrap();
+                    let command = args.map_get_int(1).unwrap().as_int().unwrap();
+                    match command {
+                        1 => {
+                            self.ep_attestation = true;
+                            vec![0]
+                        }
+                        _ => panic!("Unexpected config command: {command}"),
                     }
                 }
                 command => panic!("Unexpected CTAP2 command: {command:02x}"),
@@ -2121,6 +1955,8 @@ mod pin_tests {
             fail_delete: false,
             deleted_credentials: vec![],
             fingerprints: BTreeMap::from([(1, "First".into()), (2, "Second".into())]),
+            report_remaining_disc_creds: true,
+            ep_attestation: false,
         }));
         let node = if smartcard {
             Ctap2Node::new_smartcard(
@@ -2430,6 +2266,130 @@ mod pin_tests {
             assert_eq!(error.body["auth_blocked"], power_cycle);
             assert_eq!(node.get_data()["pin_retries"], retries);
             assert_eq!(node.get_data()["power_cycle"], u32::from(power_cycle));
+        }
+    }
+
+    #[test]
+    fn get_refreshes_remaining_disc_creds_after_credential_deletion() {
+        for smartcard in [false, true] {
+            let (mut node, _) = node(smartcard);
+            action(&mut node, "unlock", json!({"pin": "123456"})).unwrap();
+            let mut host = crate::rpc::NodeHost::new(Box::new(node));
+
+            let initial = rpc_call(&mut host, "get", &[], json!({})).unwrap();
+            assert_eq!(initial.body["data"]["info"]["remaining_disc_creds"], 98);
+
+            rpc_call(&mut host, "credentials", &[], json!({})).unwrap();
+            rpc_call(&mut host, "site1.example", &["credentials"], json!({})).unwrap();
+            rpc_call(
+                &mut host,
+                "delete",
+                &["credentials", "site1.example", "01"],
+                json!({}),
+            )
+            .unwrap();
+            rpc_call(&mut host, "close", &[], json!({"child": "credentials"})).unwrap();
+
+            let after_first = rpc_call(&mut host, "get", &[], json!({})).unwrap();
+            assert_eq!(after_first.body["data"]["info"]["remaining_disc_creds"], 99);
+
+            // Also works while the credentials child remains open (e.g. window focus refresh).
+            rpc_call(&mut host, "credentials", &[], json!({})).unwrap();
+            rpc_call(&mut host, "site2.example", &["credentials"], json!({})).unwrap();
+            rpc_call(
+                &mut host,
+                "delete",
+                &["credentials", "site2.example", "02"],
+                json!({}),
+            )
+            .unwrap();
+
+            let after_second = rpc_call(&mut host, "get", &[], json!({})).unwrap();
+            assert_eq!(
+                after_second.body["data"]["info"]["remaining_disc_creds"],
+                100
+            );
+            // Existing child remains usable after parent get.
+            rpc_call(&mut host, "close", &[], json!({"child": "credentials"})).unwrap();
+            let rps = rpc_call(&mut host, "credentials", &[], json!({})).unwrap();
+            assert!(rps.body["children"].as_object().unwrap().is_empty());
+        }
+    }
+
+    #[test]
+    fn get_refreshes_bio_enroll_while_fingerprints_child_is_open() {
+        for smartcard in [false, true] {
+            let (mut node, _) = node(smartcard);
+            action(&mut node, "unlock", json!({"pin": "123456"})).unwrap();
+            let mut host = crate::rpc::NodeHost::new(Box::new(node));
+
+            rpc_call(&mut host, "fingerprints", &[], json!({})).unwrap();
+            let initial = rpc_call(&mut host, "get", &[], json!({})).unwrap();
+            assert_eq!(initial.body["data"]["info"]["options"]["bioEnroll"], true);
+            assert_eq!(initial.body["data"]["uv_retries"], 8);
+
+            rpc_call(&mut host, "delete", &["fingerprints", "01"], json!({})).unwrap();
+            rpc_call(&mut host, "delete", &["fingerprints", "02"], json!({})).unwrap();
+            let after_delete = rpc_call(&mut host, "get", &[], json!({})).unwrap();
+            assert_eq!(
+                after_delete.body["data"]["info"]["options"]["bioEnroll"],
+                false
+            );
+            assert!(after_delete.body["data"].get("uv_retries").is_none());
+
+            rpc_call(
+                &mut host,
+                "add",
+                &["fingerprints"],
+                json!({"name": "Thumb"}),
+            )
+            .unwrap();
+            let after_add = rpc_call(&mut host, "get", &[], json!({})).unwrap();
+            assert_eq!(after_add.body["data"]["info"]["options"]["bioEnroll"], true);
+            assert_eq!(after_add.body["data"]["uv_retries"], 8);
+        }
+    }
+
+    #[test]
+    fn enable_ep_attestation_refreshes_cached_info() {
+        for smartcard in [false, true] {
+            let (mut ctap_node, _) = node(smartcard);
+            action(&mut ctap_node, "unlock", json!({"pin": "123456"})).unwrap();
+            assert_eq!(ctap_node.get_data()["info"]["options"]["ep"], false);
+
+            let mut host = crate::rpc::NodeHost::new(Box::new(ctap_node));
+            rpc_call(&mut host, "enable_ep_attestation", &[], json!({})).unwrap();
+            let refreshed = rpc_call(&mut host, "get", &[], json!({})).unwrap();
+            assert_eq!(refreshed.body["data"]["info"]["options"]["ep"], true);
+
+            let (mut direct_node, _) = node(smartcard);
+            action(&mut direct_node, "unlock", json!({"pin": "123456"})).unwrap();
+            action(&mut direct_node, "enable_ep_attestation", json!({})).unwrap();
+            assert_eq!(direct_node.get_data()["info"]["options"]["ep"], true);
+        }
+    }
+
+    #[test]
+    fn get_refresh_handles_missing_remaining_disc_creds_and_transient_errors() {
+        for smartcard in [false, true] {
+            let (ctap_node, state) = node(smartcard);
+            state.lock().unwrap().report_remaining_disc_creds = false;
+            let mut host = crate::rpc::NodeHost::new(Box::new(ctap_node));
+
+            let without_count = rpc_call(&mut host, "get", &[], json!({})).unwrap();
+            assert_eq!(
+                without_count.body["data"]["info"]["remaining_disc_creds"],
+                Value::Null
+            );
+
+            state.lock().unwrap().fail_info = true;
+            let err = rpc_call(&mut host, "get", &[], json!({})).err().unwrap();
+            assert_eq!(err.status, "device-error");
+
+            state.lock().unwrap().fail_info = false;
+            state.lock().unwrap().report_remaining_disc_creds = true;
+            let recovered = rpc_call(&mut host, "get", &[], json!({})).unwrap();
+            assert_eq!(recovered.body["data"]["info"]["remaining_disc_creds"], 98);
         }
     }
 }
