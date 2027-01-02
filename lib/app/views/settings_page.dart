@@ -340,6 +340,8 @@ class _IconsViewState extends ConsumerState<_IconsView> {
     IconPack? iconPack,
   ) async {
     final l10n = AppLocalizations.of(context);
+    final iconPackManager = ref.read(iconPackProvider.notifier);
+    final withContext = ref.read(withContextProvider);
     if (isAndroid) {
       await preserveConnectedDeviceWhenPaused();
     }
@@ -351,34 +353,36 @@ class _IconsViewState extends ConsumerState<_IconsView> {
       dialogTitle: l10n.s_choose_icon_pack,
     );
     if (result != null) {
-      if (iconPack != null) {
+      if (iconPack != null && mounted) {
         setState(() {
           _replacing = true;
         });
       }
-      final importStatus = await ref
-          .read(iconPackProvider.notifier)
-          .importPack(
-            l10n,
-            result.path ?? (throw StateError('Selected icon pack has no path')),
-          );
-      await ref.read(withContextProvider)((context) async {
-        if (importStatus) {
-          showMessage(context, l10n.l_icon_pack_imported);
-        } else {
-          showMessage(
-            context,
-            l10n.l_import_icon_pack_failed(
-              ref.read(iconPackProvider.notifier).lastError ??
-                  l10n.l_import_error,
-            ),
-          );
+      try {
+        final importStatus = await iconPackManager.importPack(
+          l10n,
+          result.path ?? (throw StateError('Selected icon pack has no path')),
+        );
+        await withContext((context) async {
+          if (importStatus) {
+            showMessage(context, l10n.l_icon_pack_imported);
+          } else {
+            showMessage(
+              context,
+              l10n.l_import_icon_pack_failed(
+                iconPackManager.lastError ?? l10n.l_import_error,
+              ),
+            );
+          }
+        });
+      } finally {
+        if (mounted) {
+          setState(() {
+            _replacing = false;
+          });
         }
-      });
+      }
     }
-    setState(() {
-      _replacing = false;
-    });
   }
 
   String _getIconPackTitle(IconPack? iconPack, AppLocalizations l10n) {
@@ -435,10 +439,13 @@ class _IconsViewState extends ConsumerState<_IconsView> {
               subtitle: l10n.l_remove_icon_pack_desc,
               onTap: iconPack != null && !isLoading
                   ? (context) async {
-                      final removePackStatus = await ref
-                          .read(iconPackProvider.notifier)
+                      final iconPackManager = ref.read(
+                        iconPackProvider.notifier,
+                      );
+                      final withContext = ref.read(withContextProvider);
+                      final removePackStatus = await iconPackManager
                           .removePack();
-                      await ref.read(withContextProvider)((context) async {
+                      await withContext((context) async {
                         if (removePackStatus) {
                           showMessage(context, l10n.l_icon_pack_removed);
                         } else {

@@ -43,18 +43,17 @@ class IconPackDialog extends ConsumerWidget {
     final theme = Theme.of(context);
     return FileDropTarget(
       onFileDropped: (file) async {
-        final importStatus = await ref
-            .read(iconPackProvider.notifier)
-            .importPack(l10n, file.path);
-        await ref.read(withContextProvider)((context) async {
+        final iconPackManager = ref.read(iconPackProvider.notifier);
+        final withContext = ref.read(withContextProvider);
+        final importStatus = await iconPackManager.importPack(l10n, file.path);
+        await withContext((context) async {
           if (importStatus) {
             showMessage(context, l10n.l_icon_pack_imported);
           } else {
             showMessage(
               context,
               l10n.l_import_icon_pack_failed(
-                ref.read(iconPackProvider.notifier).lastError ??
-                    l10n.l_import_error,
+                iconPackManager.lastError ?? l10n.l_import_error,
               ),
             );
           }
@@ -174,10 +173,10 @@ class _IconPackDescription extends ConsumerWidget {
             IconButton(
               tooltip: l10n.s_remove_icon_pack,
               onPressed: () async {
-                final removePackStatus = await ref
-                    .read(iconPackProvider.notifier)
-                    .removePack();
-                await ref.read(withContextProvider)((context) async {
+                final iconPackManager = ref.read(iconPackProvider.notifier);
+                final withContext = ref.read(withContextProvider);
+                final removePackStatus = await iconPackManager.removePack();
+                await withContext((context) async {
                   if (removePackStatus) {
                     showMessage(context, l10n.l_icon_pack_removed);
                   } else {
@@ -215,6 +214,8 @@ class _ImportActionChip extends ConsumerWidget {
 
   void _importAction(BuildContext context, WidgetRef ref) async {
     final l10n = AppLocalizations.of(context);
+    final iconPackManager = ref.read(iconPackProvider.notifier);
+    final withContext = ref.read(withContextProvider);
     final result = await FilePicker.pickFile(
       allowedExtensions: ['zip'],
       type: FileType.custom,
@@ -223,21 +224,18 @@ class _ImportActionChip extends ConsumerWidget {
       dialogTitle: l10n.s_choose_icon_pack,
     );
     if (result != null) {
-      final importStatus = await ref
-          .read(iconPackProvider.notifier)
-          .importPack(
-            l10n,
-            result.path ?? (throw StateError('Selected icon pack has no path')),
-          );
-      await ref.read(withContextProvider)((context) async {
+      final importStatus = await iconPackManager.importPack(
+        l10n,
+        result.path ?? (throw StateError('Selected icon pack has no path')),
+      );
+      await withContext((context) async {
         if (importStatus) {
           showMessage(context, l10n.l_icon_pack_imported);
         } else {
           showMessage(
             context,
             l10n.l_import_icon_pack_failed(
-              ref.read(iconPackProvider.notifier).lastError ??
-                  l10n.l_import_error,
+              iconPackManager.lastError ?? l10n.l_import_error,
             ),
           );
         }
